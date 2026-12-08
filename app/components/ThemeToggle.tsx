@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, ChevronDown, Moon, Palette, Sun } from "lucide-react";
+import { Check, Palette } from "lucide-react";
 
 const themes = [
-  { id: "blue", name: "Sky", note: "Calm blue", swatches: ["#e6efff", "#c9dcfb", "#345b91"] },
-  { id: "mint", name: "Mint", note: "Fresh green", swatches: ["#e5f3eb", "#c8e4d4", "#3c725b"] },
-  { id: "cream", name: "Cream", note: "Warm neutral", swatches: ["#fbf2d7", "#f1dfad", "#806b39"] },
-  { id: "peach", name: "Peach", note: "Soft warmth", swatches: ["#f9e9e1", "#f0d0c2", "#9b6653"] },
-  { id: "dark", name: "Night", note: "Low-light", swatches: ["#171b22", "#2a303a", "#91a9c8"] },
+  { id: "blue", name: "Sky", colour: "#789bd0", edge: "#dce8fa" },
+  { id: "mint", name: "Mint", colour: "#76a88b", edge: "#dcefe2" },
+  { id: "cream", name: "Cream", colour: "#c4a65c", edge: "#f5e8bf" },
+  { id: "peach", name: "Peach", colour: "#c58e77", edge: "#f4ded3" },
+  { id: "dark", name: "Night", colour: "#252d3b", edge: "#8499b8" },
 ] as const;
 
 type ThemeId = (typeof themes)[number]["id"];
@@ -29,51 +29,38 @@ export default function ThemeToggle() {
     setTheme(next);
     document.documentElement.dataset.theme = next;
     window.localStorage.setItem("era-theme", next);
-    setOpen(false);
   }
-
-  const active = themes.find((item) => item.id === theme) ?? themes[0];
 
   return (
     <div className="theme-picker">
-      <button
-        className="theme-toggle"
-        type="button"
-        aria-label="Choose website colour theme"
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        onClick={() => setOpen((value) => !value)}
-      >
-        <Palette size={15} />
-        <span>Theme</span>
-        <span className="theme-current-swatch" style={{ background: active.swatches[0], borderColor: active.swatches[2] }} />
-        <ChevronDown size={13} className={open ? "theme-chevron is-open" : "theme-chevron"} />
-      </button>
       {open && (
-        <div className="theme-menu" role="dialog" aria-label="Website colour themes">
+        <div className="theme-menu" role="dialog" aria-label="Choose a website colour">
           <div className="theme-menu-heading">
-            <div><strong>Choose a colour</strong><small>Set the mood across the site.</small></div>
-            <span>ERA THEMES</span>
+            <div><strong>Choose your colour</strong><small>Your choice follows you around ERA.</small></div>
+            <span>COLOUR</span>
           </div>
           <div className="theme-options">
             {themes.map((item) => (
-              <button
-                key={item.id}
-                type="button"
+              <button key={item.id} type="button"
                 className={theme === item.id ? "theme-option is-active" : "theme-option"}
-                onClick={() => chooseTheme(item.id)}
-                aria-pressed={theme === item.id}
-              >
-                <span className="theme-swatches">
-                  {item.swatches.map((colour) => <i key={colour} style={{ background: colour }} />)}
-                </span>
-                <span className="theme-option-copy"><strong>{item.name}</strong><small>{item.note}</small></span>
+                onClick={() => chooseTheme(item.id)} aria-pressed={theme === item.id}
+                aria-label={item.name + " theme"}>
+                <span className="theme-ball" style={{ background: item.colour, boxShadow: `inset 0 0 0 3px ${item.edge}` }} />
+                <span className="theme-option-copy"><strong>{item.name}</strong></span>
                 {theme === item.id && <Check size={15} />}
               </button>
             ))}
           </div>
         </div>
       )}
+      <button className={open ? "theme-toggle is-open" : "theme-toggle"} type="button"
+        aria-label={open ? "Close colour choices" : "Open colour choices"}
+        aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((value) => !value)}>
+        <span className="theme-toggle-balls" aria-hidden="true">
+          {themes.map((item) => <i key={item.id} style={{ background: item.colour }} />)}
+        </span>
+        <Palette size={15} />
+      </button>
     </div>
   );
 }
