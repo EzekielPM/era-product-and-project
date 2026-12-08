@@ -248,3 +248,10 @@
 /* Hero action spacing */
 .hero-actions{flex-wrap:wrap;row-gap:16px}
 @media(max-width:640px){.hero-actions{align-items:flex-start;gap:16px 19px}.hero-actions .button{padding:14px 16px}}
+
+
+/* Header portfolio action */
+.nav-portfolio{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:10px 0;border-bottom:1px solid var(--green2);color:var(--ink);white-space:nowrap}
+.nav-portfolio:hover{color:var(--green2)}
+@media(max-width:900px){.main-nav{gap:20px}.nav-wrap{width:calc(100% - 48px)}}
+@media(max-width:640px){.main-nav .nav-portfolio{justify-content:center;padding:14px 4px;border-bottom:1px solid var(--line)}}
