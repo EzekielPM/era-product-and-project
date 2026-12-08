@@ -854,3 +854,35 @@
  .theme-cycle-button{left:14px!important;bottom:16px!important;width:48px!important;height:48px!important}
  .theme-cycle-swatch{width:23px;height:23px}
 }
+
+
+/* Editorial horizontal work rail: compact, tactile and scrollable */
+.work-sample-grid.work-carousel{
+ display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 18px;
+ scroll-snap-type:x mandatory;scroll-padding:2px;overscroll-behavior-inline:contain;
+ scrollbar-width:thin;scrollbar-color:var(--green2) transparent;
+}
+.work-carousel>.project-card{flex:0 0 clamp(300px,39vw,440px);scroll-snap-align:start;min-height:390px}
+.work-carousel>.project-card .project-card-body{display:flex;flex:1;flex-direction:column}
+.work-carousel>.project-card .project-details{margin-top:auto}
+.work-carousel>.project-card:hover{transform:translateY(-3px);transition:transform .22s ease}
+@media(prefers-reduced-motion:no-preference){
+ .work-carousel{scroll-behavior:smooth}
+}
+@media(max-width:640px){.work-carousel>.project-card{flex-basis:min(88vw,370px);min-height:0}.work-carousel{margin-right:-20px;padding-right:20px}}
+
+.tool-logo{width:27px;height:27px;display:grid;place-items:center;flex:none;border-radius:7px;background:var(--paper2);overflow:hidden}
+.tool-logo img{width:18px;height:18px;object-fit:contain;display:block}
+.tool-logo b{font:700 10px var(--sans);color:var(--green2)}
+.tool-badge{display:inline-flex;align-items:center;gap:8px}
+.tool-logo-list{display:flex;flex-wrap:wrap;gap:10px 15px}
+.product-room-inner{grid-template-columns:.75fr 1.25fr;align-items:stretch}
+.product-room-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.product-room-copy>p:not(.eyebrow){font-size:12px;line-height:1.8;color:var(--muted);max-width:360px}
+.product-room-copy>a{display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--green2);font-size:11px;font-weight:600}
+.product-room-video{min-width:0;aspect-ratio:16/9;background:#17211e;overflow:hidden;position:relative}
+.product-room-video iframe{width:100%;height:100%;border:0;display:block}
+.video-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f3f1e8;background:radial-gradient(ellipse at 50% 45%,#40584b,#17211e 72%);letter-spacing:.13em;font:600 12px var(--mono)}
+.video-placeholder small{font:10px var(--sans);letter-spacing:.04em;color:#c3cec3}
+@media(max-width:900px){.product-room-inner{grid-template-columns:1fr 1.2fr}.product-room-inner>a{grid-column:auto}}
+@media(max-width:640px){.product-room-inner{grid-template-columns:1fr}.product-room-video{width:100%}}
