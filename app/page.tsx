@@ -201,9 +201,55 @@ export default function Home() {
           })}
         </div>
 
+
+        <section className="capability-section" id="capabilities">
+          <div className="capability-heading">
+            <div><p className="eyebrow">HOW I THINK. HOW I DELIVER.</p><h3>Good decisions need<br/><em>the right tools and skills.</em></h3></div>
+            <p>I bring together product judgement, structured problem-solving and practical delivery tools. The aim is not to create more documents or meetings. It is to help people make better decisions and move the work forward.</p>
+          </div>
+          <div className="capability-grid">
+            <article className="capability-card">
+              <span className="capability-index">01 / PRODUCT THINKING</span>
+              <h4>Find the right problem</h4>
+              <p>Understand the need before committing time and money to a solution.</p>
+              <div className="capability-tags">
+                {["Product discovery","User research","Problem definition","Customer pain points","Product strategy","Opportunity assessment","Jobs to Be Done","Design thinking"].map(item=><span key={item}>{item}</span>)}
+              </div>
+            </article>
+            <article className="capability-card">
+              <span className="capability-index">02 / PRODUCT DEFINITION</span>
+              <h4>Make the solution clear</h4>
+              <p>Turn an idea or business need into something a team can understand, assess and build.</p>
+              <div className="capability-tags">
+                {["MVP definition","Feature prioritisation","User stories","Acceptance criteria","PRDs and FRS","User journeys","Requirements analysis","Roadmapping"].map(item=><span key={item}>{item}</span>)}
+              </div>
+            </article>
+            <article className="capability-card">
+              <span className="capability-index">03 / DELIVERY & PROJECTS</span>
+              <h4>Keep people moving together</h4>
+              <p>Bring structure to responsibilities, timelines, decisions and day-to-day delivery.</p>
+              <div className="capability-tags">
+                {["Agile and Scrum","Backlog management","Sprint planning","Project scheduling","Risk and dependency management","Stakeholder alignment","QA coordination","Process improvement"].map(item=><span key={item}>{item}</span>)}
+              </div>
+            </article>
+            <article className="capability-card capability-tools">
+              <span className="capability-index">04 / TOOLS I WORK WITH</span>
+              <h4>From thinking to execution</h4>
+              <p>Tools I use to organise work, explore ideas, collaborate with teams and support delivery.</p>
+              <div className="tool-groups">
+                <div><b>Planning & product</b><span>Jira</span><span>Trello</span><span>Roadmunk</span></div>
+                <div><b>Design & collaboration</b><span>Figma</span><span>Miro</span><span>Canva</span></div>
+                <div><b>Build & delivery</b><span>GitHub</span><span>Vercel</span><span>Supabase</span></div>
+                <div><b>Analysis & documentation</b><span>Google Analytics</span><span>Microsoft Excel</span><span>Google Docs</span><span>Microsoft Word</span></div>
+              </div>
+            </article>
+          </div>
+          <p className="capability-note">The tools serve the work. I choose what is useful for the team, the product and the stage of delivery.</p>
+        </section>
+
         <div className="showcase-heading">
-          <div><p className="eyebrow">SELECTED PRODUCT WORK</p><h3>A closer look at<br/><em>the work itself.</em></h3></div>
-          <p>Each project has involved a different kind of product work. The examples below show my contribution, the decisions or deliverables involved, and the current stage of the work.</p>
+          <div><p className="eyebrow">EXPERIENCE THAT INFORMS THE WORK</p><h3>Practical experience.<br/><em>Real product challenges.</em></h3></div>
+          <p>A few examples of the product and delivery challenges I have worked on. They offer context for my approach, without pretending every engagement or product journey looks the same.</p>
         </div>
         <div className="work-sample-grid">
           {workSamples.map((sample) => <article className="work-sample project-card" key={sample.code}>
