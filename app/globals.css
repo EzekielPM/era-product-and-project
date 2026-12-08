@@ -1193,3 +1193,107 @@ html{scroll-padding-top:84px}
  .showcase-heading>p{margin-top:16px}
  .footer-main{gap:20px}
 }
+
+
+/* ERA visual QA pass: theme contrast, responsive edges and hero image placement */
+:root[data-theme="blue"]{--muted:#53647b;--green2:#274b78}
+:root[data-theme="mint"]{--muted:#52685b;--green2:#2e6047}
+:root[data-theme="cream"]{--muted:#6e624b;--green2:#65532d}
+:root[data-theme="peach"]{--muted:#705b52;--green2:#80513f}
+:root[data-theme="dark"]{--muted:#aeb8c7;--green2:#a9c0e3}
+
+/* The construction photograph belongs only in the construction portfolio card. */
+.hero-redesign{background:linear-gradient(112deg,#082f29 0%,#123f35 58%,#1d5141 100%)}
+.hero-redesign-image{display:none!important}
+.hero-redesign h1,.hero-redesign h1 em{color:#fff}
+.hero-redesign h1 em{color:#f0d18a}
+.hero-redesign-copy>p:not(.hero-kicker){color:#e7eee9}
+.hero-redesign-note,.hero-redesign-bottom{color:#c9d8ce}
+.hero-redesign-stamp{background:rgba(5,45,38,.9);color:#f4d58e}
+.hero-redesign-stamp span{color:#fff}
+
+/* Shared readable text colours on the four light palettes. */
+:root[data-theme="blue"] body,:root[data-theme="mint"] body,:root[data-theme="cream"] body,:root[data-theme="peach"] body{color:var(--ink)}
+:root[data-theme="blue"] .service-top,:root[data-theme="mint"] .service-top,:root[data-theme="cream"] .service-top,:root[data-theme="peach"] .service-top,
+:root[data-theme="blue"] .service-intro,:root[data-theme="mint"] .service-intro,:root[data-theme="cream"] .service-intro,:root[data-theme="peach"] .service-intro,
+:root[data-theme="blue"] .service-card li,:root[data-theme="mint"] .service-card li,:root[data-theme="cream"] .service-card li,:root[data-theme="peach"] .service-card li,
+:root[data-theme="blue"] .service-outcome p,:root[data-theme="mint"] .service-outcome p,:root[data-theme="cream"] .service-outcome p,:root[data-theme="peach"] .service-outcome p,
+:root[data-theme="blue"] .deliverable-card>p,:root[data-theme="mint"] .deliverable-card>p,:root[data-theme="cream"] .deliverable-card>p,:root[data-theme="peach"] .deliverable-card>p,
+:root[data-theme="blue"] .about-content>p,:root[data-theme="mint"] .about-content>p,:root[data-theme="cream"] .about-content>p,:root[data-theme="peach"] .about-content>p,
+:root[data-theme="blue"] .construction-practice-heading>p,:root[data-theme="mint"] .construction-practice-heading>p,:root[data-theme="cream"] .construction-practice-heading>p,:root[data-theme="peach"] .construction-practice-heading>p,
+:root[data-theme="blue"] .construction-offers p,:root[data-theme="mint"] .construction-offers p,:root[data-theme="cream"] .construction-offers p,:root[data-theme="peach"] .construction-offers p,
+:root[data-theme="blue"] .construction-note,:root[data-theme="mint"] .construction-note,:root[data-theme="cream"] .construction-note,:root[data-theme="peach"] .construction-note,
+:root[data-theme="blue"] .capability-list li,:root[data-theme="mint"] .capability-list li,:root[data-theme="cream"] .capability-list li,:root[data-theme="peach"] .capability-list li,
+:root[data-theme="blue"] .heading-aside,:root[data-theme="mint"] .heading-aside,:root[data-theme="cream"] .heading-aside,:root[data-theme="peach"] .heading-aside,
+:root[data-theme="blue"] .contact-copy>p,:root[data-theme="mint"] .contact-copy>p,:root[data-theme="cream"] .contact-copy>p,:root[data-theme="peach"] .contact-copy>p,
+:root[data-theme="blue"] .contact-panel p,:root[data-theme="mint"] .contact-panel p,:root[data-theme="cream"] .contact-panel p,:root[data-theme="peach"] .contact-panel p,
+:root[data-theme="blue"] .footer-main>p,:root[data-theme="mint"] .footer-main>p,:root[data-theme="cream"] .footer-main>p,:root[data-theme="peach"] .footer-main>p,
+:root[data-theme="blue"] .footer-bottom,:root[data-theme="mint"] .footer-bottom,:root[data-theme="cream"] .footer-bottom,:root[data-theme="peach"] .footer-bottom{color:var(--muted)!important}
+
+:root[data-theme="blue"] .service-card h3,:root[data-theme="mint"] .service-card h3,:root[data-theme="cream"] .service-card h3,:root[data-theme="peach"] .service-card h3,
+:root[data-theme="blue"] .deliverable-card h3,:root[data-theme="mint"] .deliverable-card h3,:root[data-theme="cream"] .deliverable-card h3,:root[data-theme="peach"] .deliverable-card h3,
+:root[data-theme="blue"] .construction-offers h4,:root[data-theme="mint"] .construction-offers h4,:root[data-theme="cream"] .construction-offers h4,:root[data-theme="peach"] .construction-offers h4,
+:root[data-theme="blue"] .construction-portfolio-copy h4,:root[data-theme="mint"] .construction-portfolio-copy h4,:root[data-theme="cream"] .construction-portfolio-copy h4,:root[data-theme="peach"] .construction-portfolio-copy h4,
+:root[data-theme="blue"] .construction-portfolio-link,:root[data-theme="mint"] .construction-portfolio-link,:root[data-theme="cream"] .construction-portfolio-link,:root[data-theme="peach"] .construction-portfolio-link{color:var(--ink)!important}
+:root[data-theme="blue"] .eyebrow,:root[data-theme="mint"] .eyebrow,:root[data-theme="cream"] .eyebrow,:root[data-theme="peach"] .eyebrow,
+:root[data-theme="blue"] .service-top svg,:root[data-theme="mint"] .service-top svg,:root[data-theme="cream"] .service-top svg,:root[data-theme="peach"] .service-top svg,
+:root[data-theme="blue"] .construction-icon,:root[data-theme="mint"] .construction-icon,:root[data-theme="cream"] .construction-icon,:root[data-theme="peach"] .construction-icon,
+:root[data-theme="blue"] .construction-portfolio-link span,:root[data-theme="mint"] .construction-portfolio-link span,:root[data-theme="cream"] .construction-portfolio-link span,:root[data-theme="peach"] .construction-portfolio-link span{color:var(--green2)!important}
+
+/* Dark palette: dark surfaces with light text, light cards with dark text. */
+:root[data-theme="dark"] body{background:var(--paper)!important;color:var(--ink)!important}
+:root[data-theme="dark"] .site-header,:root[data-theme="dark"] .site-footer,:root[data-theme="dark"] .about-section,:root[data-theme="dark"] .contact-panel{background:var(--paper2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+:root[data-theme="dark"] .service-card,:root[data-theme="dark"] .deliverable-card,:root[data-theme="dark"] .capability-card,:root[data-theme="dark"] .project-card,:root[data-theme="dark"] .discuss-form{background:var(--white)!important;color:var(--ink)!important;border-color:var(--line)!important}
+:root[data-theme="dark"] .intro-band,:root[data-theme="dark"] .portfolio-cta,:root[data-theme="dark"] .approach-section,:root[data-theme="dark"] .discuss-aside{background:var(--paper2)!important;color:var(--ink)!important}
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .about-content h2,:root[data-theme="dark"] .contact-copy h2,
+:root[data-theme="dark"] .service-card h3,:root[data-theme="dark"] .deliverable-card h3,:root[data-theme="dark"] .project-card h3,
+:root[data-theme="dark"] .construction-offers h4,:root[data-theme="dark"] .construction-portfolio-copy h4{color:var(--ink)!important}
+:root[data-theme="dark"] .hero-lede,:root[data-theme="dark"] .service-intro,:root[data-theme="dark"] .service-card li,:root[data-theme="dark"] .about-content>p,
+:root[data-theme="dark"] .heading-aside,:root[data-theme="dark"] .intro-text,:root[data-theme="dark"] .principle p,
+:root[data-theme="dark"] .construction-practice-heading>p,:root[data-theme="dark"] .construction-offers p,
+:root[data-theme="dark"] .construction-note,:root[data-theme="dark"] .capability-list li,
+:root[data-theme="dark"] .contact-copy>p,:root[data-theme="dark"] .contact-panel p,
+:root[data-theme="dark"] .footer-main>p,:root[data-theme="dark"] .footer-bottom{color:var(--muted)!important}
+:root[data-theme="dark"] .construction-practice{background:transparent;border-color:var(--line)}
+:root[data-theme="dark"] .construction-portfolio-card{background:var(--paper2);border-color:var(--line)}
+:root[data-theme="dark"] .construction-portfolio-link{color:var(--ink)!important}
+:root[data-theme="dark"] .construction-portfolio-link span,:root[data-theme="dark"] .eyebrow{color:var(--green2)!important}
+:root[data-theme="dark"] .theme-cycle-button{background:var(--white)!important;color:var(--ink)!important}
+
+/* Edge and overflow safeguards across cards, media, forms and navigation. */
+html,body{max-width:100%;overflow-x:clip}
+img,video,iframe,svg{max-width:100%}
+.section-shell,.hero-redesign-inner,.construction-practice,.construction-portfolio-card,.construction-portfolio-copy,
+.service-card,.deliverable-card,.capability-card,.project-card,.contact-panel,.discuss-layout,.booking-modal{min-width:0}
+.construction-portfolio-image img{width:100%;height:100%;object-fit:cover;object-position:center}
+.construction-portfolio-card{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.hero-redesign-inner{width:min(1160px,calc(100% - 64px))}
+.hero-redesign-copy{width:min(100%,640px)}
+@media(max-width:900px){
+  .hero-redesign{min-height:560px}
+  .hero-redesign-inner{min-height:490px}
+  .hero-redesign-stamp{right:0;bottom:22px}
+  .construction-practice-heading{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px}
+  .construction-portfolio-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:680px){
+  .section-shell,.hero-redesign-inner{width:calc(100% - 40px)}
+  .hero-redesign{min-height:0}
+  .hero-redesign-inner{min-height:0;padding-top:66px;padding-bottom:94px;align-items:flex-start}
+  .hero-redesign-copy{padding:0;width:100%}
+  .hero-redesign h1{font-size:clamp(46px,12vw,66px);letter-spacing:-3px;overflow-wrap:normal}
+  .hero-redesign-stamp{right:0;bottom:18px;padding:10px 13px;font-size:10px}
+  .hero-redesign-bottom{grid-template-columns:1fr 1fr;display:grid;gap:12px;font-size:8px}
+  .construction-practice{padding:24px 18px;margin-inline:0}
+  .construction-practice-heading{grid-template-columns:1fr;gap:14px}
+  .construction-portfolio-card{grid-template-columns:1fr}
+  .construction-portfolio-image,.construction-portfolio-image img{height:230px;min-height:230px}
+  .construction-portfolio-copy{padding:22px}
+}
+@media(max-width:380px){
+  .section-shell,.hero-redesign-inner{width:calc(100% - 32px)}
+  .hero-redesign-stamp{left:0;right:auto}
+  .hero-redesign-inner{padding-bottom:96px}
+  .hero-redesign-bottom{font-size:7px;letter-spacing:.8px}
+  .construction-portfolio-copy{padding:18px}
+}
