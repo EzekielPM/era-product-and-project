@@ -30,7 +30,7 @@ export default function DiscussPage() {
 
   function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const subject = encodeURIComponent("Project discussion enquiry — ERA Product & Project");
+    const subject = encodeURIComponent("Project discussion enquiry: ERA Product & Project");
     const body = encodeURIComponent(
       `Hello Olusola,\n\nI'd like to discuss: ${topic}\n\nA little about what I have in mind:\n${details}\n\nName: ${name}\nEmail: ${workEmail}\nCompany: ${company || "Not provided"}\n\nSent from the ERA Product & Project website.`
     );
@@ -48,7 +48,7 @@ export default function DiscussPage() {
       </header>
       <section className="section-shell discuss-page">
         <div className="discuss-intro">
-          <p className="eyebrow"><span className="eyebrow-line"/> LET’S TALK ABOUT THE WORK</p>
+          <p className="eyebrow">LET’S TALK ABOUT THE WORK</p>
           <h1>What would you like<br/>to <em>move forward?</em></h1>
           <p>You do not need to have a full brief or a finished plan before getting in touch. Start by telling me what you are working on, what is proving difficult or what you would like to achieve. A little context will help us make the first conversation useful.</p>
         </div>
