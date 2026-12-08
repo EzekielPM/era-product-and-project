@@ -175,7 +175,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hero-redesign" id="home">
+      <section className="hero-redesign">
         <div className="hero-redesign-image" aria-hidden="true"></div>
         <div className="hero-redesign-inner section-shell">
           <div className="hero-redesign-copy">
