@@ -166,3 +166,30 @@
 :root[data-theme="dark"] .theme-toggle:hover{background:#293b33}
 :root[data-theme="dark"] .menu-toggle{color:#e8eee7}
 @media(max-width:640px){:root[data-theme="dark"] .main-nav{background:#121b19}}
+
+
+/* Real project case studies — evidence over generic template mock-ups */
+.work-sample-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-card{padding:22px 23px 20px;display:flex;flex-direction:column;min-height:100%}
+.project-card .work-sample-top{align-items:flex-start;line-height:1.6;margin-bottom:22px}
+.project-card .sample-status{max-width:48%;text-align:right;white-space:normal;font-family:var(--sans);font-size:9px;letter-spacing:0;line-height:1.5}
+.project-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.project-category{font:8px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.project-card-heading h4{font:600 clamp(23px,2.8vw,31px)/1.1 var(--display);letter-spacing:-1.1px;margin:7px 0 0;color:var(--ink)}
+.project-mark{font:11px var(--mono);color:#a8794f;border:1px solid var(--line);padding:8px 9px;flex:none}
+.project-card .work-sample-title{font:600 17px/1.35 var(--display);margin:18px 0 8px}
+.project-description{font-size:11px;line-height:1.85;color:var(--muted);margin:0 0 17px}
+.project-role{padding:12px 13px;background:var(--paper2);margin-top:auto}
+.project-role>span,.project-work>span{font:8px var(--mono);letter-spacing:.8px;color:var(--muted)}
+.project-role p{font-size:10px;line-height:1.6;margin:5px 0 0;color:var(--ink)}
+.project-work{padding:16px 0 10px}
+.project-work>span{display:block;margin-bottom:7px}
+.project-work-row{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.project-work-row:last-child{border-bottom:0}
+.project-work-row>span{font:8px var(--mono);color:#a8794f;padding-top:2px}
+.project-work-row p{font-size:10px;line-height:1.65;color:var(--muted);margin:0}
+.project-card .sample-tags{margin-top:12px}
+.project-card .sample-tags span{font-size:8px}
+@media(max-width:640px){.work-sample-grid{grid-template-columns:1fr}.project-card{padding:19px}.project-card-heading h4{font-size:27px}}
+:root[data-theme="dark"] .project-role{background:#25352e}
+:root[data-theme="dark"] .project-role p{color:#e3ebe3}
