@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, MessageCircle, Linkedin, CalendarDays } from "lucide-react";
 import { useState } from "react";
 import BookingModal from "../components/BookingModal";
+import ThemeToggle from "../components/ThemeToggle";
 
 const email = "Olusola40@gmail.com";
 const whatsapp = "https://wa.me/2349015934337";
@@ -42,6 +43,7 @@ export default function DiscussPage() {
         <div className="nav-wrap">
           <Link className="brand" href="/"><span className="brand-symbol">ERA<span>.</span></span><span className="brand-caption">PRODUCT & PROJECT</span></Link>
           <nav className="main-nav"><Link href="/#services">Services</Link><Link href="/#approach">How I work</Link><Link href="/#about">About</Link><Link className="nav-contact" href="/">Back to home <ArrowUpRight size={15}/></Link></nav>
+          <ThemeToggle />
         </div>
       </header>
       <section className="section-shell discuss-page">
