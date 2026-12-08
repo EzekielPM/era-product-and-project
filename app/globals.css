@@ -435,3 +435,31 @@
 :root[data-theme="dark"] .contact-panel>svg{color:#8ca18f}
 @media(max-width:900px){.workspace-art{height:420px;padding:19px 18px 16px}.workspace-content{margin-top:19px}}
 @media(max-width:640px){.workspace-art{height:390px;padding:16px 13px 13px}.workspace-content{margin-top:17px}.workspace-heading h3{font-size:20px}.workspace-lower{gap:7px}.workspace-roadmap,.workspace-priorities{padding:10px 9px}.roadmap-item strong,.priority-line{font-size:7px}.workspace-foot{font-size:5px}}
+
+
+/* Capabilities: communicate the value of the practice before showing project evidence */
+.capability-section{margin:74px 0 0;padding:54px 0 0;border-top:1px solid var(--line)}
+.capability-heading{display:grid;grid-template-columns:1fr minmax(260px,.7fr);gap:54px;align-items:end;margin-bottom:28px}
+.capability-heading h3{font:600 clamp(34px,4.1vw,48px)/1.1 var(--display);letter-spacing:-1.8px;margin:15px 0 0;color:var(--ink)}
+.capability-heading h3 em{color:var(--green2);font-style:italic}
+.capability-heading>p{font:400 13px/1.85 var(--sans);color:var(--muted);max-width:450px;margin:0 0 4px}
+.capability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.capability-card{padding:23px 24px 22px;background:var(--white);border:1px solid var(--line);min-width:0}
+.capability-index{font:600 9px var(--mono);letter-spacing:.08em;color:var(--green2)}
+.capability-card h4{font:600 21px/1.2 var(--display);letter-spacing:-.5px;color:var(--ink);margin:17px 0 7px}
+.capability-card>p{font:400 12px/1.7 var(--sans);color:var(--muted);margin:0;max-width:460px}
+.capability-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:19px}
+.capability-tags span,.tool-groups span{font:500 10px/1.4 var(--sans);color:var(--ink);border:1px solid var(--line);padding:7px 9px;background:var(--paper2)}
+.tool-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 20px;margin-top:19px}
+.tool-groups>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.tool-groups b{display:block;flex:0 0 100%;font:600 10px var(--sans);color:var(--muted);margin-bottom:2px}
+.tool-groups span{padding:5px 8px;font-size:9px}
+.capability-note{font:400 10px/1.7 var(--sans);color:var(--muted);margin:15px 0 0}
+:root[data-theme="dark"] .capability-card{background:#1c2923;border-color:#3a4940}
+:root[data-theme="dark"] .capability-heading h3,:root[data-theme="dark"] .capability-card h4{color:#d5ddd5}
+:root[data-theme="dark"] .capability-heading h3 em{color:#8ba392}
+:root[data-theme="dark"] .capability-card>p,:root[data-theme="dark"] .capability-note{color:#aab6ac}
+:root[data-theme="dark"] .capability-tags span,:root[data-theme="dark"] .tool-groups span{background:#243129;border-color:#435247;color:#b7c3b8}
+:root[data-theme="dark"] .tool-groups b{color:#9ba99e}
+@media(max-width:760px){.capability-heading{grid-template-columns:1fr;gap:14px}.capability-grid{grid-template-columns:1fr}.capability-card{padding:20px}.capability-section{margin-top:55px;padding-top:35px}.tool-groups{gap:13px 10px}}
+@media(max-width:420px){.tool-groups{grid-template-columns:1fr}.capability-heading h3{font-size:34px}}
