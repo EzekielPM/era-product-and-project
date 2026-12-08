@@ -249,10 +249,9 @@ export default function Home() {
               <span className="construction-image-label">CONSTRUCTION PORTFOLIO</span>
             </div>
             <div className="construction-portfolio-copy">
-              <span className="eyebrow">10+ YEARS OF SITE & PROJECT DELIVERY</span>
-              <h4>See the work behind the experience.</h4>
-              <p>Explore selected residential, commercial and public-sector projects, with site photographs, project context and delivery responsibilities.</p>
-              <span className="construction-portfolio-link">Explore construction portfolio <span aria-hidden="true">↗</span></span>
+              <span className="eyebrow">CONSTRUCTION PROJECT EXPERIENCE</span>
+              <h4>Selected construction projects.</h4>
+              <span className="construction-portfolio-link">View construction portfolio <span aria-hidden="true">↗</span></span>
             </div>
           </a>
           <p className="construction-note">BOQs depend on the accuracy and completeness of the information supplied. Drawings or documents requiring statutory approval or professional certification must be reviewed and signed off by the appropriately registered professional.</p>
@@ -284,10 +283,10 @@ export default function Home() {
             </article>
             <article className="capability-card capability-tools">
               <span className="capability-index">04 / TOOLS & WORKING METHODS</span>
-              <h4>Use the right tools for the job</h4>
-              <p>Tools are selected to suit the work, from product planning and design collaboration to project documentation, analysis and delivery.</p>
+              <h4>A practical toolkit</h4>
+              <p>Selected tools for planning, collaboration, building and understanding how products perform.</p>
               <div className="tool-groups">
-                {toolGroups.map(group => <div key={group.title}><b>{group.title}</b><div className="tool-logo-list">{group.tools.map(tool => <ToolLogo key={tool.name} tool={tool}/>)}</div></div>)}
+                {toolGroups.map((group, index) => <div className="tool-group" key={group.title} style={{ "--tool-group-index": index } as React.CSSProperties}><b>{group.title}</b><div className="tool-logo-list">{group.tools.map(tool => <ToolLogo key={tool.name} tool={tool}/>)}</div></div>)}
               </div>
             </article>
           </div>
