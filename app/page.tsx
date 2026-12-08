@@ -49,12 +49,51 @@ const deliverables = [
 
 
 const workSamples = [
-  { code: "01", type: "PRODUCT DEFINITION", title: "MVP scope canvas", desc: "A focused first release, with the user problem, core journey, must-have features and what can wait.", meta: "FIRST RELEASE", rows: ["User problem & target audience", "Core journey and key actions", "Must-have / later / out of scope"], tags: ["Problem", "MVP", "Priorities"] },
-  { code: "02", type: "REQUIREMENTS", title: "Product requirements document", desc: "A shared reference that helps business, design, engineering and QA work from the same understanding.", meta: "PRODUCT BRIEF", rows: ["Context, goals and success measures", "Functional requirements", "User stories & acceptance criteria"], tags: ["PRD", "Stories", "Acceptance"] },
-  { code: "03", type: "GO-TO-MARKET", title: "GTM launch plan", desc: "A practical launch view covering audience, positioning, channels, readiness, owners and follow-through.", meta: "LAUNCH READINESS", rows: ["Audience & value proposition", "Channels, activities and owners", "Launch checklist & feedback loop"], tags: ["Audience", "Channels", "Launch"] },
-  { code: "04", type: "DECISION SUPPORT", title: "Prioritisation framework", desc: "A transparent way to compare requests using value, effort, risk and strategic fit.", meta: "DECISION MATRIX", rows: ["Define evaluation criteria", "Compare options consistently", "Record trade-offs and rationale"], tags: ["RICE", "MoSCoW", "Trade-offs"] },
-  { code: "05", type: "PRODUCT DIRECTION", title: "Roadmap & release view", desc: "A clear picture of what is being worked on, what depends on what and what each release is meant to achieve.", meta: "DELIVERY HORIZON", rows: ["Now — agreed priorities", "Next — validated follow-on work", "Later — options to revisit"], tags: ["Now", "Next", "Later"] },
-  { code: "06", type: "DELIVERY CONTROL", title: "Project health report", desc: "A concise view of progress, decisions, risks, blockers and the actions needed to keep work moving.", meta: "WEEKLY DELIVERY VIEW", rows: ["Milestones & progress", "Risks, blockers and decisions", "Owners and next actions"], tags: ["Status", "Risks", "Actions"] }
+  {
+    code: "01", type: "MVP DEFINITION & DELIVERY", name: "CANVOY", category: "Utility payments",
+    title: "Taking a bill-payment idea towards a focused MVP",
+    desc: "Worked across product definition and delivery coordination for a utility bill-payment platform. The work included shaping the MVP, organising the backlog and helping the team understand what needed to be ready before launch.",
+    role: "Product Intern → Lead Product Manager / Scrum Master",
+    work: ["Defined the MVP scope and an eight-week delivery roadmap", "Organised 42 Jira backlog items and priorities", "Coordinated Figma user flows, QA and security planning"],
+    status: "MVP planned; not launched",
+    tags: ["MVP scope", "Roadmap", "Backlog"]
+  },
+  {
+    code: "02", type: "MARKETPLACE PRODUCT WORK", name: "SIIQO", category: "Social commerce marketplace",
+    title: "Working through trust and selling journeys",
+    desc: "Product work around a marketplace experience for vendors and buyers. Focus areas included how sellers present their products, how buyers build confidence and how community features can support discovery and engagement.",
+    role: "Product management & feature development",
+    work: ["Worked on storefront and vendor experience requirements", "Explored escrow, proof-of-delivery and pay-on-delivery journeys", "Shaped community, group and promotional feature ideas"],
+    status: "Feature status varies by capability",
+    tags: ["Marketplace", "Trust flows", "Vendor tools"]
+  },
+  {
+    code: "03", type: "PRODUCT DOCUMENTATION & BUILD", name: "FOOTBALL FAN ARENA", category: "Football supporter community",
+    title: "Turning supporter rivalry into a structured product",
+    desc: "Defined the product experience for a football supporter community, covering club discovery, banter groups, predictions, leaderboards and moderation. The work is documented and implemented across web and Android, with validation still in progress.",
+    role: "Product definition, requirements & delivery coordination",
+    work: ["Prepared and secured approval for the PRD and FRS", "Defined club allegiance, group, prediction and leaderboard journeys", "Supported web and Android implementation and ongoing testing"],
+    status: "Web and Android builds in testing",
+    tags: ["PRD & FRS", "User journeys", "Testing"]
+  },
+  {
+    code: "04", type: "EARLY-STAGE PRODUCT BUILD", name: "QUEUELITE", category: "Queue management",
+    title: "Making the wait easier to understand",
+    desc: "An early product concept for restaurants and food businesses. Customers join a queue by QR code or with staff assistance, then follow their place in the queue through a browser instead of repeatedly asking for updates.",
+    role: "Product concept, scope & early implementation",
+    work: ["Defined the customer and staff-assisted queue journeys", "Selected a web-first approach for live browser updates", "Set up the Next.js and Supabase project foundation"],
+    status: "Early build; not presented as a launched service",
+    tags: ["Service design", "QR journey", "Web app"]
+  },
+  {
+    code: "05", type: "PRODUCT DISCOVERY & REQUIREMENTS", name: "HOMIQ", category: "Property management",
+    title: "Working through the rules behind property operations",
+    desc: "Product discovery and requirements work for a property-management platform. Much of the thinking is about making permissions, responsibilities, approvals and records clear enough to support real property operations.",
+    role: "Product discovery, decision documentation & requirements",
+    work: ["Defined organisation, property and responsibility-based access principles", "Worked through dual approval and sensitive-action rules", "Documented subscription, owner onboarding and data-retention decisions"],
+    status: "Product decisions and requirements; build not implied",
+    tags: ["Permissions", "Workflows", "Product rules"]
+  }
 ];
 
 const principles = [
@@ -138,24 +177,20 @@ export default function Home() {
           })}
         </div>
 
-        <div className="showcase-heading">
-          <div><p className="eyebrow"><span className="eyebrow-line"/> EXAMPLES OF THE WORK</p><h3>Not just advice.<br/><em>Useful working tools.</em></h3></div>
-          <p>Here are examples of the documents, frameworks and planning tools that can come out of the work. They are illustrative previews, not client-confidential documents or claims of past engagements.</p>
-        </div>
+        <div className="showcase-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> SELECTED PRODUCT WORK</p><h3>Real problems.<br/><em>Work in progress and practice.</em></h3></div>
+          <p>These are projects I have worked on in different ways — from defining an MVP and documenting requirements to coordinating delivery and shaping product decisions. I’m clear about what was planned, built and is still being tested.</p></div>
         <div className="work-sample-grid">
-          {workSamples.map((sample) => <article className="work-sample" key={sample.code}>
-            <div className="work-sample-top"><span>{sample.code} / {sample.type}</span><span className="sample-status">WORKING EXAMPLE</span></div>
-            <div className="sample-sheet">
-              <div className="sample-sheet-head"><span>ERA / {sample.meta}</span><span>OVERVIEW</span></div>
-              <h4>{sample.title}</h4>
-              <div className="sample-rule"/>
-              {sample.rows.map((line, index) => <div className="sample-row" key={line}><span className="sample-row-num">0{index+1}</span><span>{line}</span><i/></div>)}
-              <div className="sample-tags">{sample.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-            </div>
-            <h4 className="work-sample-title">{sample.title}</h4><p>{sample.desc}</p>
+          {workSamples.map((sample) => <article className="work-sample project-card" key={sample.code}>
+            <div className="work-sample-top"><span>{sample.code} / {sample.type}</span><span className="sample-status">{sample.status}</span></div>
+            <div className="project-card-heading"><div><span className="project-category">{sample.category}</span><h4>{sample.name}</h4></div><span className="project-mark">{sample.code}</span></div>
+            <h5 className="work-sample-title">{sample.title}</h5>
+            <p className="project-description">{sample.desc}</p>
+            <div className="project-role"><span>MY CONTRIBUTION</span><p>{sample.role}</p></div>
+            <div className="project-work"><span>WHAT THE WORK INVOLVED</span>{sample.work.map((line,index)=><div className="project-work-row" key={line}><span>0{index+1}</span><p>{line}</p></div>)}</div>
+            <div className="sample-tags">{sample.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
           </article>)}
         </div>
-        <p className="showcase-footnote"><ShieldCheck size={15}/> The format is adapted to the actual business, product, team and stage of work. No one-size-fits-all templates.</p>
+        <p className="showcase-footnote"><ShieldCheck size={15}/> Project descriptions reflect the work and stage stated here. Some products are still being tested or developed; not every planned feature is live.</p>
       </section>
 
       <section className="approach-section" id="approach">
