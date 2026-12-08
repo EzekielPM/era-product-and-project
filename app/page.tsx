@@ -6,7 +6,8 @@ import ThemeToggle from "./components/ThemeToggle";
 import {
   ArrowDown, ArrowUpRight, Check, Compass, Layers3, Menu,
   MessageCircle, MoveUpRight, Route, X, Target, ClipboardList, Workflow,
-  FileText, Lightbulb, ChartNoAxesCombined, ShieldCheck, Linkedin, CalendarDays, Mail
+  FileText, Lightbulb, ChartNoAxesCombined, ShieldCheck, Linkedin, CalendarDays, Mail,
+  HardHat, Ruler, ClipboardCheck
 } from "lucide-react";
 
 const portfolioUrl = "https://ezekiel-ayodeji-portfolio.vercel.app";
@@ -178,7 +179,7 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow">INDEPENDENT PRODUCT & PROJECT PRACTICE</div>
           <h1>Build the right thing.<br/><em>Deliver it well.</em></h1>
-          <p className="hero-lede">ERA helps businesses shape product ideas, improve customer journeys and organise delivery, from early decisions through to day-to-day execution.</p>
+          <p className="hero-lede">ERA helps businesses shape product ideas, improve customer journeys, organise delivery and get practical support with construction projects.</p>
           <div className="hero-actions">
             <a className="button button-dark" href="/discuss">Discuss a project <ArrowUpRight size={17}/></a>
             <a className="text-link" href="#services">Explore services <ArrowDown size={16}/></a>
@@ -186,7 +187,7 @@ export default function Home() {
           <div className="hero-signature">ERA PRODUCT & PROJECT</div>
         </div>
         <div className="hero-art practice-art" aria-label="Three connected areas of product and project support">
-          <div className="practice-art-heading"><span>HOW THE WORK CONNECTS</span><span>ERA / PRACTICE</span></div>
+          <div className="practice-art-heading"><span>WHERE ERA CAN HELP</span><span>ERA / PRACTICE</span></div>
           <div className="practice-step">
             <span className="practice-step-number">01</span>
             <div><small>PRODUCT</small><h3>Decide what is worth building.</h3><p>Discovery, product direction and a focused first release.</p></div>
@@ -199,7 +200,8 @@ export default function Home() {
             <span className="practice-step-number">03</span>
             <div><small>PROJECT & DELIVERY</small><h3>Give the work a structure.</h3><p>Requirements, ownership, milestones and follow-through.</p></div>
           </div>
-          <div className="practice-art-foot"><span>STRATEGY</span><i/><span>EXPERIENCE</span><i/><span>DELIVERY</span></div>
+          <div className="practice-step practice-step-construction"><span className="practice-step-number">04</span><div><small>CONSTRUCTION</small><h3>Plan the work with care.</h3><p>Construction briefs, BOQs, drawing preparation and HSE guidance.</p></div></div>
+          <div className="practice-art-foot"><span>PRODUCT</span><i/><span>DELIVERY</span><i/><span>CONSTRUCTION</span></div>
         </div>
         <div className="hero-bottom"><span>PRODUCT THINKING</span><span>PROJECT LEADERSHIP</span><span>DELIVERY DISCIPLINE</span><span className="scroll-note">SCROLL TO EXPLORE ↓</span></div>
       </section>
@@ -215,7 +217,7 @@ export default function Home() {
       <section className="section-shell section-pad" id="services">
         <div className="section-heading">
           <div><p className="eyebrow">SERVICES</p><h2>Support for products,<br/><em>customers and delivery.</em></h2></div>
-          <p className="heading-aside">The support can be focused on one part of the work or span product decisions, customer experience and delivery coordination.</p>
+          <p className="heading-aside">Two connected areas of support: product and business delivery, alongside practical construction consultancy.</p>
         </div>
         <div className="service-grid">
           {services.map((service) => {
@@ -230,6 +232,20 @@ export default function Home() {
         </div>
 
 
+        <section className="construction-practice" aria-labelledby="construction-heading">
+          <div className="construction-practice-heading">
+            <div><p className="eyebrow">CONSTRUCTION & BUILT ENVIRONMENT</p><h3 id="construction-heading">Practical support<br/><em>for construction work.</em></h3></div>
+            <p>Support for individuals, contractors and businesses that need help preparing, planning or understanding construction work. The scope is agreed around the project, available information and required professional approvals.</p>
+          </div>
+          <div className="construction-offers">
+            <article><span className="construction-icon"><HardHat size={20}/></span><div><h4>Construction consultation & briefs</h4><p>Project scoping, construction briefs, early planning input and practical review of the work to be carried out.</p></div></article>
+            <article><span className="construction-icon"><ClipboardCheck size={20}/></span><div><h4>BOQ preparation</h4><p>Bill of Quantities preparation and quantity take-offs based on the drawings, specifications and project information provided.</p></div></article>
+            <article><span className="construction-icon"><Ruler size={20}/></span><div><h4>Drawing preparation</h4><p>Construction drawing and drafting support, with the drawing type and level of detail agreed before work begins.</p></div></article>
+            <article><span className="construction-icon"><ShieldCheck size={20}/></span><div><h4>HSE guidance</h4><p>Practical health, safety and environment guidance to support safer planning and site practices.</p></div></article>
+          </div>
+          <p className="construction-note">BOQs depend on the accuracy and completeness of the information supplied. Drawings or documents requiring statutory approval or professional certification must be reviewed and signed off by the appropriately registered professional.</p>
+        </section>
+
         <section className="capability-section" id="capabilities">
           <div className="capability-heading">
             <div><p className="eyebrow">CAPABILITIES</p><h3>Good judgement, backed<br/><em>by practical tools.</em></h3></div>
@@ -237,33 +253,27 @@ export default function Home() {
           </div>
           <div className="capability-grid">
             <article className="capability-card">
-              <span className="capability-index">01 / UNDERSTAND THE NEED</span>
-              <h4>Work out what is worth solving</h4>
-              <p>Get closer to the people, business goals and practical constraints behind the request before deciding what to build or change.</p>
-              <div className="capability-tags">
-                {["Product discovery","User research","Problem definition","Customer pain points","Stakeholder interviews","Product strategy","Opportunity assessment","Jobs to Be Done","Design thinking","Root-cause analysis"].map(item=><span key={item}>{item}</span>)}
-              </div>
+              <span className="capability-index">01 / PRODUCT & CUSTOMER</span>
+              <h4>Shape useful product experiences</h4>
+              <p>Understand customer needs, choose the right priorities and improve how people discover, use and return to a product.</p>
+              <ul className="capability-list"><li>Product discovery and user research</li><li>Product strategy and MVP definition</li><li>Feature prioritisation and roadmapping</li><li>Customer journeys, acquisition, CRM and retention</li><li>Sportsbook and iGaming product support</li></ul>
             </article>
             <article className="capability-card">
-              <span className="capability-index">02 / SHAPE THE SOLUTION</span>
-              <h4>Give the team a clear way forward</h4>
-              <p>Turn business needs into a focused product direction, clear requirements and decisions the team can understand and act on.</p>
-              <div className="capability-tags">
-                {["MVP definition","Feature prioritisation","User stories","Acceptance criteria","PRDs and FRS","User journeys","Requirements analysis","Roadmapping","RICE","MoSCoW","Kano Model"].map(item=><span key={item}>{item}</span>)}
-              </div>
+              <span className="capability-index">02 / PROJECT & OPERATIONS</span>
+              <h4>Organise the work and follow through</h4>
+              <p>Turn decisions into clear responsibilities, workable plans and visible progress across teams and projects.</p>
+              <ul className="capability-list"><li>PRDs, FRS, user stories and acceptance criteria</li><li>Project planning, schedules and milestones</li><li>Backlog, sprint and workstream coordination</li><li>Risk tracking, QA coordination and reporting</li><li>Stakeholder alignment and process improvement</li></ul>
             </article>
             <article className="capability-card">
-              <span className="capability-index">03 / ORGANISE DELIVERY</span>
-              <h4>Keep work visible and moving</h4>
-              <p>Bring people, priorities and dependencies together so progress is easier to follow and issues are raised early.</p>
-              <div className="capability-tags">
-                {["Agile and Scrum","Backlog management","Sprint planning","Project scheduling","Milestone tracking","Risk management","Stakeholder alignment","QA coordination","Process improvement","Release planning"].map(item=><span key={item}>{item}</span>)}
-              </div>
+              <span className="capability-index">03 / CONSTRUCTION</span>
+              <h4>Prepare and plan construction work</h4>
+              <p>Practical support for defining the work, preparing project information and improving site readiness.</p>
+              <ul className="capability-list"><li>Construction consultation and project briefs</li><li>BOQ preparation and quantity take-offs</li><li>Construction drawing and drafting support</li><li>HSE guidance and site-safety planning</li><li>Construction planning and coordination</li></ul>
             </article>
             <article className="capability-card capability-tools">
-              <span className="capability-index">04 / THE TOOLS I USE</span>
-              <h4>Practical tools for real work</h4>
-              <p>I choose tools around the work at hand, whether that means planning a product, mapping an experience, documenting a decision or coordinating delivery.</p>
+              <span className="capability-index">04 / TOOLS & WORKING METHODS</span>
+              <h4>Use the right tools for the job</h4>
+              <p>Tools are selected to suit the work, from product planning and design collaboration to project documentation, analysis and delivery.</p>
               <div className="tool-groups">
                 {toolGroups.map(group => <div key={group.title}><b>{group.title}</b><div className="tool-logo-list">{group.tools.map(tool => <ToolLogo key={tool.name} tool={tool}/>)}</div></div>)}
               </div>
@@ -373,8 +383,8 @@ export default function Home() {
           <div className="about-content">
             <h2>Product decisions<br/>and delivery support<br/><em>grounded in practice.</em></h2>
             <p className="about-lede">ERA is an independent product and project practice for businesses that need thoughtful product work and dependable delivery support.</p>
-            <p>The work covers product discovery, requirements, customer journeys, prioritisation and delivery coordination. Support can be brought in for a defined piece of work or continued across planning, implementation and improvement.</p>
-            <p>The practice is informed by more than a decade of project and construction management experience, alongside product management work across fintech, e-commerce and iGaming. That mix keeps the work practical: plans account for real constraints, responsibilities are explicit and progress is checked rather than assumed.</p>
+            <p>The work covers product discovery, requirements, customer journeys, prioritisation and delivery coordination, alongside construction consultation, briefs, BOQs, drawing preparation and HSE guidance. Support can be brought in for a defined piece of work or continued across planning, implementation and improvement.</p>
+            <p>The practice brings together more than a decade of project and construction management experience with product management work across fintech, e-commerce and iGaming. That mix supports both digital product delivery and practical construction work, with attention to real constraints, clear responsibilities and work that can be checked.</p>
             <div className="strength-tags"><span>PRODUCT STRATEGY</span><span>REQUIREMENTS CLARITY</span><span>AGILE DELIVERY</span><span>PROJECT LEADERSHIP</span><span>STAKEHOLDER ALIGNMENT</span></div>
           </div>
         </div>
@@ -398,8 +408,8 @@ export default function Home() {
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
 
       <footer className="site-footer">
-        <div className="section-shell footer-main"><BrandMark/><p>Product strategy.<br/>Customer experience.<br/>Project delivery.</p><a href="#home" className="back-top">BACK TO TOP ↑</a></div>
-        <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} ERA Product & Project</span><span>PRODUCT MANAGEMENT & PROJECT DELIVERY SERVICES</span><a href={portfolioUrl} target="_blank" rel="noreferrer">PORTFOLIO <ArrowUpRight size={12}/></a><a href="/discuss">DISCUSS A PROJECT <ArrowUpRight size={12}/></a></div>
+        <div className="section-shell footer-main"><BrandMark/><p>Product strategy.<br/>Customer experience.<br/>Project and construction delivery.</p><a href="#home" className="back-top">BACK TO TOP ↑</a></div>
+        <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} ERA Product & Project</span><span>PRODUCT, PROJECT & CONSTRUCTION SUPPORT</span><a href={portfolioUrl} target="_blank" rel="noreferrer">PORTFOLIO <ArrowUpRight size={12}/></a><a href="/discuss">DISCUSS A PROJECT <ArrowUpRight size={12}/></a></div>
       </footer>
     </main>
   );
