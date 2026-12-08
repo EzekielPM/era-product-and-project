@@ -18,33 +18,33 @@ const services = [
     number: "01",
     icon: Compass,
     title: "Product Management & Strategy",
-    intro: "Have an idea but feel unsure what to build first? I help you understand the problem, the people you are building for and which parts of the idea deserve attention first.",
+    intro: "For teams shaping a new product or deciding what an existing product should do next. The work starts with the customer problem, business context and constraints.",
     items: ["Product discovery and problem definition", "Product strategy and opportunity assessment", "MVP scope and feature prioritisation", "Product roadmaps and release planning"],
-    outcome: "A clear direction, a focused scope and a practical plan."
+    outcome: "A product direction the team can explain, prioritise and act on."
   },
   {
     number: "02",
     icon: Layers3,
     title: "Technical Product Delivery",
-    intro: "I turn business needs and product decisions into clear work that designers, developers and testers can understand and deliver.",
+    intro: "For teams that need decisions translated into requirements, prioritised backlogs and coordinated work across design, development and QA.",
     items: ["Product requirements documents (PRDs)", "User stories and acceptance criteria", "Backlog and sprint organisation", "Developer, designer and QA coordination"],
-    outcome: "Shared understanding and better-controlled product delivery."
+    outcome: "Requirements and delivery plans that reduce avoidable confusion."
   },
   {
     number: "03",
     icon: Target,
     title: "Customer Acquisition, CRM & Retention",
-    intro: "I help businesses make the customer journey clearer, from first contact and sign-up through engagement, repeat use and retention.",
+    intro: "For businesses looking to improve how customers discover, join, use and return to a product. The focus is on the journey, not just the campaign.",
     items: ["Customer acquisition journeys and funnel review", "CRM planning and customer segmentation", "Lifecycle communication and campaign journeys", "Engagement, loyalty and retention improvements"],
-    outcome: "A more joined-up customer journey, with clearer ways to attract and keep customers."
+    outcome: "A more considered journey from acquisition through engagement and retention."
   },
   {
     number: "04",
     icon: Route,
     title: "Project, Operations & iGaming Support",
-    intro: "I organise complex work and support product and operational teams, including businesses in sportsbook and iGaming.",
+    intro: "For teams managing interdependent work, operational processes or sportsbook and iGaming customer experiences.",
     items: ["Project plans, schedules and delivery milestones", "Sportsbook product flows and customer journeys", "Promotions, bonus and CRM experience planning", "Workstream coordination, reporting and process improvement"],
-    outcome: "Clear ownership, coordinated delivery and customer experiences that are easier to manage."
+    outcome: "Visible responsibilities, coordinated work and better-managed customer journeys."
   }
 ];
 
@@ -177,62 +177,45 @@ export default function Home() {
       <section className="hero section-shell">
         <div className="hero-copy">
           <div className="eyebrow">INDEPENDENT PRODUCT & PROJECT PRACTICE</div>
-          <h1>Good ideas need<br/><em>clear direction.</em></h1>
-          <p className="hero-lede">I help businesses define the right products, organise complex work and bring teams together to deliver with purpose.</p>
+          <h1>Build the right thing.<br/><em>Deliver it well.</em></h1>
+          <p className="hero-lede">ERA helps businesses shape product ideas, improve customer journeys and organise delivery, from early decisions through to day-to-day execution.</p>
           <div className="hero-actions">
             <a className="button button-dark" href="/discuss">Discuss a project <ArrowUpRight size={17}/></a>
             <a className="text-link" href="#services">Explore services <ArrowDown size={16}/></a>
           </div>
           <div className="hero-signature">ERA PRODUCT & PROJECT</div>
         </div>
-        <div className="hero-art workspace-art" aria-label="Illustrated product and project workspace showing priorities, roadmap and delivery progress">
-          <div className="workspace-topbar">
-            <div className="workspace-brand"><span className="workspace-mark">E</span><span>PROJECT OVERVIEW</span></div>
-            <span className="workspace-period">DELIVERY SPACE / 01</span>
+        <div className="hero-art practice-art" aria-label="Three connected areas of product and project support">
+          <div className="practice-art-heading"><span>HOW THE WORK CONNECTS</span><span>ERA / PRACTICE</span></div>
+          <div className="practice-step">
+            <span className="practice-step-number">01</span>
+            <div><small>PRODUCT</small><h3>Decide what is worth building.</h3><p>Discovery, product direction and a focused first release.</p></div>
           </div>
-          <div className="workspace-content">
-            <div className="workspace-heading">
-              <div><span className="workspace-kicker">PRODUCT DIRECTION</span><h3>From idea to delivery</h3><p>A clear view of what matters next.</p></div>
-              <span className="workspace-state"><i/> IN PROGRESS</span>
-            </div>
-            <div className="workspace-stats">
-              <div><span>PROJECT FOCUS</span><strong>01</strong><small>Clear priorities</small></div>
-              <div><span>ROADMAP</span><strong>04</strong><small>Planned stages</small></div>
-              <div><span>NEXT STEP</span><strong>02</strong><small>Actions agreed</small></div>
-            </div>
-            <div className="workspace-lower">
-              <div className="workspace-roadmap">
-                <div className="workspace-section-title"><strong>Delivery roadmap</strong><span>VIEW PLAN ↗</span></div>
-                <div className="roadmap-item complete"><i/><div><strong>Understand the problem</strong><small>Discovery and direction</small></div><b>DONE</b></div>
-                <div className="roadmap-item active"><i/><div><strong>Define the right work</strong><small>Scope and priorities</small></div><b>NOW</b></div>
-                <div className="roadmap-item"><i/><div><strong>Build and validate</strong><small>Team delivery and feedback</small></div></div>
-              </div>
-              <div className="workspace-priorities">
-                <div className="workspace-section-title"><strong>Current priorities</strong><span>03 ITEMS</span></div>
-                <div className="priority-line"><i/> Agree the outcome</div>
-                <div className="priority-line"><i/> Align the team</div>
-                <div className="priority-line"><i/> Track what moves</div>
-                <div className="workspace-progress"><div><span>DELIVERY CLARITY</span><b>ON TRACK</b></div><span className="progress-track"><i/></span></div>
-              </div>
-            </div>
+          <div className="practice-step">
+            <span className="practice-step-number">02</span>
+            <div><small>CUSTOMER EXPERIENCE</small><h3>Make the journey work better.</h3><p>Acquisition, engagement, CRM and retention.</p></div>
           </div>
-          <div className="workspace-foot"><span>THOUGHTFUL PRODUCT WORK</span><span>DISCIPLINED PROJECT DELIVERY</span></div>
+          <div className="practice-step">
+            <span className="practice-step-number">03</span>
+            <div><small>PROJECT & DELIVERY</small><h3>Give the work a structure.</h3><p>Requirements, ownership, milestones and follow-through.</p></div>
+          </div>
+          <div className="practice-art-foot"><span>STRATEGY</span><i/><span>EXPERIENCE</span><i/><span>DELIVERY</span></div>
         </div>
         <div className="hero-bottom"><span>PRODUCT THINKING</span><span>PROJECT LEADERSHIP</span><span>DELIVERY DISCIPLINE</span><span className="scroll-note">SCROLL TO EXPLORE ↓</span></div>
       </section>
 
       <section className="intro-band">
         <div className="section-shell intro-grid">
-          <p className="eyebrow light-eyebrow">THE WORK I DO</p>
-          <h2>From a promising idea<br/>to <em>work that moves.</em></h2>
-          <p className="intro-text">You might have an idea you want to turn into a product, a team that needs clearer direction, or a project that has become difficult to coordinate. My role is to help you work out what needs to happen next, put a sensible plan around it and keep the people involved moving in the same direction.</p>
+          <p className="eyebrow light-eyebrow">WHERE ERA GETS INVOLVED</p>
+          <h2>When the work gets complex,<br/><em>make the next move clear.</em></h2>
+          <p className="intro-text">An idea may need testing before anyone starts building. An existing product may need a better customer journey. A delivery team may need priorities, ownership and decisions brought back into focus. ERA provides practical support around those moments, shaped by the needs of the business and the people doing the work.</p>
         </div>
       </section>
 
       <section className="section-shell section-pad" id="services">
         <div className="section-heading">
-          <div><p className="eyebrow">WHAT I CAN HELP WITH</p><h2>The right support<br/><em>for the work ahead.</em></h2></div>
-          <p className="heading-aside">You do not need to arrive with everything figured out. We can start with the problem you are trying to solve and work out what kind of support makes sense.</p>
+          <div><p className="eyebrow">SERVICES</p><h2>Support for products,<br/><em>customers and delivery.</em></h2></div>
+          <p className="heading-aside">The support can be focused on one part of the work or span product decisions, customer experience and delivery coordination.</p>
         </div>
         <div className="service-grid">
           {services.map((service) => {
@@ -249,8 +232,8 @@ export default function Home() {
 
         <section className="capability-section" id="capabilities">
           <div className="capability-heading">
-            <div><p className="eyebrow">THE THINKING AND TOOLS BEHIND THE WORK</p><h3>Clearer decisions.<br/><em>More confident delivery.</em></h3></div>
-            <p>Good product work is more than a list of features. It means understanding what is getting in the way, choosing a sensible response and helping the right people take it forward. These are the skills and tools I bring to that work.</p>
+            <div><p className="eyebrow">CAPABILITIES</p><h3>Good judgement, backed<br/><em>by practical tools.</em></h3></div>
+            <p>The methods and tools depend on the job. Research and prioritisation help shape the decision; documentation, collaboration and delivery tools help turn it into work a team can carry through.</p>
           </div>
           <div className="capability-grid">
             <article className="capability-card">
@@ -287,14 +270,14 @@ export default function Home() {
             </article>
           </div>
           <div className="capability-bottom">
-            <p><strong>The point is not the software.</strong> It is better decisions, shared understanding and work that keeps moving.</p>
+            <p><strong>Tools are there to serve the work.</strong> The important part is choosing the right method, keeping decisions visible and making the next action clear.</p>
             <a href="/discuss">Talk through what you are working on <ArrowUpRight size={15}/></a>
           </div>
         </section>
 
         <div className="showcase-heading">
-          <div><p className="eyebrow">SELECTED WORK</p><h3>Real product challenges.<br/><em>Practical delivery work.</em></h3></div>
-          <p>A few examples of the product and delivery challenges I have worked on. They offer context for my approach, without pretending every engagement or product journey looks the same.</p>
+          <div><p className="eyebrow">WORK IN PRACTICE</p><h3>Different products.<br/><em>Real delivery challenges.</em></h3></div>
+          <p>These examples show the kind of product decisions, delivery work and operational thinking ERA can support. Each project is at a different stage, and the status shown reflects that.</p>
         </div>
         <div className="work-sample-grid work-carousel">
           {workSamples.map((sample) => <article className="work-sample project-card" key={sample.code}>
@@ -321,9 +304,9 @@ export default function Home() {
       <section className="approach-section" id="approach">
         <div className="section-shell approach-grid">
           <div className="approach-heading">
-            <p className="eyebrow light-eyebrow">MY CONVICTION</p>
-            <h2>Clarity should<br/>come before<br/><em>activity.</em></h2>
-            <p>Busy is not the same as progress. Before pushing work forward, I believe in making sure we understand what we are trying to achieve and why it matters.</p>
+            <p className="eyebrow light-eyebrow">HOW ERA WORKS</p>
+            <h2>Understand first.<br/>Agree the work.<br/><em>Stay accountable.</em></h2>
+            <p>No borrowed playbook or unnecessary process. The approach is shaped around the problem, the team, the available time and what a useful result needs to look like.</p>
             <a className="light-link" href="/discuss">Let’s put that into practice <ArrowUpRight size={16}/></a>
           </div>
           <div className="principle-list">
@@ -334,8 +317,8 @@ export default function Home() {
 
       <section className="section-shell section-pad deliverables-section" id="deliverables">
         <div className="section-heading">
-          <div><p className="eyebrow">THE OUTPUT, NOT JUST THE ACTIVITY</p><h2>Clear thinking.<br/><em>Tangible work.</em></h2></div>
-          <p className="heading-aside">These are some of the practical things I may prepare during an engagement. The right outputs depend on the problem, the team and how much work has already been done.</p>
+          <div><p className="eyebrow">PRACTICAL OUTPUTS</p><h2>Useful work you<br/><em>can take forward.</em></h2></div>
+          <p className="heading-aside">Depending on the engagement, this may include documents, plans and working agreements that the team can use after the initial work is complete.</p>
         </div>
         <div className="deliverable-grid">
           {deliverables.map((item, i) => {
@@ -353,7 +336,7 @@ export default function Home() {
 
       <section className="trust-section">
         <div className="section-shell trust-inner">
-          <div><p className="eyebrow">WHAT YOU CAN EXPECT</p><h2>A working relationship<br/><em>built on clarity.</em></h2></div>
+          <div><p className="eyebrow">WORKING WITH ERA</p><h2>No guesswork about<br/><em>where things stand.</em></h2></div>
           <div className="trust-points">
             <article><span>01</span><div><h3>Agreed scope</h3><p>We define what is included, what is not and what a useful outcome looks like before work begins.</p></div></article>
             <article><span>02</span><div><h3>Decisions in the open</h3><p>Important choices, assumptions and changes are documented so people are not left guessing.</p></div></article>
@@ -387,12 +370,12 @@ export default function Home() {
 
       <section className="about-section" id="about">
         <div className="section-shell about-grid">
-          <div className="about-label"><p className="eyebrow">A LITTLE ABOUT ME</p><span className="about-index">ERA / 2026</span></div>
+          <div className="about-label"><p className="eyebrow">ABOUT THE PRACTICE</p><span className="about-index">ERA / PRODUCT & PROJECT</span></div>
           <div className="about-content">
-            <h2>Product thinking.<br/>Project discipline.<br/><em>A practical mindset.</em></h2>
-            <p className="about-lede">ERA Product & Project is an independent practice helping businesses bring product ideas, customer journeys and complex delivery work into clearer focus.</p>
-            <p>In product work, that can mean getting closer to the problem before a team starts building, deciding what belongs in an early version, writing requirements or helping a delivery team stay aligned. In project work, it can mean organising activities, tracking milestones, working through dependencies and making sure important decisions do not get lost.</p>
-            <p>Before focusing on product management, I spent more than a decade working in project and construction management. That experience still shapes how I work: plans need to make sense in the real world, responsibilities should be clear, and progress should be visible rather than assumed.</p>
+            <h2>Product decisions<br/>and delivery support<br/><em>grounded in practice.</em></h2>
+            <p className="about-lede">ERA is an independent product and project practice for businesses that need thoughtful product work and dependable delivery support.</p>
+            <p>The work covers product discovery, requirements, customer journeys, prioritisation and delivery coordination. Support can be brought in for a defined piece of work or continued across planning, implementation and improvement.</p>
+            <p>The practice is informed by more than a decade of project and construction management experience, alongside product management work across fintech, e-commerce and iGaming. That mix keeps the work practical: plans account for real constraints, responsibilities are explicit and progress is checked rather than assumed.</p>
             <div className="strength-tags"><span>PRODUCT STRATEGY</span><span>REQUIREMENTS CLARITY</span><span>AGILE DELIVERY</span><span>PROJECT LEADERSHIP</span><span>STAKEHOLDER ALIGNMENT</span></div>
           </div>
         </div>
@@ -400,7 +383,7 @@ export default function Home() {
 
       <section className="portfolio-cta">
         <div className="section-shell portfolio-inner">
-          <div><p className="eyebrow light-eyebrow">SEE THE WORK IN PRACTICE</p><h2>Curious about<br/>what I’ve <em>worked on?</em></h2><p>Explore the portfolio for product work, delivery examples and the thinking behind selected projects.</p></div>
+          <div><p className="eyebrow light-eyebrow">SEE THE WORK IN PRACTICE</p><h2>Curious about<br/>what I’ve <em>worked on?</em></h2><p>For a closer look at selected product work, responsibilities and project experience, visit the portfolio.</p></div>
           <a className="portfolio-button" href={portfolioUrl} target="_blank" rel="noreferrer"><span>Explore my portfolio</span><span className="portfolio-arrow"><MoveUpRight size={22}/></span></a>
           <span className="portfolio-watermark">ERA</span>
         </div>
@@ -416,7 +399,7 @@ export default function Home() {
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
 
       <footer className="site-footer">
-        <div className="section-shell footer-main"><BrandMark/><p>Clarity in thinking.<br/>Structure in planning.<br/>Confidence in delivery.</p><a href="#home" className="back-top">BACK TO TOP ↑</a></div>
+        <div className="section-shell footer-main"><BrandMark/><p>Product strategy.<br/>Customer experience.<br/>Project delivery.</p><a href="#home" className="back-top">BACK TO TOP ↑</a></div>
         <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} ERA Product & Project</span><span>PRODUCT MANAGEMENT & PROJECT DELIVERY SERVICES</span><a href={portfolioUrl} target="_blank" rel="noreferrer">PORTFOLIO <ArrowUpRight size={12}/></a><a href="/discuss">DISCUSS A PROJECT <ArrowUpRight size={12}/></a></div>
       </footer>
     </main>
