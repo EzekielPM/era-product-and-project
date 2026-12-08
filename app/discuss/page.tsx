@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, MessageCircle, Linkedin, CalendarDays } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MessageCircle, Linkedin, CalendarDays } from "lucide-react";
 import { useState } from "react";
 
 const email = "Olusola40@gmail.com";
