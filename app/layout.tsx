@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ERA Product & Project | Clarity. Structure. Delivery.",
-  description: "Product management and project delivery services by Olusola Ayodeji Ezekiel. Turning business ideas into clearly defined products and well-managed delivery.",
+  title: "ERA Product & Project | Product Management & Project Delivery",
+  description: "Practical product management and project delivery support by Olusola Ayodeji Ezekiel. Get help defining a product, organising delivery or bringing a complex project under control.",
   openGraph: {
     title: "ERA Product & Project",
     description: "Product Management & Project Delivery Services",
