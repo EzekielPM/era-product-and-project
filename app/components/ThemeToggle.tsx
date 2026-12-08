@@ -14,7 +14,7 @@ const themes = [
 type ThemeId = (typeof themes)[number]["id"];
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<ThemeId>("blue");
+  const [theme, setTheme] = useState<ThemeId>("cream");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
