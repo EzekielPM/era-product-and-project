@@ -56,9 +56,9 @@ export default function ThemeToggle() {
     if (Math.abs(dx) + Math.abs(dy) > 8) dragged.current = true;
   }
 
-  function endDrag() {
+  function endDrag(event: React.PointerEvent<HTMLDivElement>) {
     if (dragged.current) {
-      const nextDock: Dock = dragStart.current && dragStart.current.x > window.innerWidth / 2 ? "left" : "right";
+      const nextDock: Dock = event.clientX < window.innerWidth / 2 ? "left" : "right";
       setDock(nextDock);
       window.localStorage.setItem("era-theme-dock", nextDock);
       suppressClick.current = true;
