@@ -284,9 +284,8 @@ export default function Home() {
             <div className="project-card-topline"><span className="project-number">{sample.code}</span><span className="project-type">{sample.type}</span><span className="sample-status">{sample.status}</span></div>
             <div className="project-card-body">
               <div className="project-overview">
-                <p className="project-category">SELECTED WORK</p>
-                <h4>{sample.category}</h4>
-                <h5 className="work-sample-title">{sample.title}</h5>
+                <p className="project-category">CASE NOTE</p>
+                <h4 className="work-sample-title">{sample.title}</h4>
                 <p className="project-description">{sample.desc}</p>
                 <div className="project-role"><span>MY CONTRIBUTION</span><p>{sample.role}</p></div>
               </div>
