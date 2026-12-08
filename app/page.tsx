@@ -243,6 +243,18 @@ export default function Home() {
             <article><span className="construction-icon"><Ruler size={20}/></span><div><h4>Drawing preparation</h4><p>Construction drawing and drafting support, with the drawing type and level of detail agreed before work begins.</p></div></article>
             <article><span className="construction-icon"><ShieldCheck size={20}/></span><div><h4>HSE guidance</h4><p>Practical health, safety and environment guidance to support safer planning and site practices.</p></div></article>
           </div>
+          <a className="construction-portfolio-card" href="https://ezekiel-ayodeji-construction-portfo.vercel.app/" target="_blank" rel="noreferrer" aria-label="Explore the construction portfolio">
+            <div className="construction-portfolio-image">
+              <img src="https://ezekiel-ayodeji-construction-portfo.vercel.app/assets/construction-profile-cover.jpg" alt="Construction project featured on the construction portfolio homepage" loading="lazy"/>
+              <span className="construction-image-label">CONSTRUCTION PORTFOLIO</span>
+            </div>
+            <div className="construction-portfolio-copy">
+              <span className="eyebrow">10+ YEARS OF SITE & PROJECT DELIVERY</span>
+              <h4>See the work behind the experience.</h4>
+              <p>Explore selected residential, commercial and public-sector projects, with site photographs, project context and delivery responsibilities.</p>
+              <span className="construction-portfolio-link">Explore construction portfolio <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
           <p className="construction-note">BOQs depend on the accuracy and completeness of the information supplied. Drawings or documents requiring statutory approval or professional certification must be reviewed and signed off by the appropriately registered professional.</p>
         </section>
 
