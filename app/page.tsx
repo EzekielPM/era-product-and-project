@@ -26,17 +26,25 @@ const services = [
     number: "02",
     icon: Layers3,
     title: "Technical Product Delivery",
-    intro: "When a product idea is ready to move into development, I help turn conversations and business needs into clear instructions that designers, developers and testers can work from.",
+    intro: "I turn business needs and product decisions into clear work that designers, developers and testers can understand and deliver.",
     items: ["Product requirements documents (PRDs)", "User stories and acceptance criteria", "Backlog and sprint organisation", "Developer, designer and QA coordination"],
     outcome: "Shared understanding and better-controlled product delivery."
   },
   {
     number: "03",
+    icon: Target,
+    title: "Customer Acquisition, CRM & Retention",
+    intro: "I help businesses make the customer journey clearer, from first contact and sign-up through engagement, repeat use and retention.",
+    items: ["Customer acquisition journeys and funnel review", "CRM planning and customer segmentation", "Lifecycle communication and campaign journeys", "Engagement, loyalty and retention improvements"],
+    outcome: "A more joined-up customer journey, with clearer ways to attract and keep customers."
+  },
+  {
+    number: "04",
     icon: Route,
-    title: "Project & Operational Management",
-    intro: "When several people, tasks or deadlines need to come together, I help organise the work, make responsibilities clear and keep progress visible.",
-    items: ["Project plans, schedules and milestones", "Workstream and stakeholder coordination", "Progress tracking and reporting", "Process review and operational improvement"],
-    outcome: "A coordinated team with visible progress and clear ownership."
+    title: "Project, Operations & iGaming Support",
+    intro: "I organise complex work and support product and operational teams, including businesses in sportsbook and iGaming.",
+    items: ["Project plans, schedules and delivery milestones", "Sportsbook product flows and customer journeys", "Promotions, bonus and CRM experience planning", "Workstream coordination, reporting and process improvement"],
+    outcome: "Clear ownership, coordinated delivery and customer experiences that are easier to manage."
   }
 ];
 
@@ -345,6 +353,14 @@ export default function Home() {
             <article><span>04</span><div><h3>A useful handover</h3><p>Work is organised so the team can understand what has been decided and continue with confidence.</p></div></article>
             <article><span>05</span><div><h3>Room for what comes next</h3><p>Where ongoing support is useful, we agree the next phase clearly so improvements and delivery do not lose momentum.</p></div></article>
           </div>
+        </div>
+      </section>
+
+      <section className="product-room-strip" id="product-room">
+        <div className="section-shell product-room-inner">
+          <div><p className="eyebrow">IDEAS, CONVERSATIONS & PRACTICAL PRODUCT THINKING</p><h2>Product Room <em>with Era.</em></h2></div>
+          <p>Product work does not happen in a vacuum. Through Product Room with Era, I share conversations and practical perspectives on product thinking, customer experience, growth, iGaming and the realities of getting work delivered.</p>
+          <a href="https://www.youtube.com/@EraProductRoom" target="_blank" rel="noreferrer">Explore Product Room <ArrowUpRight size={15}/></a>
         </div>
       </section>
 
