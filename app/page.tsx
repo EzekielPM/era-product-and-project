@@ -204,47 +204,50 @@ export default function Home() {
 
         <section className="capability-section" id="capabilities">
           <div className="capability-heading">
-            <div><p className="eyebrow">HOW I THINK. HOW I DELIVER.</p><h3>Good decisions need<br/><em>the right tools and skills.</em></h3></div>
-            <p>I bring together product judgement, structured problem-solving and practical delivery tools. The aim is not to create more documents or meetings. It is to help people make better decisions and move the work forward.</p>
+            <div><p className="eyebrow">THE THINKING AND TOOLS BEHIND THE WORK</p><h3>Clearer decisions.<br/><em>More confident delivery.</em></h3></div>
+            <p>Good product work is more than a list of features. It means understanding what is getting in the way, choosing a sensible response and helping the right people take it forward. These are the skills and tools I bring to that work.</p>
           </div>
           <div className="capability-grid">
             <article className="capability-card">
-              <span className="capability-index">01 / PRODUCT THINKING</span>
-              <h4>Find the right problem</h4>
-              <p>Understand the need before committing time and money to a solution.</p>
+              <span className="capability-index">01 / UNDERSTAND THE NEED</span>
+              <h4>Work out what is worth solving</h4>
+              <p>Get closer to the people, business goals and practical constraints behind the request before deciding what to build or change.</p>
               <div className="capability-tags">
-                {["Product discovery","User research","Problem definition","Customer pain points","Product strategy","Opportunity assessment","Jobs to Be Done","Design thinking"].map(item=><span key={item}>{item}</span>)}
+                {["Product discovery","User research","Problem definition","Customer pain points","Stakeholder interviews","Product strategy","Opportunity assessment","Jobs to Be Done","Design thinking","Root-cause analysis"].map(item=><span key={item}>{item}</span>)}
               </div>
             </article>
             <article className="capability-card">
-              <span className="capability-index">02 / PRODUCT DEFINITION</span>
-              <h4>Make the solution clear</h4>
-              <p>Turn an idea or business need into something a team can understand, assess and build.</p>
+              <span className="capability-index">02 / SHAPE THE SOLUTION</span>
+              <h4>Give the team a clear way forward</h4>
+              <p>Turn business needs into a focused product direction, clear requirements and decisions the team can understand and act on.</p>
               <div className="capability-tags">
-                {["MVP definition","Feature prioritisation","User stories","Acceptance criteria","PRDs and FRS","User journeys","Requirements analysis","Roadmapping"].map(item=><span key={item}>{item}</span>)}
+                {["MVP definition","Feature prioritisation","User stories","Acceptance criteria","PRDs and FRS","User journeys","Requirements analysis","Roadmapping","RICE","MoSCoW","Kano Model"].map(item=><span key={item}>{item}</span>)}
               </div>
             </article>
             <article className="capability-card">
-              <span className="capability-index">03 / DELIVERY & PROJECTS</span>
-              <h4>Keep people moving together</h4>
-              <p>Bring structure to responsibilities, timelines, decisions and day-to-day delivery.</p>
+              <span className="capability-index">03 / ORGANISE DELIVERY</span>
+              <h4>Keep work visible and moving</h4>
+              <p>Bring people, priorities and dependencies together so progress is easier to follow and issues are raised early.</p>
               <div className="capability-tags">
-                {["Agile and Scrum","Backlog management","Sprint planning","Project scheduling","Risk and dependency management","Stakeholder alignment","QA coordination","Process improvement"].map(item=><span key={item}>{item}</span>)}
+                {["Agile and Scrum","Backlog management","Sprint planning","Project scheduling","Milestone tracking","Risk management","Stakeholder alignment","QA coordination","Process improvement","Release planning"].map(item=><span key={item}>{item}</span>)}
               </div>
             </article>
             <article className="capability-card capability-tools">
-              <span className="capability-index">04 / TOOLS I WORK WITH</span>
-              <h4>From thinking to execution</h4>
-              <p>Tools I use to organise work, explore ideas, collaborate with teams and support delivery.</p>
+              <span className="capability-index">04 / THE TOOLS I USE</span>
+              <h4>Practical tools for real work</h4>
+              <p>I choose tools around the work at hand, whether that means planning a product, mapping an experience, documenting a decision or coordinating delivery.</p>
               <div className="tool-groups">
-                <div><b>Planning & product</b><span>Jira</span><span>Trello</span><span>Roadmunk</span></div>
-                <div><b>Design & collaboration</b><span>Figma</span><span>Miro</span><span>Canva</span></div>
-                <div><b>Build & delivery</b><span>GitHub</span><span>Vercel</span><span>Supabase</span></div>
-                <div><b>Analysis & documentation</b><span>Google Analytics</span><span>Microsoft Excel</span><span>Google Docs</span><span>Microsoft Word</span></div>
+                <div><b>Product and project planning</b><span>Jira</span><span>Trello</span><span>Roadmunk</span></div>
+                <div><b>Design and collaboration</b><span>Figma</span><span>Miro</span><span>Canva</span></div>
+                <div><b>Build and product delivery</b><span>GitHub</span><span>Vercel</span><span>Supabase</span></div>
+                <div><b>Analysis and documentation</b><span>Google Analytics</span><span>Microsoft Excel</span><span>Google Docs</span><span>Microsoft Word</span></div>
               </div>
             </article>
           </div>
-          <p className="capability-note">The tools serve the work. I choose what is useful for the team, the product and the stage of delivery.</p>
+          <div className="capability-bottom">
+            <p><strong>The point is not the software.</strong> It is better decisions, shared understanding and work that keeps moving.</p>
+            <a href="/discuss">Talk through what you are working on <ArrowUpRight size={15}/></a>
+          </div>
         </section>
 
         <div className="showcase-heading">
