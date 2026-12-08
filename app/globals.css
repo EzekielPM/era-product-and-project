@@ -496,3 +496,129 @@
   .capability-bottom{align-items:flex-start;flex-direction:column;gap:13px}
   .capability-bottom a{white-space:normal}
 }
+
+
+/* ERA brand identity, tool marks and a complete dark-theme contrast pass */
+.brand{flex-direction:row;align-items:center;gap:11px}
+.brand-emblem{width:39px;height:39px;flex:0 0 39px;color:var(--green2)}
+.brand-wordmark{display:flex;flex-direction:column;gap:1px}
+:root[data-theme="dark"] .brand-emblem{color:#8da995}
+:root[data-theme="dark"] .brand-symbol{color:#d0d9d1}
+:root[data-theme="dark"] .brand-caption{color:#a5b1a7}
+.tool-groups>div{display:block;min-width:0}
+.tool-groups b{margin-bottom:10px}
+.tool-logo-list{display:flex;flex-wrap:wrap;gap:8px}
+.tool-badge{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:7px 10px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:500 10px/1.2 var(--sans)}
+.tool-logo{width:17px;height:17px;display:grid;place-items:center;flex:0 0 17px}
+.tool-logo img{display:block;width:17px;height:17px;object-fit:contain}
+.tool-logo b{display:grid;place-items:center;width:17px;height:17px;margin:0;background:#738b79;color:#fff;font:700 10px var(--sans)}
+:root[data-theme="dark"] .tool-badge{background:#202d27;border-color:#405047;color:#c4cec5}
+:root[data-theme="dark"] .tool-logo img{filter:saturate(.78) brightness(.9)}
+:root[data-theme="dark"] .tool-logo b{background:#536b59;color:#e0e8df}
+
+/* Dark mode: remove stark white text and bright button fills */
+:root[data-theme="dark"]{
+  --ink:#d2dbd3;
+  --muted:#9eaaa1;
+  --white:#202b26;
+  --paper:#141d19;
+  --paper2:#1c2822;
+  --line:#35443b;
+}
+:root[data-theme="dark"] .hero h1,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .approach-heading h2,
+:root[data-theme="dark"] .about-content h2,
+:root[data-theme="dark"] .portfolio-inner h2,
+:root[data-theme="dark"] .contact-copy h2,
+:root[data-theme="dark"] .contact-modal h2,
+:root[data-theme="dark"] .booking-modal-head h2,
+:root[data-theme="dark"] .discuss-intro h1,
+:root[data-theme="dark"] .capability-heading h3,
+:root[data-theme="dark"] .capability-card h4{color:#d2dbd3}
+:root[data-theme="dark"] .hero h1 em,
+:root[data-theme="dark"] .section-heading h2 em,
+:root[data-theme="dark"] .approach-heading h2 em,
+:root[data-theme="dark"] .about-content h2 em,
+:root[data-theme="dark"] .portfolio-inner h2 em,
+:root[data-theme="dark"] .contact-copy h2 em,
+:root[data-theme="dark"] .capability-heading h3 em{color:#91a997}
+:root[data-theme="dark"] .hero-lede,
+:root[data-theme="dark"] .heading-aside,
+:root[data-theme="dark"] .service-intro,
+:root[data-theme="dark"] .service-card li,
+:root[data-theme="dark"] .service-outcome p,
+:root[data-theme="dark"] .about-content>p,
+:root[data-theme="dark"] .project-description,
+:root[data-theme="dark"] .project-work-row p,
+:root[data-theme="dark"] .capability-card>p,
+:root[data-theme="dark"] .showcase-heading>p{color:#aab5ac}
+:root[data-theme="dark"] .intro-band{background:#1b2923;color:#d2dbd3}
+:root[data-theme="dark"] .intro-text,
+:root[data-theme="dark"] .approach-heading>p:not(.eyebrow),
+:root[data-theme="dark"] .principle p{color:#aeb9b0}
+:root[data-theme="dark"] .approach-section{background:#202e27;color:#d2dbd3}
+:root[data-theme="dark"] .approach-section .light-link{color:#c2cec4;border-color:#53665a}
+:root[data-theme="dark"] .button-dark,
+:root[data-theme="dark"] .main-nav .nav-contact{background:#34483c;color:#d2dbd3;border:1px solid #506454}
+:root[data-theme="dark"] .button-dark:hover,
+:root[data-theme="dark"] .main-nav .nav-contact:hover{background:#405748;color:#e0e7df}
+:root[data-theme="dark"] .text-link,
+:root[data-theme="dark"] .light-link,
+:root[data-theme="dark"] .capability-bottom a{color:#a9bba9;border-color:#526255}
+:root[data-theme="dark"] .nav-portfolio{color:#c0cbc1;border-color:#435248}
+:root[data-theme="dark"] .nav-portfolio:hover{background:#26352d;color:#d2dbd3}
+:root[data-theme="dark"] .hero-bottom,
+:root[data-theme="dark"] .hero-signature,
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .service-top,
+:root[data-theme="dark"] .project-category,
+:root[data-theme="dark"] .project-role>span,
+:root[data-theme="dark"] .project-work-label,
+:root[data-theme="dark"] .capability-index{color:#91a294}
+:root[data-theme="dark"] .project-role p{color:#c2cdc4}
+:root[data-theme="dark"] .project-card .sample-status{background:#29382f;color:#b7c7b8;border-color:#4a5d4e}
+:root[data-theme="dark"] .contact-panel,
+:root[data-theme="dark"] .service-card,
+:root[data-theme="dark"] .deliverable-card,
+:root[data-theme="dark"] .capability-card,
+:root[data-theme="dark"] .project-card{background:#1b2822;border-color:#39483f}
+:root[data-theme="dark"] .contact-option,
+:root[data-theme="dark"] .contact-option strong{color:#c8d2c9;border-color:#435248}
+:root[data-theme="dark"] .contact-option p,
+:root[data-theme="dark"] .contact-modal-email{color:#aab6ac}
+:root[data-theme="dark"] .contact-modal-close,
+:root[data-theme="dark"] .booking-close{color:#bdc9bf;border-color:#46564b}
+:root[data-theme="dark"] .contact-modal,
+:root[data-theme="dark"] .booking-modal,
+:root[data-theme="dark"] .booking-modal-head{background:#1a2620;color:#d2dbd3}
+:root[data-theme="dark"] .booking-modal p,
+:root[data-theme="dark"] .booking-intro p{color:#aab6ac}
+:root[data-theme="dark"] .booking-fields label,
+:root[data-theme="dark"] .booking-topic label,
+:root[data-theme="dark"] .discuss-form label{color:#aeb9b0}
+:root[data-theme="dark"] .booking-fields input,
+:root[data-theme="dark"] .booking-topic select,
+:root[data-theme="dark"] .booking-intro textarea,
+:root[data-theme="dark"] .discuss-form input,
+:root[data-theme="dark"] .discuss-form select,
+:root[data-theme="dark"] .discuss-form textarea{background:#141e19;color:#d2dbd3;border-color:#435248}
+:root[data-theme="dark"] .booking-fields input::placeholder,
+:root[data-theme="dark"] .booking-intro textarea::placeholder,
+:root[data-theme="dark"] .discuss-form input::placeholder,
+:root[data-theme="dark"] .discuss-form textarea::placeholder{color:#87958b}
+:root[data-theme="dark"] .discuss-aside{background:#24372d;color:#d2dbd3}
+:root[data-theme="dark"] .discuss-aside p{color:#b0bdb2}
+:root[data-theme="dark"] .site-footer{background:#19251f;color:#b8c4ba;border-color:#35443b}
+:root[data-theme="dark"] .site-footer a{color:#b8c4ba}
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .menu-toggle{color:#c0cbc2;border-color:#46564b}
+:root[data-theme="dark"] .theme-toggle:hover{background:#26352d}
+:root[data-theme="dark"] .list-check{background:#2b3b30;color:#a6b8a8}
+:root[data-theme="dark"] .workspace-art{background:#202c26}
+:root[data-theme="dark"] .workspace-heading h3{color:#d2dbd3}
+:root[data-theme="dark"] .workspace-state{color:#a8b9a9}
+@media(max-width:760px){
+  .brand-emblem{width:35px;height:35px;flex-basis:35px}
+  .tool-groups{grid-template-columns:1fr}
+}
