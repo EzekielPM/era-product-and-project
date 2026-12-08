@@ -962,3 +962,19 @@
 .project-card{box-shadow:none}
 .project-card .sample-status{font-weight:500}
 .showcase-footnote{max-width:850px}
+
+
+/* Balanced service layout: four clear offers, no stretched final card */
+.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-card:last-child{grid-column:auto;min-height:430px}
+@media(max-width:900px) and (min-width:641px){
+  .service-card:last-child{grid-column:auto;min-height:430px}
+}
+@media(max-width:640px){
+  .service-grid{grid-template-columns:1fr}
+  .service-card:last-child{min-height:0}
+}
+.project-card .project-overview .work-sample-title{
+  font:600 clamp(24px,2.8vw,32px)/1.18 var(--display);
+  letter-spacing:-.9px;margin:10px 0 12px;
+}
