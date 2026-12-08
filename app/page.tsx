@@ -121,6 +121,7 @@ export default function Home() {
           <BrandMark />
           <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
             {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+            <a className="nav-portfolio" href={portfolioUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>Explore portfolio <ArrowUpRight size={14}/></a>
             <button className="nav-contact" type="button" onClick={() => { closeMenu(); setContactOpen(true); }}>Get in touch <ArrowUpRight size={15}/></button>
           </nav>
           <ThemeToggle />
@@ -130,13 +131,12 @@ export default function Home() {
 
       <section className="hero section-shell">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-line"/> INDEPENDENT PRODUCT & PROJECT PRACTICE</div>
+          <div className="eyebrow">INDEPENDENT PRODUCT & PROJECT PRACTICE</div>
           <h1>Good ideas need<br/><em>clear direction.</em></h1>
           <p className="hero-lede">I help businesses define the right products, organise complex work and bring teams together to deliver with purpose.</p>
           <div className="hero-actions">
             <a className="button button-dark" href="/discuss">Discuss a project <ArrowUpRight size={17}/></a>
             <a className="text-link" href="#services">Explore services <ArrowDown size={16}/></a>
-            <a className="text-link" href={portfolioUrl} target="_blank" rel="noreferrer">Explore portfolio <ArrowUpRight size={16}/></a>
           </div>
           <div className="hero-signature"><span className="signature-rule"/> OLUSOLA AYODEJI EZEKIEL <span className="signature-dot">·</span> ERA</div>
         </div>
