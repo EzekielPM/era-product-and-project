@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, MessageCircle, Linkedin, CalendarDays } from "lucide-react";
 import { useState } from "react";
+import BookingModal from "../components/BookingModal";
 
 const email = "Olusola40@gmail.com";
 const whatsapp = "https://wa.me/2349015934337";
 const linkedin = "https://www.linkedin.com/in/ayodeji-ezekiel-olusola/";
-const booking = "https://ezekiel-ayodeji-portfolio.vercel.app/book";
 
 const topics = [
   "I have a product idea and need help shaping it",
@@ -25,6 +25,7 @@ export default function DiscussPage() {
   const [name, setName] = useState("");
   const [workEmail, setWorkEmail] = useState("");
   const [company, setCompany] = useState("");
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,7 +62,7 @@ export default function DiscussPage() {
             <p style={{marginTop:24}}>Prefer to speak directly?</p>
             <a className="contact-option" href={whatsapp} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle/></span><span><strong>WhatsApp</strong><small>Send a direct message.</small></span><ArrowUpRight/></a>
             <a className="contact-option" href={linkedin} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin/></span><span><strong>LinkedIn</strong><small>Connect professionally.</small></span><ArrowUpRight/></a>
-            <a className="contact-option" href={booking} target="_blank" rel="noreferrer"><span className="contact-option-icon"><CalendarDays/></span><span><strong>Book a call</strong><small>Arrange a 30-minute introduction.</small></span><ArrowUpRight/></a>
+            <button className="contact-option contact-option-button" type="button" onClick={() => setBookingOpen(true)}><span className="contact-option-icon"><CalendarDays/></span><span><strong>Book a call</strong><small>Arrange a 30-minute introduction.</small></span><ArrowUpRight/></button>
           </aside>
           <form className="discuss-form" onSubmit={submitEnquiry}>
             <h2>Tell me a little about it.</h2>
@@ -81,6 +82,7 @@ export default function DiscussPage() {
         </div>
         <Link className="discuss-back" href="/"><ArrowLeft size={15}/> Back to ERA Product & Project</Link>
       </section>
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
       <footer className="site-footer"><div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} ERA Product & Project</span><span>PRODUCT MANAGEMENT & PROJECT DELIVERY SERVICES</span><a href={linkedin} target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={12}/></a></div></footer>
     </main>
   );
