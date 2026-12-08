@@ -915,7 +915,7 @@
 .work-sample-grid.work-carousel{
   display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;
   padding:5px 2px 20px;scroll-snap-type:x mandatory;scroll-padding:2px;
-  overscroll-behaviour-inline:contain;scrollbar-width:thin;
+  overscroll-behavior-inline:contain;scrollbar-width:thin;
   scrollbar-color:var(--green2) transparent;
 }
 .work-carousel>.project-card{
