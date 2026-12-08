@@ -158,7 +158,7 @@ export default function Home() {
   const [contactOpen, setContactOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
-  const nav = [["Services", "#services"], ["How we work", "#approach"], ["Tools", "#capabilities"], ["Product Room", "#product-room"]];
+  const nav = [["Services", "#services"], ["Selected work", "#work"], ["Approach", "#approach"], ["Insights", "#product-room"]];
 
   return (
     <main id="home">
@@ -167,7 +167,7 @@ export default function Home() {
           <BrandMark />
           <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
             {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-            <a className="nav-portfolio" href={portfolioUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>Explore portfolio <ArrowUpRight size={14}/></a>
+            <a className="nav-portfolio" href={portfolioUrl} target="_blank" rel="noreferrer" onClick={closeMenu}>View selected work <ArrowUpRight size={14}/></a>
             <button className="nav-contact" type="button" onClick={() => { closeMenu(); setContactOpen(true); }}>Get in touch <ArrowUpRight size={15}/></button>
           </nav>
           <ThemeToggle />
@@ -175,35 +175,22 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hero section-shell">
-        <div className="hero-copy">
-          <div className="eyebrow">INDEPENDENT PRODUCT & PROJECT PRACTICE</div>
-          <h1>Build the right thing.<br/><em>Deliver it well.</em></h1>
-          <p className="hero-lede">ERA helps businesses shape product ideas, improve customer journeys, organise delivery and get practical support with construction projects.</p>
-          <div className="hero-actions">
-            <a className="button button-dark" href="/discuss">Discuss a project <ArrowUpRight size={17}/></a>
-            <a className="text-link" href="#services">Explore services <ArrowDown size={16}/></a>
+      <section className="hero-redesign">
+        <div className="hero-redesign-image" aria-hidden="true"></div>
+        <div className="hero-redesign-inner section-shell">
+          <div className="hero-redesign-copy">
+            <p className="hero-kicker">PRODUCTS. PROJECTS. PROGRESS.</p>
+            <h1>Turning ideas<br/>into <em>impact.</em></h1>
+            <p>Product Management, Project Delivery and Construction Consultancy — brought together to move important work forward.</p>
+            <div className="hero-actions">
+              <a className="button hero-primary" href="#work">Explore our work <ArrowUpRight size={17}/></a>
+              <a className="button hero-secondary" href="/discuss">Talk to ERA <MessageCircle size={16}/></a>
+            </div>
+            <span className="hero-redesign-note">BUILD SMARTER. DELIVER BETTER.</span>
           </div>
-          <div className="hero-signature">ERA PRODUCT & PROJECT</div>
+          <div className="hero-redesign-stamp"><ChartNoAxesCombined size={24}/><span>Clear thinking.<br/>Practical delivery.</span></div>
         </div>
-        <div className="hero-art practice-art" aria-label="Three connected areas of product and project support">
-          <div className="practice-art-heading"><span>WHERE ERA CAN HELP</span><span>ERA / PRACTICE</span></div>
-          <div className="practice-step">
-            <span className="practice-step-number">01</span>
-            <div><small>PRODUCT</small><h3>Decide what is worth building.</h3><p>Discovery, product direction and a focused first release.</p></div>
-          </div>
-          <div className="practice-step">
-            <span className="practice-step-number">02</span>
-            <div><small>CUSTOMER EXPERIENCE</small><h3>Make the journey work better.</h3><p>Acquisition, engagement, CRM and retention.</p></div>
-          </div>
-          <div className="practice-step">
-            <span className="practice-step-number">03</span>
-            <div><small>PROJECT & DELIVERY</small><h3>Give the work a structure.</h3><p>Requirements, ownership, milestones and follow-through.</p></div>
-          </div>
-          <div className="practice-step practice-step-construction"><span className="practice-step-number">04</span><div><small>CONSTRUCTION</small><h3>Plan the work with care.</h3><p>Construction briefs, BOQs, drawing preparation and HSE guidance.</p></div></div>
-          <div className="practice-art-foot"><span>PRODUCT</span><i/><span>DELIVERY</span><i/><span>CONSTRUCTION</span></div>
-        </div>
-        <div className="hero-bottom"><span>PRODUCT THINKING</span><span>PROJECT LEADERSHIP</span><span>DELIVERY DISCIPLINE</span><span className="scroll-note">SCROLL TO EXPLORE ↓</span></div>
+        <div className="hero-redesign-bottom section-shell"><span>PRODUCT THINKING</span><span>PROJECT LEADERSHIP</span><span>CONSTRUCTION EXPERIENCE</span><span>LAGOS · WORKING GLOBALLY</span></div>
       </section>
 
       <section className="intro-band">
@@ -296,7 +283,7 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="showcase-heading">
+        <div className="showcase-heading" id="work">
           <div><p className="eyebrow">WORK IN PRACTICE</p><h3>Different products.<br/><em>Real delivery challenges.</em></h3></div>
           <p>These examples show the kind of product decisions, delivery work and operational thinking ERA can support. Each project is at a different stage, and the status shown reflects that.</p>
         </div>

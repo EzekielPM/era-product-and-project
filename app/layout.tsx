@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ERA Product & Project | Product Management & Project Delivery",
-  description: "ERA Product & Project provides practical product management, customer experience and project delivery support for businesses.",
+  title: "ERA Product & Project | Product, Project & Construction Consultancy",
+  description: "ERA Product & Project brings product management, project delivery and practical construction consultancy together.",
   openGraph: {
     title: "ERA Product & Project",
     description: "Product Management & Project Delivery Services",
@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-GB" data-theme="blue"><body>{children}</body></html>;
+  return <html lang="en-GB" data-theme="cream"><body>{children}</body></html>;
 }
