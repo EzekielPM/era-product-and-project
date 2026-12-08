@@ -382,14 +382,14 @@ export default function Home() {
 
       <section className="portfolio-cta">
         <div className="section-shell portfolio-inner">
-          <div><p className="eyebrow light-eyebrow">SEE THE WORK IN PRACTICE</p><h2>Curious about<br/>what I’ve <em>worked on?</em></h2><p>For a closer look at selected product work, responsibilities and project experience, visit the portfolio.</p></div>
+          <div><p className="eyebrow light-eyebrow">SEE THE WORK IN PRACTICE</p><h2>See how the<br/><em>work takes shape.</em></h2><p>For a closer look at selected product work, responsibilities and project experience, visit the portfolio.</p></div>
           <a className="portfolio-button" href={portfolioUrl} target="_blank" rel="noreferrer"><span>Explore my portfolio</span><span className="portfolio-arrow"><MoveUpRight size={22}/></span></a>
           <span className="portfolio-watermark">ERA</span>
         </div>
       </section>
 
       <section className="contact-section section-shell" id="contact">
-        <div className="contact-copy"><p className="eyebrow">START A CONVERSATION</p><h2>Have something<br/>to <em>move forward?</em></h2><p>You may already know exactly what you need, or you may just know that something is not working as well as it should. Either is a good place to start. Share a little context and we can work out whether I can help.</p></div>
+        <div className="contact-copy"><p className="eyebrow">START A CONVERSATION</p><h2>Have something<br/>to <em>move forward?</em></h2><p>Whether the need is clear or still taking shape, start with a little context. ERA can help establish the right scope, the next step and whether the support is a good fit.</p></div>
         <div className="contact-panel"><MessageCircle size={25} strokeWidth={1.4}/><h3>Let’s talk about the work.</h3><p>Choose the way that works best for you. You can book a call, send a WhatsApp message or connect with me on LinkedIn.</p><button className="button button-dark" type="button" onClick={() => setContactOpen(true)}>Get in touch <ArrowUpRight size={17}/></button><span className="contact-footnote">ERA PRODUCT & PROJECT</span></div>
       </section>
 
