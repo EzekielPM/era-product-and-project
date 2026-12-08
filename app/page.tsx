@@ -50,34 +50,25 @@ const deliverables = [
 
 const workSamples = [
   {
-    code: "01", type: "MVP DEFINITION & DELIVERY", name: "CANVOY", category: "Utility payments",
-    title: "Defining a practical first release for bill payments",
-    desc: "Worked across product definition and delivery coordination for a utility bill-payment platform. The work included shaping the MVP, organising the backlog and helping the team understand what needed to be ready before launch.",
-    role: "Product Intern → Lead Product Manager / Scrum Master",
-    work: ["Defined the MVP scope and an eight-week delivery roadmap", "Organised 42 Jira backlog items and priorities", "Coordinated Figma user flows, QA and security planning"],
-    status: "MVP planned; not launched",
-    tags: ["MVP scope", "Roadmap", "Backlog"]
-  },
-  {
-    code: "02", type: "MARKETPLACE PRODUCT WORK", name: "SIIQO", category: "Social commerce marketplace",
+    code: "01", type: "COMMERCE & MARKETPLACE", category: "Commerce & marketplace",
     title: "Making buying and selling feel more dependable",
     desc: "Product work around a marketplace experience for vendors and buyers. Focus areas included how sellers present their products, how buyers build confidence and how community features can support discovery and engagement.",
     role: "Product management & feature development",
-    work: ["Worked on storefront and vendor experience requirements", "Explored escrow, proof-of-delivery and pay-on-delivery journeys", "Shaped community, group and promotional feature ideas"],
-    status: "Feature status varies by capability",
+    work: ["Worked on storefront and vendor experience requirements", "Developed trust-focused journeys including escrow and proof of delivery", "Shaped community, group and promotional features"],
+    status: "Live; optimisation ongoing",
     tags: ["Marketplace", "Trust flows", "Vendor tools"]
   },
   {
-    code: "03", type: "PRODUCT DOCUMENTATION & BUILD", name: "FOOTBALL FAN ARENA", category: "Football supporter community",
+    code: "02", type: "PRODUCT DOCUMENTATION & BUILD", category: "Football supporter community",
     title: "Building a home for football supporter communities",
-    desc: "Defined the product experience for a football supporter community, covering club discovery, banter groups, predictions, leaderboards and moderation. The work is documented and implemented across web and Android, with validation still in progress.",
+    desc: "Defined the product experience for a football supporter community, covering club discovery, banter groups, predictions, leaderboards and moderation. The work is implemented across web and Android, with validation still in progress.",
     role: "Product definition, requirements & delivery coordination",
     work: ["Prepared and secured approval for the PRD and FRS", "Defined club allegiance, group, prediction and leaderboard journeys", "Supported web and Android implementation and ongoing testing"],
     status: "Web and Android builds in testing",
     tags: ["PRD & FRS", "User journeys", "Testing"]
   },
   {
-    code: "04", type: "EARLY-STAGE PRODUCT BUILD", name: "QUEUELITE", category: "Queue management",
+    code: "03", type: "EARLY-STAGE PRODUCT BUILD", category: "Queue management",
     title: "Giving customers a clearer view of the queue",
     desc: "An early product concept for restaurants and food businesses. Customers join a queue by QR code or with staff assistance, then follow their place in the queue through a browser instead of repeatedly asking for updates.",
     role: "Product concept, scope & early implementation",
@@ -86,13 +77,22 @@ const workSamples = [
     tags: ["Service design", "QR journey", "Web app"]
   },
   {
-    code: "05", type: "PRODUCT DISCOVERY & REQUIREMENTS", name: "HOMIQ", category: "Property management",
+    code: "04", type: "PROPERTY MANAGEMENT", category: "Property management",
     title: "Making property operations easier to manage",
-    desc: "Product discovery and requirements work for a property-management platform. Much of the thinking is about making permissions, responsibilities, approvals and records clear enough to support real property operations.",
+    desc: "Product discovery and requirements work for a property-management platform. The focus is on making permissions, responsibilities, approvals and records clear enough to support real property operations.",
     role: "Product discovery, decision documentation & requirements",
     work: ["Defined organisation, property and responsibility-based access principles", "Worked through dual approval and sensitive-action rules", "Documented subscription, owner onboarding and data-retention decisions"],
-    status: "Requirements documented; development not confirmed",
+    status: "Documented; development in progress",
     tags: ["Permissions", "Workflows", "Product rules"]
+  },
+  {
+    code: "05", type: "MVP DEFINITION & DELIVERY", category: "Utility payments",
+    title: "Defining a practical first release for bill payments",
+    desc: "Worked across product definition and delivery coordination for a utility bill-payment platform. The work included shaping the MVP, organising the backlog and helping the team understand what needed to be ready for delivery.",
+    role: "Product Intern → Lead Product Manager / Scrum Master",
+    work: ["Defined the MVP scope and an eight-week delivery roadmap", "Organised 42 Jira backlog items and priorities", "Coordinated Figma user flows, QA and security planning"],
+    status: "MVP scope and delivery planning",
+    tags: ["MVP scope", "Roadmap", "Backlog"]
   }
 ];
 
@@ -136,6 +136,7 @@ export default function Home() {
           <div className="hero-actions">
             <a className="button button-dark" href="/discuss">Discuss a project <ArrowUpRight size={17}/></a>
             <a className="text-link" href="#services">Explore services <ArrowDown size={16}/></a>
+            <a className="text-link" href={portfolioUrl} target="_blank" rel="noreferrer">Explore portfolio <ArrowUpRight size={16}/></a>
           </div>
           <div className="hero-signature"><span className="signature-rule"/> OLUSOLA AYODEJI EZEKIEL <span className="signature-dot">·</span> ERA</div>
         </div>
@@ -186,8 +187,8 @@ export default function Home() {
             <div className="project-card-topline"><span className="project-number">{sample.code}</span><span className="project-type">{sample.type}</span><span className="sample-status">{sample.status}</span></div>
             <div className="project-card-body">
               <div className="project-overview">
-                <p className="project-category">{sample.category}</p>
-                <h4>{sample.name}</h4>
+                <p className="project-category">SELECTED WORK</p>
+                <h4>{sample.category}</h4>
                 <h5 className="work-sample-title">{sample.title}</h5>
                 <p className="project-description">{sample.desc}</p>
                 <div className="project-role"><span>MY CONTRIBUTION</span><p>{sample.role}</p></div>
