@@ -199,6 +199,7 @@ export default function Home() {
             <article><span>02</span><div><h3>Decisions in the open</h3><p>Important choices, assumptions and changes are documented so people are not left guessing.</p></div></article>
             <article><span>03</span><div><h3>Visible progress</h3><p>You know what has moved, what is blocked and what needs attention next.</p></div></article>
             <article><span>04</span><div><h3>A useful handover</h3><p>Work is organised so the team can understand what has been decided and continue with confidence.</p></div></article>
+            <article><span>05</span><div><h3>Room for what comes next</h3><p>Where ongoing support is useful, we agree the next phase clearly so improvements and delivery do not lose momentum.</p></div></article>
           </div>
         </div>
       </section>
