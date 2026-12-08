@@ -104,7 +104,36 @@ const principles = [
 ];
 
 function BrandMark() {
-  return <a className="brand" href="#home" aria-label="ERA Product and Project home"><span className="brand-symbol">ERA<span>.</span></span><span className="brand-caption">PRODUCT & PROJECT</span></a>;
+  return <a className="brand" href="#home" aria-label="ERA Product and Project home">
+    <svg className="brand-emblem" viewBox="0 0 44 44" role="img" aria-label="ERA monogram mark">
+      <path d="M7 7h30v30H7z" fill="none" stroke="currentColor" strokeWidth="1.5"/>
+      <path d="M15 14h15M15 14v16M15 22h12M15 30h15M29 14v16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square"/>
+      <path d="M29 22l5 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square"/>
+    </svg>
+    <span className="brand-wordmark"><span className="brand-symbol">ERA<span>.</span></span><span className="brand-caption">PRODUCT & PROJECT</span></span>
+  </a>;
+}
+
+const toolGroups = [
+  { title: "Product and project planning", tools: [
+    { name: "Jira", slug: "jira", colour: "2684FF" }, { name: "Trello", slug: "trello", colour: "0052CC" }, { name: "Roadmunk", initials: "R" }
+  ]},
+  { title: "Design and collaboration", tools: [
+    { name: "Figma", slug: "figma", colour: "F24E1E" }, { name: "Miro", slug: "miro", colour: "FFD02F" }, { name: "Canva", slug: "canva", colour: "00C4CC" }
+  ]},
+  { title: "Build and product delivery", tools: [
+    { name: "GitHub", slug: "github", colour: "8B949E" }, { name: "Vercel", slug: "vercel", colour: "8B949E" }, { name: "Supabase", slug: "supabase", colour: "3ECF8E" }
+  ]},
+  { title: "Analysis and documentation", tools: [
+    { name: "Google Analytics", slug: "googleanalytics", colour: "E37400" }, { name: "Microsoft Excel", slug: "microsoftexcel", colour: "217346" }, { name: "Google Docs", slug: "googledocs", colour: "4285F4" }, { name: "Microsoft Word", slug: "microsoftword", colour: "2B579A" }
+  ]}
+];
+
+function ToolLogo({ tool }: { tool: { name: string; slug?: string; colour?: string; initials?: string } }) {
+  return <span className="tool-badge">
+    <span className="tool-logo">{tool.slug ? <img src={`https://cdn.simpleicons.org/${tool.slug}/${tool.colour ?? "789582"}`} alt="" loading="lazy" /> : <b>{tool.initials}</b>}</span>
+    <span>{tool.name}</span>
+  </span>;
 }
 
 export default function Home() {
@@ -237,10 +266,7 @@ export default function Home() {
               <h4>Practical tools for real work</h4>
               <p>I choose tools around the work at hand, whether that means planning a product, mapping an experience, documenting a decision or coordinating delivery.</p>
               <div className="tool-groups">
-                <div><b>Product and project planning</b><span>Jira</span><span>Trello</span><span>Roadmunk</span></div>
-                <div><b>Design and collaboration</b><span>Figma</span><span>Miro</span><span>Canva</span></div>
-                <div><b>Build and product delivery</b><span>GitHub</span><span>Vercel</span><span>Supabase</span></div>
-                <div><b>Analysis and documentation</b><span>Google Analytics</span><span>Microsoft Excel</span><span>Google Docs</span><span>Microsoft Word</span></div>
+                {toolGroups.map(group => <div key={group.title}><b>{group.title}</b><div className="tool-logo-list">{group.tools.map(tool => <ToolLogo key={tool.name} tool={tool}/>)}</div></div>)}
               </div>
             </article>
           </div>
