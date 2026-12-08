@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import BookingModal from "./components/BookingModal";
+import ThemeToggle from "./components/ThemeToggle";
 import {
   ArrowDown, ArrowUpRight, Check, Compass, Layers3, Menu,
   MessageCircle, MoveUpRight, Route, X, Target, ClipboardList, Workflow,
@@ -46,6 +47,16 @@ const deliverables = [
   { icon: ClipboardList, type: "PROJECT CONTROL", title: "Project Plan & Status Report", desc: "Milestones, responsibilities, risks and progress made easy to follow." }
 ];
 
+
+const workSamples = [
+  { code: "01", type: "PRODUCT DEFINITION", title: "MVP scope canvas", desc: "A focused first release, with the user problem, core journey, must-have features and what can wait.", meta: "FIRST RELEASE", rows: ["User problem & target audience", "Core journey and key actions", "Must-have / later / out of scope"], tags: ["Problem", "MVP", "Priorities"] },
+  { code: "02", type: "REQUIREMENTS", title: "Product requirements document", desc: "A shared reference that helps business, design, engineering and QA work from the same understanding.", meta: "PRODUCT BRIEF", rows: ["Context, goals and success measures", "Functional requirements", "User stories & acceptance criteria"], tags: ["PRD", "Stories", "Acceptance"] },
+  { code: "03", type: "GO-TO-MARKET", title: "GTM launch plan", desc: "A practical launch view covering audience, positioning, channels, readiness, owners and follow-through.", meta: "LAUNCH READINESS", rows: ["Audience & value proposition", "Channels, activities and owners", "Launch checklist & feedback loop"], tags: ["Audience", "Channels", "Launch"] },
+  { code: "04", type: "DECISION SUPPORT", title: "Prioritisation framework", desc: "A transparent way to compare requests using value, effort, risk and strategic fit.", meta: "DECISION MATRIX", rows: ["Define evaluation criteria", "Compare options consistently", "Record trade-offs and rationale"], tags: ["RICE", "MoSCoW", "Trade-offs"] },
+  { code: "05", type: "PRODUCT DIRECTION", title: "Roadmap & release view", desc: "A clear picture of what is being worked on, what depends on what and what each release is meant to achieve.", meta: "DELIVERY HORIZON", rows: ["Now — agreed priorities", "Next — validated follow-on work", "Later — options to revisit"], tags: ["Now", "Next", "Later"] },
+  { code: "06", type: "DELIVERY CONTROL", title: "Project health report", desc: "A concise view of progress, decisions, risks, blockers and the actions needed to keep work moving.", meta: "WEEKLY DELIVERY VIEW", rows: ["Milestones & progress", "Risks, blockers and decisions", "Owners and next actions"], tags: ["Status", "Risks", "Actions"] }
+];
+
 const principles = [
   ["Understand before solving", "Start with the real problem, the people affected and the outcome that matters."],
   ["Make the work clear", "Turn ambiguity into requirements, decisions and responsibilities people can act on."],
@@ -73,6 +84,7 @@ export default function Home() {
             {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
             <button className="nav-contact" type="button" onClick={() => { closeMenu(); setContactOpen(true); }}>Get in touch <ArrowUpRight size={15}/></button>
           </nav>
+          <ThemeToggle />
           <button className="menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
         </div>
       </header>
@@ -125,6 +137,25 @@ export default function Home() {
             </article>;
           })}
         </div>
+
+        <div className="showcase-heading">
+          <div><p className="eyebrow"><span className="eyebrow-line"/> EXAMPLES OF THE WORK</p><h3>Not just advice.<br/><em>Useful working tools.</em></h3></div>
+          <p>Here are examples of the documents, frameworks and planning tools that can come out of the work. They are illustrative previews, not client-confidential documents or claims of past engagements.</p>
+        </div>
+        <div className="work-sample-grid">
+          {workSamples.map((sample) => <article className="work-sample" key={sample.code}>
+            <div className="work-sample-top"><span>{sample.code} / {sample.type}</span><span className="sample-status">WORKING EXAMPLE</span></div>
+            <div className="sample-sheet">
+              <div className="sample-sheet-head"><span>ERA / {sample.meta}</span><span>OVERVIEW</span></div>
+              <h4>{sample.title}</h4>
+              <div className="sample-rule"/>
+              {sample.rows.map((line, index) => <div className="sample-row" key={line}><span className="sample-row-num">0{index+1}</span><span>{line}</span><i/></div>)}
+              <div className="sample-tags">{sample.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+            </div>
+            <h4 className="work-sample-title">{sample.title}</h4><p>{sample.desc}</p>
+          </article>)}
+        </div>
+        <p className="showcase-footnote"><ShieldCheck size={15}/> The format is adapted to the actual business, product, team and stage of work. No one-size-fits-all templates.</p>
       </section>
 
       <section className="approach-section" id="approach">
@@ -157,6 +188,19 @@ export default function Home() {
           })}
         </div>
         <p className="disclaimer"><ShieldCheck size={16}/> These are examples of typical outputs, not client documents. Every engagement is tailored to its context.</p>
+      </section>
+
+
+      <section className="trust-section">
+        <div className="section-shell trust-inner">
+          <div><p className="eyebrow"><span className="eyebrow-line"/> WHAT YOU CAN EXPECT</p><h2>A working relationship<br/><em>built on clarity.</em></h2></div>
+          <div className="trust-points">
+            <article><span>01</span><div><h3>Agreed scope</h3><p>We define what is included, what is not and what a useful outcome looks like before work begins.</p></div></article>
+            <article><span>02</span><div><h3>Decisions in the open</h3><p>Important choices, assumptions and changes are documented so people are not left guessing.</p></div></article>
+            <article><span>03</span><div><h3>Visible progress</h3><p>You know what has moved, what is blocked and what needs attention next.</p></div></article>
+            <article><span>04</span><div><h3>A useful handover</h3><p>Work is organised so the team can understand what has been decided and continue with confidence.</p></div></article>
+          </div>
+        </div>
       </section>
 
       <section className="about-section" id="about">
