@@ -50,19 +50,19 @@ export default function DiscussPage() {
         <div className="discuss-intro">
           <p className="eyebrow">LET’S TALK ABOUT THE WORK</p>
           <h1>What would you like<br/>to <em>move forward?</em></h1>
-          <p>You do not need to have a full brief or a finished plan before getting in touch. Start by telling me what you are working on, what is proving difficult or what you would like to achieve. A little context will help us make the first conversation useful.</p>
+          <p>You do not need to have a full brief or a finished plan before getting in touch. Start with what you are working on, what is proving difficult or what you would like to achieve. A little context will help make the first conversation useful.</p>
         </div>
         <div className="discuss-layout">
           <aside className="discuss-aside">
             <h2>A useful first conversation starts with understanding.</h2>
-            <p>I’ll read what you share and use it to understand the situation before suggesting a next step. If it looks like a good fit, we can arrange a call and talk through the details.</p>
+            <p>The details you share help establish the context, the kind of support that may be useful and whether a first call makes sense.</p>
             <ul>
               <li>There is no need to have every answer yet.</li>
               <li>You can share an early idea or an existing challenge.</li>
               <li>We can work out the right kind of support together.</li>
             </ul>
             <p style={{marginTop:24}}>Prefer to speak directly?</p>
-            <a className="contact-option" href={whatsapp} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle/></span><span><strong>WhatsApp</strong><small>Send a direct message.</small></span><ArrowUpRight/></a>
+            <a className="contact-option" href={whatsapp} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle/></span><span><strong>WhatsApp</strong><small>Send a message to discuss the work.</small></span><ArrowUpRight/></a>
             <a className="contact-option" href={linkedin} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin/></span><span><strong>LinkedIn</strong><small>Connect professionally.</small></span><ArrowUpRight/></a>
             <button className="contact-option contact-option-button" type="button" onClick={() => setBookingOpen(true)}><span className="contact-option-icon"><CalendarDays/></span><span><strong>Book a call</strong><small>Arrange a 30-minute introduction.</small></span><ArrowUpRight/></button>
           </aside>
