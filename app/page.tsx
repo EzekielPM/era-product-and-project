@@ -123,23 +123,31 @@ function BrandMark() {
 }
 
 const toolGroups = [
-  { title: "Product and project planning", tools: [
-    { name: "Jira", slug: "jira", colour: "2684FF" }, { name: "Trello", slug: "trello", colour: "0052CC" }, { name: "Roadmunk", initials: "R" }
+  { title: "Product planning and roadmaps", tools: [
+    { name: "Jira", slug: "jira", colour: "2684FF" }, { name: "Trello", slug: "trello", colour: "0052CC" },
+    { name: "Roadmunk", initials: "R" }, { name: "Productboard", slug: "productboard", colour: "5E6AD2" }, { name: "Aha!", initials: "A" }
   ]},
   { title: "Design and collaboration", tools: [
     { name: "Figma", slug: "figma", colour: "F24E1E" }, { name: "Miro", slug: "miro", colour: "FFD02F" }, { name: "Canva", slug: "canva", colour: "00C4CC" }
   ]},
-  { title: "Build and product delivery", tools: [
-    { name: "GitHub", slug: "github", colour: "8B949E" }, { name: "Vercel", slug: "vercel", colour: "8B949E" }, { name: "Supabase", slug: "supabase", colour: "3ECF8E" }
+  { title: "Build, cloud and AI", tools: [
+    { name: "GitHub", slug: "github", colour: "8B949E" }, { name: "Vercel", slug: "vercel", colour: "8B949E" },
+    { name: "Cloudflare", slug: "cloudflare", colour: "F38020" }, { name: "Supabase", slug: "supabase", colour: "3ECF8E" },
+    { name: "Claude", slug: "claude", colour: "D97757" }
   ]},
-  { title: "Analysis and documentation", tools: [
-    { name: "Google Analytics", slug: "googleanalytics", colour: "E37400" }, { name: "Microsoft Excel", slug: "microsoftexcel", colour: "217346" }, { name: "Google Docs", slug: "googledocs", colour: "4285F4" }, { name: "Microsoft Word", slug: "microsoftword", colour: "2B579A" }
+  { title: "Analytics, CRM and integrations", tools: [
+    { name: "Google Analytics", slug: "googleanalytics", colour: "E37400" }, { name: "Paystack", initials: "P" },
+    { name: "Flutterwave", initials: "F" }, { name: "Firebase", slug: "firebase", colour: "FFCA28" },
+    { name: "Zapier", slug: "zapier", colour: "FF4A00" }, { name: "Make", slug: "make", colour: "6D00CC" },
+    { name: "Microsoft Excel", slug: "microsoftexcel", colour: "217346" }, { name: "Google Docs", slug: "googledocs", colour: "4285F4" },
+    { name: "Microsoft Word", slug: "microsoftword", colour: "2B579A" }
   ]}
 ];
 
 function ToolLogo({ tool }: { tool: { name: string; slug?: string; colour?: string; initials?: string } }) {
+  const [failed, setFailed] = useState(false);
   return <span className="tool-badge">
-    <span className="tool-logo">{tool.slug ? <img src={`https://cdn.simpleicons.org/${tool.slug}/${tool.colour ?? "789582"}`} alt="" loading="lazy" /> : <b>{tool.initials}</b>}</span>
+    <span className="tool-logo">{tool.slug && !failed ? <img src={`https://cdn.simpleicons.org/${tool.slug}/${tool.colour ?? "789582"}`} alt="" loading="lazy" onError={() => setFailed(true)} /> : <b>{tool.initials ?? tool.name.slice(0,2).toUpperCase()}</b>}</span>
     <span>{tool.name}</span>
   </span>;
 }
@@ -149,7 +157,7 @@ export default function Home() {
   const [contactOpen, setContactOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
-  const nav = [["Services", "#services"], ["How I work", "#approach"], ["Deliverables", "#deliverables"], ["About", "#about"]];
+  const nav = [["Services", "#services"], ["How we work", "#approach"], ["Tools", "#capabilities"], ["Product Room", "#product-room"]];
 
   return (
     <main id="home">
@@ -175,7 +183,7 @@ export default function Home() {
             <a className="button button-dark" href="/discuss">Discuss a project <ArrowUpRight size={17}/></a>
             <a className="text-link" href="#services">Explore services <ArrowDown size={16}/></a>
           </div>
-          <div className="hero-signature">OLUSOLA AYODEJI EZEKIEL <span className="signature-dot">·</span> ERA</div>
+          <div className="hero-signature">ERA PRODUCT & PROJECT</div>
         </div>
         <div className="hero-art workspace-art" aria-label="Illustrated product and project workspace showing priorities, roadmap and delivery progress">
           <div className="workspace-topbar">
@@ -223,7 +231,7 @@ export default function Home() {
 
       <section className="section-shell section-pad" id="services">
         <div className="section-heading">
-          <div><p className="eyebrow">WHAT I CAN HELP WITH</p><h2>Three ways to move<br/><em>your work forward.</em></h2></div>
+          <div><p className="eyebrow">WHAT I CAN HELP WITH</p><h2>The right support<br/><em>for the work ahead.</em></h2></div>
           <p className="heading-aside">You do not need to arrive with everything figured out. We can start with the problem you are trying to solve and work out what kind of support makes sense.</p>
         </div>
         <div className="service-grid">
@@ -288,7 +296,7 @@ export default function Home() {
           <div><p className="eyebrow">EXPERIENCE THAT INFORMS THE WORK</p><h3>Practical experience.<br/><em>Real product challenges.</em></h3></div>
           <p>A few examples of the product and delivery challenges I have worked on. They offer context for my approach, without pretending every engagement or product journey looks the same.</p>
         </div>
-        <div className="work-sample-grid">
+        <div className="work-sample-grid work-carousel">
           {workSamples.map((sample) => <article className="work-sample project-card" key={sample.code}>
             <div className="project-card-topline"><span className="project-number">{sample.code}</span><span className="project-type">{sample.type}</span><span className="sample-status">{sample.status}</span></div>
             <div className="project-card-body">
@@ -369,7 +377,7 @@ export default function Home() {
           <div className="about-label"><p className="eyebrow">A LITTLE ABOUT ME</p><span className="about-index">ERA / 2026</span></div>
           <div className="about-content">
             <h2>Product thinking.<br/>Project discipline.<br/><em>A practical mindset.</em></h2>
-            <p className="about-lede">I’m Olusola Ayodeji Ezekiel. I work with people who have something important to build or deliver, but need more clarity around the work, the decisions or the people involved.</p>
+            <p className="about-lede">ERA Product & Project is an independent practice helping businesses bring product ideas, customer journeys and complex delivery work into clearer focus.</p>
             <p>In product work, that can mean getting closer to the problem before a team starts building, deciding what belongs in an early version, writing requirements or helping a delivery team stay aligned. In project work, it can mean organising activities, tracking milestones, working through dependencies and making sure important decisions do not get lost.</p>
             <p>Before focusing on product management, I spent more than a decade working in project and construction management. That experience still shapes how I work: plans need to make sense in the real world, responsibilities should be clear, and progress should be visible rather than assumed.</p>
             <div className="strength-tags"><span>PRODUCT STRATEGY</span><span>REQUIREMENTS CLARITY</span><span>AGILE DELIVERY</span><span>PROJECT LEADERSHIP</span><span>STAKEHOLDER ALIGNMENT</span></div>
