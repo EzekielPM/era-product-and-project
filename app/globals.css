@@ -93,4 +93,4 @@
 .booking-success>svg{color:var(--green);margin:auto}
 .booking-success h3{font:600 27px var(--display);margin:15px 0 10px}
 .booking-success p{font-size:13px;line-height:1.8;color:var(--muted);max-width:490px;margin:0 auto 22px}
-@media(max-width:640px){.booking-backdrop{padding:0}.booking-modal{width:100%;height:100dvh;max-height:100dvh}.booking-modal-head{padding:20px 18px 16px}.booking-form{padding:20px 18px 30px}.booking-fields{grid-template-columns:1fr}.booking-calendar-wrap{grid-template-columns:1fr;gap:22px}.booking-success{padding:40px 20px}}
+@media(max-width:640px){.booking-backdrop{padding:12px}.booking-modal{width:100%;height:auto;max-height:92dvh;border-radius:8px}.booking-modal-head{padding:18px 16px 14px}.booking-form{padding:18px 16px 24px}.booking-fields{grid-template-columns:1fr}.booking-calendar-wrap{grid-template-columns:1fr;gap:20px}.booking-success{padding:36px 18px}}
