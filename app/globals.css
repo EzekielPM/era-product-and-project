@@ -463,3 +463,36 @@
 :root[data-theme="dark"] .tool-groups b{color:#9ba99e}
 @media(max-width:760px){.capability-heading{grid-template-columns:1fr;gap:14px}.capability-grid{grid-template-columns:1fr}.capability-card{padding:20px}.capability-section{margin-top:55px;padding-top:35px}.tool-groups{gap:13px 10px}}
 @media(max-width:420px){.tool-groups{grid-template-columns:1fr}.capability-heading h3{font-size:34px}}
+
+
+/* Client-facing capability section */
+.capability-section{margin-top:82px;padding-top:58px}
+.capability-heading{grid-template-columns:minmax(0,1fr) minmax(300px,.72fr);gap:64px;margin-bottom:32px}
+.capability-heading h3{font-size:clamp(36px,4.4vw,52px);line-height:1.08;letter-spacing:-2px}
+.capability-heading>p{font-size:14px;line-height:1.9;max-width:490px}
+.capability-grid{gap:12px}
+.capability-card{padding:26px 26px 24px;border-radius:3px}
+.capability-card h4{font-size:23px;line-height:1.18;max-width:340px;margin-top:20px}
+.capability-card>p{font-size:13px;line-height:1.8;max-width:480px}
+.capability-tags{gap:7px;margin-top:21px}
+.capability-tags span{font-size:10px;padding:7px 9px;border-radius:2px}
+.capability-tools{background:var(--paper2)}
+.tool-groups{gap:17px 22px;margin-top:22px}
+.tool-groups b{font-size:10px;letter-spacing:.02em}
+.tool-groups span{font-size:10px;padding:6px 9px}
+.capability-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px;padding:19px 0 0;border-top:1px solid var(--line)}
+.capability-bottom p{font:400 12px/1.7 var(--sans);color:var(--muted);margin:0}
+.capability-bottom p strong{color:var(--ink);font-weight:600}
+.capability-bottom a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:600 11px var(--sans);color:var(--green2);text-decoration:none}
+.capability-bottom a:hover{color:var(--ink)}
+:root[data-theme="dark"] .capability-tools{background:#202e27}
+:root[data-theme="dark"] .capability-bottom{border-color:#3a4940}
+:root[data-theme="dark"] .capability-bottom p{color:#aab6ac}
+:root[data-theme="dark"] .capability-bottom p strong{color:#d5ddd5}
+:root[data-theme="dark"] .capability-bottom a{color:#9eb3a2}
+@media(max-width:760px){
+  .capability-heading{grid-template-columns:1fr;gap:15px}
+  .capability-card{padding:22px 20px}
+  .capability-bottom{align-items:flex-start;flex-direction:column;gap:13px}
+  .capability-bottom a{white-space:normal}
+}
