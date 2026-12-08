@@ -293,7 +293,7 @@ export default function Home() {
         </section>
 
         <div className="showcase-heading">
-          <div><p className="eyebrow">EXPERIENCE THAT INFORMS THE WORK</p><h3>Practical experience.<br/><em>Real product challenges.</em></h3></div>
+          <div><p className="eyebrow">SELECTED WORK</p><h3>Real product challenges.<br/><em>Practical delivery work.</em></h3></div>
           <p>A few examples of the product and delivery challenges I have worked on. They offer context for my approach, without pretending every engagement or product journey looks the same.</p>
         </div>
         <div className="work-sample-grid work-carousel">
@@ -366,9 +366,22 @@ export default function Home() {
 
       <section className="product-room-strip" id="product-room">
         <div className="section-shell product-room-inner">
-          <div><p className="eyebrow">IDEAS, CONVERSATIONS & PRACTICAL PRODUCT THINKING</p><h2>Product Room <em>with Era.</em></h2></div>
-          <p>Product work does not happen in a vacuum. Through Product Room with Era, I share conversations and practical perspectives on product thinking, customer experience, growth, iGaming and the realities of getting work delivered.</p>
-          <a href="https://www.youtube.com/@EraProductRoom" target="_blank" rel="noreferrer">Explore Product Room <ArrowUpRight size={15}/></a>
+          <div className="product-room-copy">
+            <p className="eyebrow">IDEAS, CONVERSATIONS & PRACTICAL PRODUCT THINKING</p>
+            <h2>Product Room <em>with Era.</em></h2>
+            <p>Honest conversations and practical perspectives on product thinking, customer experience, growth, iGaming and the realities of getting work delivered.</p>
+            <a href="https://www.youtube.com/@EraProductRoom" target="_blank" rel="noreferrer">Visit the YouTube channel <ArrowUpRight size={15}/></a>
+          </div>
+          <div className="product-room-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/epiyGrltK8Y?rel=0"
+              title="Product Room with Era intro"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
         </div>
       </section>
 
@@ -395,7 +408,7 @@ export default function Home() {
 
       <section className="contact-section section-shell" id="contact">
         <div className="contact-copy"><p className="eyebrow">START A CONVERSATION</p><h2>Have something<br/>to <em>move forward?</em></h2><p>You may already know exactly what you need, or you may just know that something is not working as well as it should. Either is a good place to start. Share a little context and we can work out whether I can help.</p></div>
-        <div className="contact-panel"><MessageCircle size={25} strokeWidth={1.4}/><h3>Let’s talk about the work.</h3><p>Choose the way that works best for you. You can book a call, send a WhatsApp message or connect with me on LinkedIn.</p><button className="button button-dark" type="button" onClick={() => setContactOpen(true)}>Get in touch <ArrowUpRight size={17}/></button><span className="contact-footnote">OLUSOLA AYODEJI EZEKIEL · ERA</span></div>
+        <div className="contact-panel"><MessageCircle size={25} strokeWidth={1.4}/><h3>Let’s talk about the work.</h3><p>Choose the way that works best for you. You can book a call, send a WhatsApp message or connect with me on LinkedIn.</p><button className="button button-dark" type="button" onClick={() => setContactOpen(true)}>Get in touch <ArrowUpRight size={17}/></button><span className="contact-footnote">ERA PRODUCT & PROJECT</span></div>
       </section>
 
       {contactOpen && <div className="contact-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setContactOpen(false); }}><section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button className="contact-modal-close" type="button" aria-label="Close contact options" onClick={() => setContactOpen(false)}><X size={20}/></button><p className="eyebrow">GET IN TOUCH</p><h2 id="contact-modal-title">Let’s start with a conversation.</h2><p className="contact-modal-intro">You can book a short introductory call, message me directly or connect professionally. Choose whichever feels easiest.</p><button className="contact-option contact-option-button" type="button" onClick={() => { setContactOpen(false); setBookingOpen(true); }}><span className="contact-option-icon"><CalendarDays/></span><span><strong>Book an introductory call</strong><small>Choose a convenient time for a 30-minute conversation.</small></span><ArrowUpRight/></button><a className="contact-option" href={whatsappUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle/></span><span><strong>Message me on WhatsApp</strong><small>Send a quick message and tell me what you have in mind.</small></span><ArrowUpRight/></a><a className="contact-option" href={linkedinUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin/></span><span><strong>Connect on LinkedIn</strong><small>View my profile or start a professional conversation.</small></span><ArrowUpRight/></a><a className="contact-modal-email" href="mailto:Olusola40@gmail.com"><Mail size={15}/> Prefer email? Olusola40@gmail.com</a></section></div>}
