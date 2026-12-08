@@ -754,3 +754,67 @@
   .theme-toggle{width:50px!important;height:50px!important}
   .theme-menu{width:210px!important}
 }
+
+/* Final global palette rules */
+.theme-picker.theme-picker-right{right:24px!important;left:auto!important}
+.theme-picker.theme-picker-left{left:24px!important;right:auto!important}
+.theme-picker{touch-action:pan-y;user-select:none}
+.theme-toggle{touch-action:none;cursor:grab!important}
+.theme-toggle:active{cursor:grabbing!important}
+.theme-menu{color:var(--ink)!important}
+.theme-picker-left .theme-menu{align-self:flex-start}
+.theme-picker-right .theme-menu{align-self:flex-end}
+.theme-drag-hint{display:block;margin:10px 2px 1px;color:var(--muted);font:9px var(--sans)}
+@media(max-width:640px){
+ .theme-picker.theme-picker-right{right:14px!important}
+ .theme-picker.theme-picker-left{left:14px!important}
+}
+
+/* Keep every palette choice visible across the whole site, not just selected cards */
+:root[data-theme="blue"] body,:root[data-theme="mint"] body,:root[data-theme="cream"] body,:root[data-theme="peach"] body{
+ background:var(--paper)!important;color:var(--ink)!important
+}
+:root[data-theme="blue"] .site-header,:root[data-theme="mint"] .site-header,:root[data-theme="cream"] .site-header,:root[data-theme="peach"] .site-header{
+ background:color-mix(in srgb,var(--paper) 94%,transparent)!important;border-color:var(--line)!important
+}
+:root[data-theme="blue"] .hero-art,:root[data-theme="mint"] .hero-art,:root[data-theme="cream"] .hero-art,:root[data-theme="peach"] .hero-art,
+:root[data-theme="blue"] .contact-panel,:root[data-theme="mint"] .contact-panel,:root[data-theme="cream"] .contact-panel,:root[data-theme="peach"] .contact-panel,
+:root[data-theme="blue"] .about-section,:root[data-theme="mint"] .about-section,:root[data-theme="cream"] .about-section,:root[data-theme="peach"] .about-section,
+:root[data-theme="blue"] .site-footer,:root[data-theme="mint"] .site-footer,:root[data-theme="cream"] .site-footer,:root[data-theme="peach"] .site-footer{
+ background:var(--paper2)!important;border-color:var(--line)!important
+}
+:root[data-theme="blue"] .service-card,:root[data-theme="mint"] .service-card,:root[data-theme="cream"] .service-card,:root[data-theme="peach"] .service-card,
+:root[data-theme="blue"] .deliverable-card,:root[data-theme="mint"] .deliverable-card,:root[data-theme="cream"] .deliverable-card,:root[data-theme="peach"] .deliverable-card,
+:root[data-theme="blue"] .capability-card,:root[data-theme="mint"] .capability-card,:root[data-theme="cream"] .capability-card,:root[data-theme="peach"] .capability-card,
+:root[data-theme="blue"] .project-card,:root[data-theme="mint"] .project-card,:root[data-theme="cream"] .project-card,:root[data-theme="peach"] .project-card,
+:root[data-theme="blue"] .discuss-form,:root[data-theme="mint"] .discuss-form,:root[data-theme="cream"] .discuss-form,:root[data-theme="peach"] .discuss-form{
+ background:var(--white)!important;border-color:var(--line)!important;color:var(--ink)!important
+}
+:root[data-theme="blue"] .intro-band,:root[data-theme="mint"] .intro-band,:root[data-theme="cream"] .intro-band,:root[data-theme="peach"] .intro-band,
+:root[data-theme="blue"] .portfolio-cta,:root[data-theme="mint"] .portfolio-cta,:root[data-theme="cream"] .portfolio-cta,:root[data-theme="peach"] .portfolio-cta,
+:root[data-theme="blue"] .approach-section,:root[data-theme="mint"] .approach-section,:root[data-theme="cream"] .approach-section,:root[data-theme="peach"] .approach-section,
+:root[data-theme="blue"] .discuss-aside,:root[data-theme="mint"] .discuss-aside,:root[data-theme="cream"] .discuss-aside,:root[data-theme="peach"] .discuss-aside{
+ background:var(--ink)!important;color:var(--white)!important
+}
+:root[data-theme="blue"] .hero h1,:root[data-theme="mint"] .hero h1,:root[data-theme="cream"] .hero h1,:root[data-theme="peach"] .hero h1,
+:root[data-theme="blue"] .section-heading h2,:root[data-theme="mint"] .section-heading h2,:root[data-theme="cream"] .section-heading h2,:root[data-theme="peach"] .section-heading h2,
+:root[data-theme="blue"] .about-content h2,:root[data-theme="mint"] .about-content h2,:root[data-theme="cream"] .about-content h2,:root[data-theme="peach"] .about-content h2,
+:root[data-theme="blue"] .contact-copy h2,:root[data-theme="mint"] .contact-copy h2,:root[data-theme="cream"] .contact-copy h2,:root[data-theme="peach"] .contact-copy h2,
+:root[data-theme="blue"] .service-card h3,:root[data-theme="mint"] .service-card h3,:root[data-theme="cream"] .service-card h3,:root[data-theme="peach"] .service-card h3,
+:root[data-theme="blue"] .deliverable-card h3,:root[data-theme="mint"] .deliverable-card h3,:root[data-theme="cream"] .deliverable-card h3,:root[data-theme="peach"] .deliverable-card h3,
+:root[data-theme="blue"] .project-card h3,:root[data-theme="mint"] .project-card h3,:root[data-theme="cream"] .project-card h3,:root[data-theme="peach"] .project-card h3{color:var(--ink)!important}
+:root[data-theme="blue"] .hero-lede,:root[data-theme="mint"] .hero-lede,:root[data-theme="cream"] .hero-lede,:root[data-theme="peach"] .hero-lede,
+:root[data-theme="blue"] .service-intro,:root[data-theme="mint"] .service-intro,:root[data-theme="cream"] .service-intro,:root[data-theme="peach"] .service-intro,
+:root[data-theme="blue"] .service-card li,:root[data-theme="mint"] .service-card li,:root[data-theme="cream"] .service-card li,:root[data-theme="peach"] .service-card li,
+:root[data-theme="blue"] .about-content>p,:root[data-theme="mint"] .about-content>p,:root[data-theme="cream"] .about-content>p,:root[data-theme="peach"] .about-content>p,
+:root[data-theme="blue"] .heading-aside,:root[data-theme="mint"] .heading-aside,:root[data-theme="cream"] .heading-aside,:root[data-theme="peach"] .heading-aside{color:var(--muted)!important}
+:root[data-theme="dark"] body{background:var(--paper)!important;color:var(--ink)!important}
+:root[data-theme="dark"] .site-header{background:rgba(23,27,34,.96)!important;border-color:var(--line)!important}
+:root[data-theme="dark"] .hero-art,:root[data-theme="dark"] .contact-panel,:root[data-theme="dark"] .about-section,:root[data-theme="dark"] .site-footer{background:var(--paper2)!important;border-color:var(--line)!important}
+:root[data-theme="dark"] .service-card,:root[data-theme="dark"] .deliverable-card,:root[data-theme="dark"] .capability-card,:root[data-theme="dark"] .project-card,:root[data-theme="dark"] .discuss-form{background:var(--white)!important;border-color:var(--line)!important;color:var(--ink)!important}
+:root[data-theme="dark"] .intro-band,:root[data-theme="dark"] .portfolio-cta,:root[data-theme="dark"] .approach-section,:root[data-theme="dark"] .discuss-aside{background:var(--paper2)!important;color:var(--ink)!important}
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .about-content h2,:root[data-theme="dark"] .contact-copy h2,
+:root[data-theme="dark"] .service-card h3,:root[data-theme="dark"] .deliverable-card h3,:root[data-theme="dark"] .project-card h3{color:var(--ink)!important}
+:root[data-theme="dark"] .hero-lede,:root[data-theme="dark"] .service-intro,:root[data-theme="dark"] .service-card li,:root[data-theme="dark"] .about-content>p,
+:root[data-theme="dark"] .heading-aside,:root[data-theme="dark"] .intro-text,:root[data-theme="dark"] .principle p,:root[data-theme="dark"] .discuss-aside p{color:var(--muted)!important}
+:root[data-theme="dark"] .button-dark,:root[data-theme="dark"] .main-nav .nav-contact{background:#34465f!important;color:#e0e7f1!important;border-color:#4b607e!important}
