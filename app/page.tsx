@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Layers3, Menu,
+  ArrowDown, ArrowUpRight, Check, Compass, Layers3, Menu,
   MessageCircle, MoveUpRight, Route, X, Target, ClipboardList, Workflow,
   FileText, Lightbulb, ChartNoAxesCombined, ShieldCheck, Linkedin, CalendarDays, Mail
 } from "lucide-react";
