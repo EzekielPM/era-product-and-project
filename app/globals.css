@@ -886,3 +886,79 @@
 .video-placeholder small{font:10px var(--sans);letter-spacing:.04em;color:#c3cec3}
 @media(max-width:900px){.product-room-inner{grid-template-columns:1fr 1.2fr}.product-room-inner>a{grid-column:auto}}
 @media(max-width:640px){.product-room-inner{grid-template-columns:1fr}.product-room-video{width:100%}}
+
+
+/* ERA refinement: editorial rather than dashboard-led */
+.practice-art{
+  height:auto;min-height:470px;display:flex;flex-direction:column;justify-content:center;
+  align-items:stretch;padding:34px 34px 25px;background:#e9e8dc;color:#172c2b;
+  border:1px solid #d8d8cd;
+}
+.practice-art-heading,.practice-art-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font:9px var(--mono);letter-spacing:1px;color:#69756c}
+.practice-art-heading{padding-bottom:18px;border-bottom:1px solid #cdd1c6}
+.practice-step{display:grid;grid-template-columns:38px 1fr;gap:15px;padding:21px 0;border-bottom:1px solid #cdd1c6}
+.practice-step-number{font:11px var(--mono);color:#64816f;padding-top:2px}
+.practice-step small{font:9px var(--mono);letter-spacing:1.2px;color:#64816f}
+.practice-step h3{font:600 clamp(18px,2vw,23px)/1.25 var(--display);letter-spacing:-.5px;margin:6px 0 5px;color:#172c2b}
+.practice-step p{font:12px/1.65 var(--sans);color:#5d6962;margin:0;max-width:370px}
+.practice-art-foot{justify-content:flex-start;gap:12px;padding-top:18px;font-size:8px}
+.practice-art-foot i{width:22px;height:1px;background:#9aa99c}
+:root[data-theme="dark"] .practice-art{background:#1e2d27;border-color:#3b4b41;color:#e8eee7}
+:root[data-theme="dark"] .practice-art-heading,:root[data-theme="dark"] .practice-art-foot{color:#aab8ad}
+:root[data-theme="dark"] .practice-art-heading,:root[data-theme="dark"] .practice-step{border-color:#3b4b41}
+:root[data-theme="dark"] .practice-step h3{color:#e8eee7}
+:root[data-theme="dark"] .practice-step p{color:#b5c1b7}
+:root[data-theme="dark"] .practice-step-number,:root[data-theme="dark"] .practice-step small{color:#9fbea7}
+:root[data-theme="dark"] .practice-art-foot i{background:#607769}
+
+/* Keep the work showcase as a compact horizontal case-study rail */
+.work-sample-grid.work-carousel{
+  display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;
+  padding:5px 2px 20px;scroll-snap-type:x mandatory;scroll-padding:2px;
+  overscroll-behaviour-inline:contain;scrollbar-width:thin;
+  scrollbar-color:var(--green2) transparent;
+}
+.work-carousel>.project-card{
+  flex:0 0 min(82vw,900px);min-height:0;scroll-snap-align:start;
+}
+.work-carousel>.project-card .project-card-body{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:34px;flex:initial;
+}
+.work-carousel>.project-card .project-details{margin-top:0}
+.work-carousel>.project-card .project-role{margin-top:20px}
+.work-carousel>.project-card:hover{transform:translateY(-2px)}
+@media(max-width:760px){
+  .work-carousel>.project-card{flex-basis:88vw}
+  .work-carousel>.project-card .project-card-body{grid-template-columns:1fr;gap:20px}
+  .work-carousel>.project-card .project-details{margin-top:0}
+}
+@media(max-width:640px){
+  .practice-art{min-height:0;padding:25px 20px 19px}
+  .practice-step{grid-template-columns:28px 1fr;gap:11px;padding:17px 0}
+  .practice-step h3{font-size:18px}
+  .practice-step p{font-size:11px}
+  .practice-art-heading,.practice-art-foot{font-size:7px}
+}
+
+/* Reduce the catalogue feel in the deliverables section */
+.deliverable-card{
+  background:transparent;border:0;border-top:1px solid var(--line);
+  padding:20px 10px 18px 0;min-height:250px;
+}
+.deliverable-card:last-child{border-bottom:1px solid var(--line)}
+:root[data-theme="dark"] .deliverable-card{background:transparent}
+.deliverable-card h3{max-width:220px}
+.deliverable-card>p:not(.eyebrow){font-size:12px;line-height:1.75}
+@media(max-width:640px){
+  .deliverable-card{min-height:230px;padding:16px 8px 16px 0}
+  .deliverable-card>p:not(.eyebrow){font-size:11px}
+}
+
+/* More natural reading rhythm and restrained interaction */
+.hero-lede{max-width:470px}
+.service-card{border-color:var(--line);box-shadow:none}
+.service-card h3{max-width:300px}
+.project-card{box-shadow:none}
+.project-card .sample-status{font-weight:500}
+.showcase-footnote{max-width:850px}
