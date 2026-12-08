@@ -22,7 +22,7 @@ export default function ThemeToggle() {
     const savedTheme = window.localStorage.getItem("era-theme");
     const initialTheme = themes.some((item) => item.id === savedTheme)
       ? (savedTheme as ThemeId)
-      : "blue";
+      : "cream";
     setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
   }, []);
