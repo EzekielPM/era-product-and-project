@@ -1035,3 +1035,57 @@
  .construction-portfolio-image,.construction-portfolio-image img{min-height:220px}
  .construction-portfolio-copy{padding:24px}
 }
+
+
+/* Construction portfolio: let the image and one clear action lead */
+.construction-portfolio-copy{gap:0}
+.construction-portfolio-copy h4{max-width:340px;margin:16px 0 0}
+.construction-portfolio-link{margin-top:26px}
+@media(max-width:680px){
+ .construction-portfolio-copy{padding:22px 24px 25px}
+ .construction-portfolio-copy h4{font-size:27px;margin-top:10px}
+ .construction-portfolio-link{margin-top:18px}
+}
+
+/* Tools: a full-width, editorial toolkit with restrained motion */
+.capability-tools{grid-column:1 / -1}
+.capability-tools .tool-groups{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 24px}
+.capability-tools .tool-group{
+ min-width:0;padding:17px 16px 16px;border:1px solid var(--line);
+ background:var(--white);border-radius:10px;
+ animation:toolGroupReveal .65s cubic-bezier(.2,.7,.2,1) both;
+ animation-delay:calc(var(--tool-group-index, 0) * 110ms);
+}
+.capability-tools .tool-group>b{
+ display:block;min-height:30px;margin:0 0 13px;
+ font:600 10px/1.45 var(--sans);letter-spacing:.04em;color:var(--muted);
+}
+.capability-tools .tool-logo-list{gap:8px}
+.capability-tools .tool-badge{
+ min-height:37px;padding:7px 9px;border-radius:7px;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.capability-tools .tool-badge:hover{
+ transform:translateY(-3px);border-color:var(--green2);
+ box-shadow:0 7px 18px rgba(20,35,25,.08);
+}
+.capability-tools .tool-logo{transition:transform .25s ease}
+.capability-tools .tool-badge:hover .tool-logo{transform:scale(1.08) rotate(-3deg)}
+:root[data-theme="dark"] .capability-tools .tool-group{background:#202d27;border-color:#405047}
+@keyframes toolGroupReveal{
+ from{opacity:0;transform:translateY(14px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:900px){
+ .capability-tools .tool-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .capability-tools .tool-groups{grid-template-columns:1fr;gap:12px}
+ .capability-tools .tool-group{padding:15px}
+ .capability-tools .tool-group>b{min-height:0;margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .capability-tools .tool-group{animation:none}
+ .capability-tools .tool-badge,.capability-tools .tool-logo{transition:none}
+ .capability-tools .tool-badge:hover{transform:none;box-shadow:none}
+}
