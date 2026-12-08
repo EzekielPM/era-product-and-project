@@ -140,15 +140,38 @@ export default function Home() {
           </div>
           <div className="hero-signature">OLUSOLA AYODEJI EZEKIEL <span className="signature-dot">·</span> ERA</div>
         </div>
-        <div className="hero-art" aria-label="Abstract illustration representing clarity and structured delivery">
-          <div className="art-topline"><span>THINK CLEARLY</span><span>01 / 04</span></div>
-          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
-          <div className="art-core"><span>ERA</span><small>IDEA → OUTCOME</small></div>
-          <div className="art-node node-a"><Lightbulb size={17}/><span>IDEA</span></div>
-          <div className="art-node node-b"><Workflow size={17}/><span>STRUCTURE</span></div>
-          <div className="art-node node-c"><Check size={17}/><span>DELIVERY</span></div>
-          <div className="art-bottomline"><span>CLARITY IN THINKING</span><span>CONFIDENCE IN DELIVERY</span></div>
-          
+        <div className="hero-art workspace-art" aria-label="Illustrated product and project workspace showing priorities, roadmap and delivery progress">
+          <div className="workspace-topbar">
+            <div className="workspace-brand"><span className="workspace-mark">E</span><span>PROJECT OVERVIEW</span></div>
+            <span className="workspace-period">DELIVERY SPACE / 01</span>
+          </div>
+          <div className="workspace-content">
+            <div className="workspace-heading">
+              <div><span className="workspace-kicker">PRODUCT DIRECTION</span><h3>From idea to delivery</h3><p>A clear view of what matters next.</p></div>
+              <span className="workspace-state"><i/> IN PROGRESS</span>
+            </div>
+            <div className="workspace-stats">
+              <div><span>PROJECT FOCUS</span><strong>01</strong><small>Clear priorities</small></div>
+              <div><span>ROADMAP</span><strong>04</strong><small>Planned stages</small></div>
+              <div><span>NEXT STEP</span><strong>02</strong><small>Actions agreed</small></div>
+            </div>
+            <div className="workspace-lower">
+              <div className="workspace-roadmap">
+                <div className="workspace-section-title"><strong>Delivery roadmap</strong><span>VIEW PLAN ↗</span></div>
+                <div className="roadmap-item complete"><i/><div><strong>Understand the problem</strong><small>Discovery and direction</small></div><b>DONE</b></div>
+                <div className="roadmap-item active"><i/><div><strong>Define the right work</strong><small>Scope and priorities</small></div><b>NOW</b></div>
+                <div className="roadmap-item"><i/><div><strong>Build and validate</strong><small>Team delivery and feedback</small></div></div>
+              </div>
+              <div className="workspace-priorities">
+                <div className="workspace-section-title"><strong>Current priorities</strong><span>03 ITEMS</span></div>
+                <div className="priority-line"><i/> Agree the outcome</div>
+                <div className="priority-line"><i/> Align the team</div>
+                <div className="priority-line"><i/> Track what moves</div>
+                <div className="workspace-progress"><div><span>DELIVERY CLARITY</span><b>ON TRACK</b></div><span className="progress-track"><i/></span></div>
+              </div>
+            </div>
+          </div>
+          <div className="workspace-foot"><span>THOUGHTFUL PRODUCT WORK</span><span>DISCIPLINED PROJECT DELIVERY</span></div>
         </div>
         <div className="hero-bottom"><span>PRODUCT THINKING</span><span>PROJECT LEADERSHIP</span><span>DELIVERY DISCIPLINE</span><span className="scroll-note">SCROLL TO EXPLORE ↓</span></div>
       </section>
