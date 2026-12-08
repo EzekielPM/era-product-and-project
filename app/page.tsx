@@ -4,17 +4,20 @@ import { useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Layers3, Menu,
   MessageCircle, MoveUpRight, Route, X, Target, ClipboardList, Workflow,
-  FileText, Lightbulb, ChartNoAxesCombined, ShieldCheck
+  FileText, Lightbulb, ChartNoAxesCombined, ShieldCheck, Linkedin, CalendarDays, Mail
 } from "lucide-react";
 
 const portfolioUrl = "https://ezekiel-ayodeji-portfolio.vercel.app";
+const bookingUrl = `${portfolioUrl}/book`;
+const whatsappUrl = "https://wa.me/2349015934337";
+const linkedinUrl = "https://www.linkedin.com/in/ayodeji-ezekiel-olusola/";
 
 const services = [
   {
     number: "01",
     icon: Compass,
     title: "Product Management & Strategy",
-    intro: "Make the right things clear before investing time and resources in building them.",
+    intro: "Have an idea but feel unsure what to build first? I help you understand the problem, the people you are building for and which parts of the idea deserve attention first.",
     items: ["Product discovery and problem definition", "Product strategy and opportunity assessment", "MVP scope and feature prioritisation", "Product roadmaps and release planning"],
     outcome: "A clear direction, a focused scope and a practical plan."
   },
@@ -22,7 +25,7 @@ const services = [
     number: "02",
     icon: Layers3,
     title: "Technical Product Delivery",
-    intro: "Translate business needs into requirements that teams can understand, build and validate.",
+    intro: "When a product idea is ready to move into development, I help turn conversations and business needs into clear instructions that designers, developers and testers can work from.",
     items: ["Product requirements documents (PRDs)", "User stories and acceptance criteria", "Backlog and sprint organisation", "Developer, designer and QA coordination"],
     outcome: "Shared understanding and better-controlled product delivery."
   },
@@ -30,7 +33,7 @@ const services = [
     number: "03",
     icon: Route,
     title: "Project & Operational Management",
-    intro: "Bring structure, visibility and accountability to complex work.",
+    intro: "When several people, tasks or deadlines need to come together, I help organise the work, make responsibilities clear and keep progress visible.",
     items: ["Project plans, schedules and milestones", "Workstream and stakeholder coordination", "Progress tracking and reporting", "Process review and operational improvement"],
     outcome: "A coordinated team with visible progress and clear ownership."
   }
@@ -56,6 +59,7 @@ function BrandMark() {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const nav = [["Services", "#services"], ["How I work", "#approach"], ["Deliverables", "#deliverables"], ["About", "#about"]];
 
@@ -66,7 +70,7 @@ export default function Home() {
           <BrandMark />
           <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
             {nav.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-            <a className="nav-contact" href="#contact" onClick={closeMenu}>Let’s talk <ArrowUpRight size={15}/></a>
+            <button className="nav-contact" type="button" onClick={() => { closeMenu(); setContactOpen(true); }}>Get in touch <ArrowUpRight size={15}/></button>
           </nav>
           <button className="menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
         </div>
@@ -78,7 +82,7 @@ export default function Home() {
           <h1>Good ideas need<br/><em>clear direction.</em></h1>
           <p className="hero-lede">I help businesses define the right products, organise complex work and bring teams together to deliver with purpose.</p>
           <div className="hero-actions">
-            <a className="button button-dark" href="#contact">Discuss a project <ArrowUpRight size={17}/></a>
+            <a className="button button-dark" href="/discuss">Discuss a project <ArrowUpRight size={17}/></a>
             <a className="text-link" href="#services">Explore services <ArrowDown size={16}/></a>
           </div>
           <div className="hero-signature"><span className="signature-rule"/> OLUSOLA AYODEJI EZEKIEL <span className="signature-dot">·</span> ERA</div>
@@ -100,14 +104,14 @@ export default function Home() {
         <div className="section-shell intro-grid">
           <p className="eyebrow light-eyebrow">THE WORK I DO</p>
           <h2>From a promising idea<br/>to <em>work that moves.</em></h2>
-          <p className="intro-text">A strong idea is only the beginning. Progress comes from understanding what needs to happen, making the work manageable and keeping everyone aligned as it moves forward.</p>
+          <p className="intro-text">You might have an idea you want to turn into a product, a team that needs clearer direction, or a project that has become difficult to coordinate. My role is to help you work out what needs to happen next, put a sensible plan around it and keep the people involved moving in the same direction.</p>
         </div>
       </section>
 
       <section className="section-shell section-pad" id="services">
         <div className="section-heading">
           <div><p className="eyebrow"><span className="eyebrow-line"/> WHAT I CAN HELP WITH</p><h2>Three ways to move<br/><em>your work forward.</em></h2></div>
-          <p className="heading-aside">Practical support shaped around the challenge, the people involved and the result you need.</p>
+          <p className="heading-aside">You do not need to arrive with everything figured out. We can start with the problem you are trying to solve and work out what kind of support makes sense.</p>
         </div>
         <div className="service-grid">
           {services.map((service) => {
@@ -128,7 +132,7 @@ export default function Home() {
             <p className="eyebrow light-eyebrow"><span className="eyebrow-line"/> MY CONVICTION</p>
             <h2>Clarity should<br/>come before<br/><em>activity.</em></h2>
             <p>Busy is not the same as progress. Before pushing work forward, I believe in making sure we understand what we are trying to achieve and why it matters.</p>
-            <a className="light-link" href="#contact">Let’s put that into practice <ArrowUpRight size={16}/></a>
+            <a className="light-link" href="/discuss">Let’s put that into practice <ArrowUpRight size={16}/></a>
           </div>
           <div className="principle-list">
             {principles.map(([title, body], i) => <div className="principle" key={title}><span className="principle-num">0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div><ArrowUpRight className="principle-arrow" size={18}/></div>)}
@@ -139,7 +143,7 @@ export default function Home() {
       <section className="section-shell section-pad deliverables-section" id="deliverables">
         <div className="section-heading">
           <div><p className="eyebrow"><span className="eyebrow-line"/> THE OUTPUT, NOT JUST THE ACTIVITY</p><h2>Clear thinking.<br/><em>Tangible work.</em></h2></div>
-          <p className="heading-aside">Good delivery leaves useful things behind: decisions, documents and plans that teams can work from.</p>
+          <p className="heading-aside">These are some of the practical things I may prepare during an engagement. The right outputs depend on the problem, the team and how much work has already been done.</p>
         </div>
         <div className="deliverable-grid">
           {deliverables.map((item, i) => {
@@ -159,9 +163,9 @@ export default function Home() {
           <div className="about-label"><p className="eyebrow"><span className="eyebrow-line"/> A LITTLE ABOUT ME</p><span className="about-index">ERA / 2026</span></div>
           <div className="about-content">
             <h2>Product thinking.<br/>Project discipline.<br/><em>A practical mindset.</em></h2>
-            <p className="about-lede">I’m Olusola Ayodeji Ezekiel — a product management and project delivery professional who enjoys making complex work easier to understand and move forward.</p>
-            <p>My work brings together product discovery, requirements definition, technical delivery coordination and project leadership. I work across the detail and the bigger picture: understanding the need, shaping a workable plan, aligning people and keeping execution on track.</p>
-            <p>My background also includes more than a decade of project and construction management experience. That foundation has shaped how I approach planning, accountability, coordination and delivery under real-world constraints.</p>
+            <p className="about-lede">I’m Olusola Ayodeji Ezekiel. I work with people who have something important to build or deliver, but need more clarity around the work, the decisions or the people involved.</p>
+            <p>In product work, that can mean getting closer to the problem before a team starts building, deciding what belongs in an early version, writing requirements or helping a delivery team stay aligned. In project work, it can mean organising activities, tracking milestones, working through dependencies and making sure important decisions do not get lost.</p>
+            <p>Before focusing on product management, I spent more than a decade working in project and construction management. That experience still shapes how I work: plans need to make sense in the real world, responsibilities should be clear, and progress should be visible rather than assumed.</p>
             <div className="strength-tags"><span>PRODUCT STRATEGY</span><span>REQUIREMENTS CLARITY</span><span>AGILE DELIVERY</span><span>PROJECT LEADERSHIP</span><span>STAKEHOLDER ALIGNMENT</span></div>
           </div>
         </div>
@@ -176,13 +180,15 @@ export default function Home() {
       </section>
 
       <section className="contact-section section-shell" id="contact">
-        <div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line"/> START A CONVERSATION</p><h2>Have something<br/>to <em>move forward?</em></h2><p>Tell me what you’re working on, where things feel stuck or what you’re hoping to achieve. We can start with a straightforward conversation.</p></div>
-        <div className="contact-panel"><MessageCircle size={25} strokeWidth={1.4}/><h3>Let’s talk about the work.</h3><p>For contact details and a direct way to reach me, visit my professional portfolio.</p><a className="button button-dark" href={portfolioUrl} target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={17}/></a><span className="contact-footnote">OLUSOLA AYODEJI EZEKIEL · ERA</span></div>
+        <div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line"/> START A CONVERSATION</p><h2>Have something<br/>to <em>move forward?</em></h2><p>You may already know exactly what you need, or you may just know that something is not working as well as it should. Either is a good place to start. Share a little context and we can work out whether I can help.</p></div>
+        <div className="contact-panel"><MessageCircle size={25} strokeWidth={1.4}/><h3>Let’s talk about the work.</h3><p>Choose the way that works best for you. You can book a call, send a WhatsApp message or connect with me on LinkedIn.</p><button className="button button-dark" type="button" onClick={() => setContactOpen(true)}>Get in touch <ArrowUpRight size={17}/></button><span className="contact-footnote">OLUSOLA AYODEJI EZEKIEL · ERA</span></div>
       </section>
+
+      {contactOpen && <div className="contact-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setContactOpen(false); }}><section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button className="contact-modal-close" type="button" aria-label="Close contact options" onClick={() => setContactOpen(false)}><X size={20}/></button><p className="eyebrow"><span className="eyebrow-line"/> GET IN TOUCH</p><h2 id="contact-modal-title">Let’s start with a conversation.</h2><p className="contact-modal-intro">You can book a short introductory call, message me directly or connect professionally. Choose whichever feels easiest.</p><a className="contact-option" href={bookingUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><CalendarDays/></span><span><strong>Book an introductory call</strong><small>Choose a convenient time for a 30-minute conversation.</small></span><ArrowUpRight/></a><a className="contact-option" href={whatsappUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle/></span><span><strong>Message me on WhatsApp</strong><small>Send a quick message and tell me what you have in mind.</small></span><ArrowUpRight/></a><a className="contact-option" href={linkedinUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin/></span><span><strong>Connect on LinkedIn</strong><small>View my profile or start a professional conversation.</small></span><ArrowUpRight/></a><a className="contact-modal-email" href="mailto:Olusola40@gmail.com"><Mail size={15}/> Prefer email? Olusola40@gmail.com</a></section></div>}
 
       <footer className="site-footer">
         <div className="section-shell footer-main"><BrandMark/><p>Clarity in thinking.<br/>Structure in planning.<br/>Confidence in delivery.</p><a href="#home" className="back-top">BACK TO TOP ↑</a></div>
-        <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} ERA Product & Project</span><span>PRODUCT MANAGEMENT & PROJECT DELIVERY SERVICES</span><a href={portfolioUrl} target="_blank" rel="noreferrer">PORTFOLIO <ArrowUpRight size={12}/></a></div>
+        <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} ERA Product & Project</span><span>PRODUCT MANAGEMENT & PROJECT DELIVERY SERVICES</span><a href={portfolioUrl} target="_blank" rel="noreferrer">PORTFOLIO <ArrowUpRight size={12}/></a><a href="/discuss">DISCUSS A PROJECT <ArrowUpRight size={12}/></a></div>
       </footer>
     </main>
   );
