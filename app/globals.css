@@ -1297,3 +1297,217 @@ img,video,iframe,svg{max-width:100%}
   .hero-redesign-bottom{font-size:7px;letter-spacing:.8px}
   .construction-portfolio-copy{padding:18px}
 }
+
+
+/* ERA UI/UX accessibility pass: semantic text colours and predictable theme surfaces */
+:root{
+  --ui-text:#172c2b;
+  --ui-text-secondary:#46564d;
+  --ui-text-muted:#58675e;
+  --ui-accent:#315f50;
+  --ui-on-dark:#f5f7f2;
+  --ui-on-dark-secondary:#d4dfd6;
+  --ui-on-dark-muted:#bdcbbf;
+  --ui-card-text:#172c2b;
+  --ui-card-muted:#4b5c52;
+  --ui-focus:#315f50;
+}
+:root[data-theme="blue"]{
+  --ui-text:#202b3c;--ui-text-secondary:#43546b;--ui-text-muted:#53647b;--ui-accent:#274b78;
+  --ui-on-dark:#f5f8ff;--ui-on-dark-secondary:#dce6f4;--ui-on-dark-muted:#c2d0e2;
+  --ui-card-text:#202b3c;--ui-card-muted:#4c5d73;--ui-focus:#274b78;
+}
+:root[data-theme="mint"]{
+  --ui-text:#20372d;--ui-text-secondary:#40594a;--ui-text-muted:#52685b;--ui-accent:#2e6047;
+  --ui-on-dark:#f5faf6;--ui-on-dark-secondary:#dce9df;--ui-on-dark-muted:#bfd2c4;
+  --ui-card-text:#20372d;--ui-card-muted:#4b6254;--ui-focus:#2e6047;
+}
+:root[data-theme="cream"]{
+  --ui-text:#342f24;--ui-text-secondary:#554b37;--ui-text-muted:#6e624b;--ui-accent:#65532d;
+  --ui-on-dark:#fffaf0;--ui-on-dark-secondary:#eee4cd;--ui-on-dark-muted:#d8c9a8;
+  --ui-card-text:#342f24;--ui-card-muted:#5e543f;--ui-focus:#65532d;
+}
+:root[data-theme="peach"]{
+  --ui-text:#3b2d29;--ui-text-secondary:#5e4840;--ui-text-muted:#705b52;--ui-accent:#80513f;
+  --ui-on-dark:#fff8f4;--ui-on-dark-secondary:#f0dfd6;--ui-on-dark-muted:#dfc7ba;
+  --ui-card-text:#3b2d29;--ui-card-muted:#634d44;--ui-focus:#80513f;
+}
+:root[data-theme="dark"]{
+  --ui-text:#e5eaf1;--ui-text-secondary:#c7d0dc;--ui-text-muted:#b5c0cf;--ui-accent:#b7cbea;
+  --ui-on-dark:#e5eaf1;--ui-on-dark-secondary:#c7d0dc;--ui-on-dark-muted:#b5c0cf;
+  --ui-card-text:#e5eaf1;--ui-card-muted:#c7d0dc;--ui-focus:#b7cbea;
+  color-scheme:dark;
+}
+
+/* Main text hierarchy */
+body{color:var(--ui-text)}
+h1,h2,h3,h4,h5,h6{color:var(--ui-text)}
+p,li{ text-wrap:pretty }
+.eyebrow,.service-top,.project-category,.project-role>span,.project-work-label,
+.capability-index,.sample-note,.about-index,.hero-signature,.hero-bottom,
+.art-topline,.art-bottomline,.footer-bottom,.contact-footnote{
+  color:var(--ui-text-muted);
+}
+.hero h1 em,.section-heading h2 em,.about-content h2 em,.contact-copy h2 em,
+.discuss-intro h1 em,.capability-heading h3 em,.construction-practice-heading h3 em{
+  color:var(--ui-accent);
+}
+.hero-lede,.heading-aside,.service-intro,.service-card li,.service-outcome p,
+.deliverable-card>p:not(.eyebrow),.about-content>p,.construction-practice-heading>p,
+.construction-offers p,.construction-note,.capability-list li,.capability-card>p,
+.capability-bottom p,.showcase-heading>p,.project-description,.project-work-row p,
+.contact-copy>p:last-child,.contact-panel p,.footer-main>p,.trust-points p,
+.product-room-copy>p:not(.eyebrow),.discuss-intro>p:last-child{
+  color:var(--ui-text-secondary);
+}
+.service-card h3,.deliverable-card h3,.project-card h3,.construction-offers h4,
+.construction-portfolio-copy h4,.capability-card h4,.contact-panel h3,
+.trust-points h3{color:var(--ui-text)}
+.service-outcome span,.deliverable-icon span,.project-work-row>span,
+.construction-portfolio-link,.discuss-back,.contact-modal-email{color:var(--ui-accent)}
+.text-link,.construction-portfolio-link,.capability-bottom a{border-color:var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--ui-focus)!important;
+  outline-offset:3px;
+}
+
+/* Cards and neutral surfaces use the active theme's text tokens */
+.service-card,.deliverable-card,.capability-card,.project-card,.discuss-form{
+  color:var(--ui-card-text);
+}
+.service-card p,.service-card li,.deliverable-card p,.capability-card p,
+.capability-list li,.project-card p,.construction-offers p,.construction-note{
+  color:var(--ui-card-muted);
+}
+.strength-tags span,.sample-tags span,.tool-badge,.tool-groups span{
+  color:var(--ui-text-secondary);
+}
+
+/* Dark feature bands remain intentionally dark in the four light themes */
+:root:not([data-theme="dark"]) .intro-band,
+:root:not([data-theme="dark"]) .portfolio-cta,
+:root:not([data-theme="dark"]) .approach-section,
+:root:not([data-theme="dark"]) .discuss-aside{
+  background:#193a31!important;color:var(--ui-on-dark)!important;
+}
+:root:not([data-theme="dark"]) .intro-band h2,
+:root:not([data-theme="dark"]) .portfolio-cta h2,
+:root:not([data-theme="dark"]) .approach-section h2,
+:root:not([data-theme="dark"]) .discuss-aside h2,
+:root:not([data-theme="dark"]) .principle h3{
+  color:var(--ui-on-dark)!important;
+}
+:root:not([data-theme="dark"]) .intro-band p,
+:root:not([data-theme="dark"]) .portfolio-cta p,
+:root:not([data-theme="dark"]) .approach-section p,
+:root:not([data-theme="dark"]) .discuss-aside p,
+:root:not([data-theme="dark"]) .discuss-aside li{
+  color:var(--ui-on-dark-secondary)!important;
+}
+:root:not([data-theme="dark"]) .intro-band em,
+:root:not([data-theme="dark"]) .portfolio-cta em,
+:root:not([data-theme="dark"]) .approach-section em,
+:root:not([data-theme="dark"]) .principle-num,
+:root:not([data-theme="dark"]) .principle-arrow{
+  color:#b5d2bd!important;
+}
+:root:not([data-theme="dark"]) .light-eyebrow,
+:root:not([data-theme="dark"]) .light-link{color:var(--ui-on-dark-secondary)!important}
+:root:not([data-theme="dark"]) .principle{border-color:#557268}
+:root:not([data-theme="dark"]) .light-link{border-color:#789187}
+
+/* Dark theme: dark canvas, readable type and consistently dark cards */
+:root[data-theme="dark"] body{background:var(--paper)!important;color:var(--ui-text)!important}
+:root[data-theme="dark"] .site-header,:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .about-section,:root[data-theme="dark"] .contact-panel,
+:root[data-theme="dark"] .hero-art,:root[data-theme="dark"] .construction-portfolio-card{
+  background:var(--paper2)!important;color:var(--ui-text)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .service-card,:root[data-theme="dark"] .deliverable-card,
+:root[data-theme="dark"] .capability-card,:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .discuss-form,:root[data-theme="dark"] .contact-modal,
+:root[data-theme="dark"] .booking-modal,:root[data-theme="dark"] .booking-modal-head{
+  background:var(--white)!important;color:var(--ui-text)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .intro-band,:root[data-theme="dark"] .portfolio-cta,
+:root[data-theme="dark"] .approach-section,:root[data-theme="dark"] .discuss-aside{
+  background:var(--paper2)!important;color:var(--ui-text)!important;
+}
+:root[data-theme="dark"] .intro-band h2,:root[data-theme="dark"] .portfolio-cta h2,
+:root[data-theme="dark"] .approach-section h2,:root[data-theme="dark"] .discuss-aside h2,
+:root[data-theme="dark"] .intro-band h2 em,:root[data-theme="dark"] .portfolio-cta h2 em,
+:root[data-theme="dark"] .approach-section h2 em,:root[data-theme="dark"] .principle h3,
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .about-content h2,:root[data-theme="dark"] .contact-copy h2,
+:root[data-theme="dark"] .service-card h3,:root[data-theme="dark"] .deliverable-card h3,
+:root[data-theme="dark"] .project-card h3,:root[data-theme="dark"] .construction-offers h4,
+:root[data-theme="dark"] .construction-portfolio-copy h4,:root[data-theme="dark"] .capability-card h4,
+:root[data-theme="dark"] .contact-panel h3,:root[data-theme="dark"] .trust-points h3{
+  color:var(--ui-text)!important;
+}
+:root[data-theme="dark"] .intro-band p,:root[data-theme="dark"] .portfolio-cta p,
+:root[data-theme="dark"] .approach-section p,:root[data-theme="dark"] .discuss-aside p,
+:root[data-theme="dark"] .hero-lede,:root[data-theme="dark"] .heading-aside,
+:root[data-theme="dark"] .service-intro,:root[data-theme="dark"] .service-card li,
+:root[data-theme="dark"] .service-outcome p,:root[data-theme="dark"] .deliverable-card p,
+:root[data-theme="dark"] .about-content>p,:root[data-theme="dark"] .construction-practice-heading>p,
+:root[data-theme="dark"] .construction-offers p,:root[data-theme="dark"] .construction-note,
+:root[data-theme="dark"] .capability-card p,:root[data-theme="dark"] .capability-list li,
+:root[data-theme="dark"] .capability-bottom p,:root[data-theme="dark"] .showcase-heading>p,
+:root[data-theme="dark"] .project-description,:root[data-theme="dark"] .project-work-row p,
+:root[data-theme="dark"] .contact-copy>p,:root[data-theme="dark"] .contact-panel p,
+:root[data-theme="dark"] .footer-main>p,:root[data-theme="dark"] .footer-bottom,
+:root[data-theme="dark"] .trust-points p,:root[data-theme="dark"] .product-room-copy>p,
+:root[data-theme="dark"] .discuss-intro>p,:root[data-theme="dark"] .booking-modal p{
+  color:var(--ui-text-secondary)!important;
+}
+:root[data-theme="dark"] .eyebrow,:root[data-theme="dark"] .service-top,
+:root[data-theme="dark"] .project-category,:root[data-theme="dark"] .project-role>span,
+:root[data-theme="dark"] .project-work-label,:root[data-theme="dark"] .capability-index,
+:root[data-theme="dark"] .sample-note,:root[data-theme="dark"] .about-index,
+:root[data-theme="dark"] .hero-signature,:root[data-theme="dark"] .hero-bottom,
+:root[data-theme="dark"] .art-topline,:root[data-theme="dark"] .art-bottomline,
+:root[data-theme="dark"] .contact-footnote{color:var(--ui-text-muted)!important}
+:root[data-theme="dark"] .hero h1 em,:root[data-theme="dark"] .section-heading h2 em,
+:root[data-theme="dark"] .about-content h2 em,:root[data-theme="dark"] .contact-copy h2 em,
+:root[data-theme="dark"] .capability-heading h3 em,:root[data-theme="dark"] .construction-practice-heading h3 em,
+:root[data-theme="dark"] .service-outcome span,:root[data-theme="dark"] .deliverable-icon span,
+:root[data-theme="dark"] .construction-portfolio-link,:root[data-theme="dark"] .contact-modal-email{
+  color:var(--ui-accent)!important;
+}
+:root[data-theme="dark"] .principle{border-color:var(--line)}
+:root[data-theme="dark"] .light-eyebrow,:root[data-theme="dark"] .light-link{
+  color:var(--ui-text-secondary)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .button-dark,:root[data-theme="dark"] .main-nav .nav-contact{
+  background:#34465f!important;color:#f1f5fb!important;border-color:#596e8c!important;
+}
+:root[data-theme="dark"] .contact-option strong,:root[data-theme="dark"] .contact-option-button{
+  color:var(--ui-text)!important;
+}
+:root[data-theme="dark"] .contact-option small{color:var(--ui-text-secondary)!important}
+:root[data-theme="dark"] .discuss-form label,:root[data-theme="dark"] .booking-fields label,
+:root[data-theme="dark"] .booking-topic{color:var(--ui-text-secondary)!important}
+:root[data-theme="dark"] .discuss-form input,:root[data-theme="dark"] .discuss-form select,
+:root[data-theme="dark"] .discuss-form textarea,:root[data-theme="dark"] .booking-fields input,
+:root[data-theme="dark"] .booking-topic select,:root[data-theme="dark"] .booking-intro textarea{
+  background:#111a20!important;color:var(--ui-text)!important;border-color:#536071!important;
+}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{
+  color:#aab5c3!important;opacity:1;
+}
+
+/* Theme-safe icon, badge, status and interactive states */
+:root:not([data-theme="dark"]) .service-top svg,
+:root:not([data-theme="dark"]) .deliverable-icon,
+:root:not([data-theme="dark"]) .construction-icon,
+:root:not([data-theme="dark"]) .contact-option>svg{color:var(--ui-accent)}
+:root[data-theme="dark"] .service-top svg,
+:root[data-theme="dark"] .deliverable-icon,
+:root[data-theme="dark"] .construction-icon,
+:root[data-theme="dark"] .contact-option>svg{color:var(--ui-accent)}
+:root[data-theme="dark"] .sample-status{color:#dce8f5!important;background:#29394b!important;border-color:#52677f!important}
+:root[data-theme="dark"] .theme-menu{background:var(--paper2)!important;color:var(--ui-text)!important;border-color:var(--line)!important}
+:root[data-theme="dark"] .theme-option-copy strong{color:var(--ui-text)!important}
+:root[data-theme="dark"] .theme-option-copy small{color:var(--ui-text-secondary)!important}
