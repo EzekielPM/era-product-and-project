@@ -43,7 +43,7 @@ export default function ThemeToggle() {
   }
 
   function startDrag(event: React.PointerEvent<HTMLDivElement>) {
-    if ((event.target as HTMLElement).closest("button")) return;
+    if (!(event.target as HTMLElement).closest(".theme-toggle")) return;
     dragStart.current = { x: event.clientX, y: event.clientY };
     dragged.current = false;
     event.currentTarget.setPointerCapture(event.pointerId);
