@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "ERA Product & Project | Product Management & Project Delivery",
-  description: "Practical product management and project delivery support by Olusola Ayodeji Ezekiel. Get help defining a product, organising delivery or bringing a complex project under control.",
+  description: "ERA Product & Project provides practical product management, customer experience and project delivery support for businesses.",
   openGraph: {
     title: "ERA Product & Project",
     description: "Product Management & Project Delivery Services",
