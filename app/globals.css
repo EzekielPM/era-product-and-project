@@ -49,7 +49,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 
-/* In-site booking modal — uses the existing portfolio intro-call schedule */
+/* In-site booking modal : uses the existing portfolio intro-call schedule */
 .contact-option-button{width:100%;text-align:left;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .contact-option-button:hover{background:#e8e9df}
 .booking-backdrop{position:fixed;inset:0;z-index:90;background:rgba(13,27,25,.72);backdrop-filter:blur(7px);display:grid;place-items:center;padding:20px}
@@ -132,7 +132,7 @@
 @media(max-width:900px){.work-sample-grid{grid-template-columns:repeat(2,1fr)}.trust-inner{gap:45px}}
 @media(max-width:640px){.showcase-heading{display:block;margin-top:42px;padding-top:30px}.showcase-heading>p{margin-top:14px}.work-sample-grid{grid-template-columns:1fr}.sample-sheet{min-height:175px}.trust-section{padding:68px 0}.trust-inner{grid-template-columns:1fr;gap:28px}.theme-toggle{margin-left:auto;width:32px;height:32px}.nav-wrap{gap:12px}}
 
-/* Optional dark theme — intentionally restrained and low-glare */
+/* Optional dark theme : intentionally restrained and low-glare */
 :root[data-theme="dark"]{--paper:#121b19;--paper2:#1c2925;--ink:#e8eee7;--green:#315f50;--green2:#8fb29e;--muted:#a5b1a7;--line:#34443d;--white:#1b2723;color-scheme:dark}
 :root[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
 :root[data-theme="dark"] .site-header{background:rgba(18,27,25,.94);border-color:var(--line)}
@@ -168,7 +168,7 @@
 @media(max-width:640px){:root[data-theme="dark"] .main-nav{background:#121b19}}
 
 
-/* Real project case studies — evidence over generic template mock-ups */
+/* Real project case studies : evidence over generic template mock-ups */
 .work-sample-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .project-card{padding:22px 23px 20px;display:flex;flex-direction:column;min-height:100%}
 .project-card .work-sample-top{align-items:flex-start;line-height:1.6;margin-bottom:22px}
