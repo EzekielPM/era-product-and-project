@@ -138,7 +138,7 @@ export default function Home() {
             <a className="button button-dark" href="/discuss">Discuss a project <ArrowUpRight size={17}/></a>
             <a className="text-link" href="#services">Explore services <ArrowDown size={16}/></a>
           </div>
-          <div className="hero-signature"><span className="signature-rule"/> OLUSOLA AYODEJI EZEKIEL <span className="signature-dot">·</span> ERA</div>
+          <div className="hero-signature">OLUSOLA AYODEJI EZEKIEL <span className="signature-dot">·</span> ERA</div>
         </div>
         <div className="hero-art" aria-label="Abstract illustration representing clarity and structured delivery">
           <div className="art-topline"><span>THINK CLEARLY</span><span>01 / 04</span></div>
@@ -148,7 +148,7 @@ export default function Home() {
           <div className="art-node node-b"><Workflow size={17}/><span>STRUCTURE</span></div>
           <div className="art-node node-c"><Check size={17}/><span>DELIVERY</span></div>
           <div className="art-bottomline"><span>CLARITY IN THINKING</span><span>CONFIDENCE IN DELIVERY</span></div>
-          <span className="art-cross cross-one">+</span><span className="art-cross cross-two">+</span>
+          
         </div>
         <div className="hero-bottom"><span>PRODUCT THINKING</span><span>PROJECT LEADERSHIP</span><span>DELIVERY DISCIPLINE</span><span className="scroll-note">SCROLL TO EXPLORE ↓</span></div>
       </section>
@@ -163,7 +163,7 @@ export default function Home() {
 
       <section className="section-shell section-pad" id="services">
         <div className="section-heading">
-          <div><p className="eyebrow"><span className="eyebrow-line"/> WHAT I CAN HELP WITH</p><h2>Three ways to move<br/><em>your work forward.</em></h2></div>
+          <div><p className="eyebrow">WHAT I CAN HELP WITH</p><h2>Three ways to move<br/><em>your work forward.</em></h2></div>
           <p className="heading-aside">You do not need to arrive with everything figured out. We can start with the problem you are trying to solve and work out what kind of support makes sense.</p>
         </div>
         <div className="service-grid">
@@ -179,7 +179,7 @@ export default function Home() {
         </div>
 
         <div className="showcase-heading">
-          <div><p className="eyebrow"><span className="eyebrow-line"/> SELECTED PRODUCT WORK</p><h3>A closer look at<br/><em>the work itself.</em></h3></div>
+          <div><p className="eyebrow">SELECTED PRODUCT WORK</p><h3>A closer look at<br/><em>the work itself.</em></h3></div>
           <p>Each project has involved a different kind of product work. The examples below show my contribution, the decisions or deliverables involved, and the current stage of the work.</p>
         </div>
         <div className="work-sample-grid">
@@ -207,7 +207,7 @@ export default function Home() {
       <section className="approach-section" id="approach">
         <div className="section-shell approach-grid">
           <div className="approach-heading">
-            <p className="eyebrow light-eyebrow"><span className="eyebrow-line"/> MY CONVICTION</p>
+            <p className="eyebrow light-eyebrow">MY CONVICTION</p>
             <h2>Clarity should<br/>come before<br/><em>activity.</em></h2>
             <p>Busy is not the same as progress. Before pushing work forward, I believe in making sure we understand what we are trying to achieve and why it matters.</p>
             <a className="light-link" href="/discuss">Let’s put that into practice <ArrowUpRight size={16}/></a>
@@ -220,7 +220,7 @@ export default function Home() {
 
       <section className="section-shell section-pad deliverables-section" id="deliverables">
         <div className="section-heading">
-          <div><p className="eyebrow"><span className="eyebrow-line"/> THE OUTPUT, NOT JUST THE ACTIVITY</p><h2>Clear thinking.<br/><em>Tangible work.</em></h2></div>
+          <div><p className="eyebrow">THE OUTPUT, NOT JUST THE ACTIVITY</p><h2>Clear thinking.<br/><em>Tangible work.</em></h2></div>
           <p className="heading-aside">These are some of the practical things I may prepare during an engagement. The right outputs depend on the problem, the team and how much work has already been done.</p>
         </div>
         <div className="deliverable-grid">
@@ -239,7 +239,7 @@ export default function Home() {
 
       <section className="trust-section">
         <div className="section-shell trust-inner">
-          <div><p className="eyebrow"><span className="eyebrow-line"/> WHAT YOU CAN EXPECT</p><h2>A working relationship<br/><em>built on clarity.</em></h2></div>
+          <div><p className="eyebrow">WHAT YOU CAN EXPECT</p><h2>A working relationship<br/><em>built on clarity.</em></h2></div>
           <div className="trust-points">
             <article><span>01</span><div><h3>Agreed scope</h3><p>We define what is included, what is not and what a useful outcome looks like before work begins.</p></div></article>
             <article><span>02</span><div><h3>Decisions in the open</h3><p>Important choices, assumptions and changes are documented so people are not left guessing.</p></div></article>
@@ -252,7 +252,7 @@ export default function Home() {
 
       <section className="about-section" id="about">
         <div className="section-shell about-grid">
-          <div className="about-label"><p className="eyebrow"><span className="eyebrow-line"/> A LITTLE ABOUT ME</p><span className="about-index">ERA / 2026</span></div>
+          <div className="about-label"><p className="eyebrow">A LITTLE ABOUT ME</p><span className="about-index">ERA / 2026</span></div>
           <div className="about-content">
             <h2>Product thinking.<br/>Project discipline.<br/><em>A practical mindset.</em></h2>
             <p className="about-lede">I’m Olusola Ayodeji Ezekiel. I work with people who have something important to build or deliver, but need more clarity around the work, the decisions or the people involved.</p>
@@ -272,11 +272,11 @@ export default function Home() {
       </section>
 
       <section className="contact-section section-shell" id="contact">
-        <div className="contact-copy"><p className="eyebrow"><span className="eyebrow-line"/> START A CONVERSATION</p><h2>Have something<br/>to <em>move forward?</em></h2><p>You may already know exactly what you need, or you may just know that something is not working as well as it should. Either is a good place to start. Share a little context and we can work out whether I can help.</p></div>
+        <div className="contact-copy"><p className="eyebrow">START A CONVERSATION</p><h2>Have something<br/>to <em>move forward?</em></h2><p>You may already know exactly what you need, or you may just know that something is not working as well as it should. Either is a good place to start. Share a little context and we can work out whether I can help.</p></div>
         <div className="contact-panel"><MessageCircle size={25} strokeWidth={1.4}/><h3>Let’s talk about the work.</h3><p>Choose the way that works best for you. You can book a call, send a WhatsApp message or connect with me on LinkedIn.</p><button className="button button-dark" type="button" onClick={() => setContactOpen(true)}>Get in touch <ArrowUpRight size={17}/></button><span className="contact-footnote">OLUSOLA AYODEJI EZEKIEL · ERA</span></div>
       </section>
 
-      {contactOpen && <div className="contact-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setContactOpen(false); }}><section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button className="contact-modal-close" type="button" aria-label="Close contact options" onClick={() => setContactOpen(false)}><X size={20}/></button><p className="eyebrow"><span className="eyebrow-line"/> GET IN TOUCH</p><h2 id="contact-modal-title">Let’s start with a conversation.</h2><p className="contact-modal-intro">You can book a short introductory call, message me directly or connect professionally. Choose whichever feels easiest.</p><button className="contact-option contact-option-button" type="button" onClick={() => { setContactOpen(false); setBookingOpen(true); }}><span className="contact-option-icon"><CalendarDays/></span><span><strong>Book an introductory call</strong><small>Choose a convenient time for a 30-minute conversation.</small></span><ArrowUpRight/></button><a className="contact-option" href={whatsappUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle/></span><span><strong>Message me on WhatsApp</strong><small>Send a quick message and tell me what you have in mind.</small></span><ArrowUpRight/></a><a className="contact-option" href={linkedinUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin/></span><span><strong>Connect on LinkedIn</strong><small>View my profile or start a professional conversation.</small></span><ArrowUpRight/></a><a className="contact-modal-email" href="mailto:Olusola40@gmail.com"><Mail size={15}/> Prefer email? Olusola40@gmail.com</a></section></div>}
+      {contactOpen && <div className="contact-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setContactOpen(false); }}><section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"><button className="contact-modal-close" type="button" aria-label="Close contact options" onClick={() => setContactOpen(false)}><X size={20}/></button><p className="eyebrow">GET IN TOUCH</p><h2 id="contact-modal-title">Let’s start with a conversation.</h2><p className="contact-modal-intro">You can book a short introductory call, message me directly or connect professionally. Choose whichever feels easiest.</p><button className="contact-option contact-option-button" type="button" onClick={() => { setContactOpen(false); setBookingOpen(true); }}><span className="contact-option-icon"><CalendarDays/></span><span><strong>Book an introductory call</strong><small>Choose a convenient time for a 30-minute conversation.</small></span><ArrowUpRight/></button><a className="contact-option" href={whatsappUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle/></span><span><strong>Message me on WhatsApp</strong><small>Send a quick message and tell me what you have in mind.</small></span><ArrowUpRight/></a><a className="contact-option" href={linkedinUrl} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin/></span><span><strong>Connect on LinkedIn</strong><small>View my profile or start a professional conversation.</small></span><ArrowUpRight/></a><a className="contact-modal-email" href="mailto:Olusola40@gmail.com"><Mail size={15}/> Prefer email? Olusola40@gmail.com</a></section></div>}
 
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
 
