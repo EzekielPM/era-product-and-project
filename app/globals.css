@@ -1689,3 +1689,22 @@ html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* Clear, prominent toolkit closing statement in every theme. */
+.capability-bottom p.capability-statement{
+  color:#172c25!important;
+  font-size:15px!important;
+  font-weight:750!important;
+  line-height:1.65!important;
+  letter-spacing:-.01em;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.capability-bottom p.capability-statement strong{
+  color:inherit!important;
+  font-weight:800!important;
+}
+:root[data-theme="dark"] .capability-bottom p.capability-statement{
+  color:#e1e9e2!important;
+}
