@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, MessageCircle, Linkedin, CalendarDays } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BookingModal from "../components/BookingModal";
 import ThemeToggle from "../components/ThemeToggle";
 
@@ -16,6 +16,7 @@ const topics = [
   "I need help with requirements or technical delivery",
   "I need project or operational management support",
   "I want to improve an existing product or process",
+  "I need construction project support",
   "I am exploring a collaboration",
   "Something else"
 ];
@@ -27,6 +28,18 @@ export default function DiscussPage() {
   const [workEmail, setWorkEmail] = useState("");
   const [company, setCompany] = useState("");
   const [bookingOpen, setBookingOpen] = useState(false);
+
+  useEffect(() => {
+    const selected = new URLSearchParams(window.location.search).get("service");
+    const serviceTopics: Record<string, string> = {
+      "product-management-strategy": "I need product strategy or discovery support",
+      "technical-product-delivery": "I need help with requirements or technical delivery",
+      "customer-acquisition-crm-retention": "I want to improve an existing product or process",
+      "project-operations-igaming": "I need project or operational management support",
+      "construction-project-support": "I need construction project support"
+    };
+    if (selected && serviceTopics[selected]) setTopic(serviceTopics[selected]);
+  }, []);
 
   function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
