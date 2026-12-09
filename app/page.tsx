@@ -117,7 +117,11 @@ const toolGroups = [
     { name: "Flutterwave", initials: "F" }, { name: "Firebase", slug: "firebase", colour: "FFCA28" },
     { name: "Zapier", slug: "zapier", colour: "FF4A00" }, { name: "Make", slug: "make", colour: "6D00CC" },
     { name: "Microsoft Excel", slug: "microsoftexcel", colour: "217346" }, { name: "Google Docs", slug: "googledocs", colour: "4285F4" },
-    { name: "Microsoft Word", slug: "microsoftword", colour: "2B579A" }
+    { name: "Microsoft Word", slug: "microsoftword", colour: "2B579A" },
+    { name: "Customer.io", slug: "customerio", colour: "2C6BED" },
+    { name: "Fast Track", slug: "fasttrack", colour: "2D6A4F" },
+    { name: "BetConstruct", slug: "betconstruct", colour: "1D3557" },
+    { name: "Zoho", slug: "zoho", colour: "E42527" }
   ]}
 ];
 
