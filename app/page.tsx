@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import BookingModal from "./components/BookingModal";
 import ThemeToggle from "./components/ThemeToggle";
@@ -207,7 +208,7 @@ export default function Home() {
       <section className="section-shell section-pad" id="services">
         <div className="section-heading">
           <div><p className="eyebrow">SERVICES</p><h2>Support for products,<br/><em>customers and delivery.</em></h2></div>
-          <p className="heading-aside">Choose the support you need, then explore the scope, typical duration and engagement options. <a className="inline-service-link" href="/services">Browse all services <ArrowUpRight size={14}/></a></p>
+          <p className="heading-aside">Choose the support you need, then explore the scope, typical duration and engagement options. <Link className="inline-service-link" href="/services">Browse all services <ArrowUpRight size={14}/></Link></p>
         </div>
         <div className="service-grid">
           {services.map((service) => {
