@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import {ArrowLeft,ArrowRight,Check,ShieldCheck,Paperclip} from "lucide-react";
 import ThemeToggle from "../components/ThemeToggle";
 import {services} from "../services/serviceData";
@@ -19,6 +19,7 @@ const blank={clientType:"",businessName:"",stage:"",description:"",objective:"",
 export default function RequestPage(){
  const [step,setStep]=useState(0),[serviceSlug,setServiceSlug]=useState(""),[pack,setPack]=useState("custom"),[v,setV]=useState(blank),[files,setFiles]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState(""),[reference,setReference]=useState("");
  const service=services.find(x=>x.slug===serviceSlug);
+ useEffect(()=>{const params=new URLSearchParams(window.location.search);const selectedService=params.get("service");const selectedPackage=params.get("package");if(selectedService&&services.some(x=>x.slug===selectedService))setServiceSlug(selectedService);if(selectedPackage&&["starter","standard","pro","custom"].includes(selectedPackage))setPack(selectedPackage);},[]);
  const set=(key,value)=>setV(old=>({...old,[key]:value}));
  const setAnswer=(key,value)=>setV(old=>({...old,answers:{...old.answers,[key]:value}}));
  const go=(n)=>{setError("");setStep(n);window.scrollTo({top:0,behavior:"smooth"});};
