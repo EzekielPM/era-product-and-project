@@ -277,7 +277,7 @@ export default function Home() {
             </article>
           </div>
           <div className="capability-bottom">
-            <p><strong>Tools are there to serve the work.</strong> The important part is choosing the right method, keeping decisions visible and making the next action clear.</p>
+            <p className="capability-statement"><strong>Tools are there to serve the work. The important part is choosing the right method, keeping decisions visible and making the next action clear.</strong></p>
             <a href="/discuss">Talk through what you are working on <ArrowUpRight size={15}/></a>
           </div>
         </section>
