@@ -244,8 +244,15 @@ export default function Home() {
               <span className="capability-index">04 / TOOLS & WORKING METHODS</span>
               <h4>A practical toolkit</h4>
               <p>Selected tools for planning, collaboration, building and understanding how products perform.</p>
-              <div className="tool-groups">
-                {toolGroups.map((group, index) => <div className="tool-group" key={group.title} style={{ "--tool-group-index": index } as React.CSSProperties}><b>{group.title}</b><div className="tool-logo-list">{group.tools.map(tool => <ToolLogo key={tool.name} tool={tool}/>)}</div></div>)}
+              <div className="tools-marquee" aria-label="ERA tools and platforms">
+                <div className="tools-marquee-track">
+                  {[0, 1].map(copy => <div className="tools-group-copy" key={copy} aria-hidden={copy === 1}>
+                    {toolGroups.map(group => <div className="tool-group" key={group.title}>
+                      <b>{group.title}</b>
+                      <div className="tool-logo-list">{group.tools.map(tool => <ToolLogo key={tool.name} tool={tool}/>)}</div>
+                    </div>)}
+                  </div>)}
+                </div>
               </div>
             </article>
           </div>
