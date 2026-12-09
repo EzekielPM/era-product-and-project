@@ -26,13 +26,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <p className="eyebrow">{service.number} / ERA SERVICE</p>
         <h1>{service.title.split(" & ").length > 1 ? <>{service.title.split(" & ")[0]} &amp;<br/><em>{service.title.split(" & ").slice(1).join(" & ")}</em></> : <>{service.title}</>}</h1>
         <p>{service.intro}</p>
-        <div className="service-detail-actions"><Link className="button button-dark" href={`/request?service=${service.slug}`}>Request this service <ArrowUpRight size={16}/></Link><Link className="button button-outline" href="/discuss"><MessageCircle size={16}/> Discuss the scope</Link></div>
+        <div className="service-detail-actions"><Link className="button button-dark" href={`/request?service=${service.slug}`}>Request this service <ArrowUpRight size={16}/></Link><Link className="button button-outline" href={`/discuss?service=${service.slug}`}><MessageCircle size={16}/> Discuss this scope</Link></div>
       </div>
       <div className="service-detail-layout">
         <div className="service-detail-main">
           <section className="service-detail-panel"><p className="eyebrow">A GOOD FIT WHEN</p><h2>What this service helps with</h2><ul className="service-detail-list">{service.bestFor.map(item => <li key={item}><Check size={16}/>{item}</li>)}</ul></section>
           <section className="service-detail-panel"><p className="eyebrow">EXPECTED OUTPUTS</p><h2>What you can expect</h2><div className="service-output-grid">{service.deliverables.map((item,index) => <article key={item}><span>0{index+1}</span><p>{item}</p></article>)}</div></section>
-          <section className="service-detail-panel service-template-panel"><p className="eyebrow">ENGAGEMENT TEMPLATES</p><h2>Choose a starting point.</h2><p className="service-template-intro">These are flexible engagement shapes, not fixed-price plans. We will confirm the exact scope, outputs and fee after understanding the work.</p><PackagePicker service={service}/></section>
+          <section className="service-detail-panel service-template-panel"><p className="eyebrow">ENGAGEMENT TEMPLATES</p><h2>Choose a starting point.</h2><p className="service-template-intro">These are flexible engagement shapes, not fixed-price plans. We will confirm the exact scope, outputs and fee after understanding the work.</p><PackagePicker service={service}/><div className="service-custom-scope"><p>Need something outside these starting points?</p><Link className="button button-outline" href={`/request?service=${service.slug}&package=custom`}>Request a customised scope <ArrowUpRight size={15}/></Link></div></section>
         </div>
         <aside className="service-detail-aside">
           <div className="service-duration-card"><span className="service-aside-icon"><Clock3 size={22}/></span><p className="eyebrow">TYPICAL DURATION</p><h2>{service.duration}</h2><small>Indicative only. Confirmed after the initial brief.</small></div>
