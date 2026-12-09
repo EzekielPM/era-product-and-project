@@ -7,7 +7,7 @@ import ThemeToggle from "./components/ThemeToggle";
 import {
   ArrowUpRight, Compass, Layers3, Menu, MessageCircle, MoveUpRight, Route, X,
   Target, ClipboardList, FileText, ChartNoAxesCombined, ShieldCheck, Linkedin, CalendarDays, Mail,
-  HardHat
+  HardHat, CreditCard, Waves, Workflow, BookOpen, Table2, MessageSquare, Users, Zap, Sparkles, PanelsTopLeft
 } from "lucide-react";
 
 const portfolioUrl = "https://ezekiel-ayodeji-portfolio.vercel.app";
@@ -127,10 +127,22 @@ const toolGroups = [
   ]}
 ];
 
+const toolFallbackIcons: Record<string, typeof Sparkles> = {
+  Roadmunk: Route, Aha: Sparkles, Paystack: CreditCard, Flutterwave: Waves,
+  "Fast Track": Zap, BetConstruct: Workflow, "Google Docs": FileText,
+  "Microsoft Word": FileText, "Microsoft Excel": Table2, "Google Analytics": ChartNoAxesCombined,
+  "Customer.io": MessageSquare, Zoho: Users, "Productboard": PanelsTopLeft
+};
+
 function ToolLogo({ tool }: { tool: { name: string; slug?: string; colour?: string; initials?: string } }) {
   const [failed, setFailed] = useState(false);
+  const FallbackIcon = toolFallbackIcons[tool.name] || Sparkles;
   return <span className="tool-badge">
-    <span className="tool-logo">{tool.slug && !failed ? <img src={`https://cdn.simpleicons.org/${tool.slug}/${tool.colour ?? "789582"}`} alt="" loading="lazy" onError={() => setFailed(true)} /> : <b>{tool.initials ?? tool.name.slice(0,2).toUpperCase()}</b>}</span>
+    <span className="tool-logo" style={{ color: `#${tool.colour ?? "789582"}` }}>
+      {tool.slug && !failed
+        ? <img src={`https://cdn.simpleicons.org/${tool.slug}/${tool.colour ?? "789582"}`} alt="" loading="lazy" onError={() => setFailed(true)} />
+        : <FallbackIcon size={17} strokeWidth={2.1} aria-hidden="true" />}
+    </span>
     <span>{tool.name}</span>
   </span>;
 }
@@ -228,46 +240,43 @@ export default function Home() {
 
         <section className="capability-section" id="capabilities">
           <div className="capability-heading">
-            <div><p className="eyebrow">CAPABILITIES</p><h3>Good judgement, backed<br/><em>by practical tools.</em></h3></div>
-            <p>The methods and tools depend on the job. Research and prioritisation help shape the decision; documentation, collaboration and delivery tools help turn it into work a team can carry through.</p>
+            <div><p className="eyebrow">CAPABILITIES</p><h3>From the first question<br/><em>to work that moves.</em></h3></div>
+            <p>ERA brings product thinking, delivery discipline and practical project experience together. The focus is on making complex work easier to understand, organise and move forward.</p>
           </div>
           <div className="capability-grid">
             <article className="capability-card">
               <span className="capability-index">01 / PRODUCT & CUSTOMER</span>
-              <h4>Shape useful product experiences</h4>
-              <p>Understand customer needs, choose the right priorities and improve how people discover, use and return to a product.</p>
-              <ul className="capability-list"><li>Product discovery and user research</li><li>Product strategy and MVP definition</li><li>Feature prioritisation and roadmapping</li><li>Customer journeys, acquisition, CRM and retention</li><li>Sportsbook and iGaming product support</li></ul>
+              <h4>Find the right thing to build</h4>
+              <p>Understand the people, problems and opportunities before committing time and resources.</p>
+              <ul className="capability-list"><li>Product discovery and user research</li><li>Product strategy and MVP definition</li><li>Feature prioritisation and roadmapping</li><li>Customer journeys, CRM and retention</li><li>Sportsbook and iGaming product support</li></ul>
             </article>
             <article className="capability-card">
-              <span className="capability-index">02 / PROJECT & OPERATIONS</span>
-              <h4>Organise the work and follow through</h4>
-              <p>Turn decisions into clear responsibilities, workable plans and visible progress across teams and projects.</p>
-              <ul className="capability-list"><li>PRDs, FRS, user stories and acceptance criteria</li><li>Project planning, schedules and milestones</li><li>Backlog, sprint and workstream coordination</li><li>Risk tracking, QA coordination and reporting</li><li>Stakeholder alignment and process improvement</li></ul>
+              <span className="capability-index">02 / DELIVERY & OPERATIONS</span>
+              <h4>Make the work actionable</h4>
+              <p>Translate decisions into clear requirements, ownership, plans and visible progress.</p>
+              <ul className="capability-list"><li>PRDs, FRS and acceptance criteria</li><li>Backlog and sprint coordination</li><li>Project plans, schedules and milestones</li><li>Risk, dependency and QA coordination</li><li>Stakeholder alignment and reporting</li></ul>
             </article>
             <article className="capability-card">
-              <span className="capability-index">03 / CONSTRUCTION</span>
-              <h4>Prepare and plan construction work</h4>
-              <p>Practical support for defining the work, preparing project information and improving site readiness.</p>
-              <ul className="capability-list"><li>Construction consultation and project briefs</li><li>BOQ preparation and quantity take-offs</li><li>Construction drawing and drafting support</li><li>HSE guidance and site-safety planning</li><li>Construction planning and coordination</li></ul>
-            </article>
-            <article className="capability-card capability-tools">
-              <span className="capability-index">04 / TOOLS & WORKING METHODS</span>
-              <h4>A practical toolkit</h4>
-              <p>Selected tools for planning, collaboration, building and understanding how products perform.</p>
-              <div className="tools-marquee" aria-label="ERA tools and platforms">
-                <div className="tools-marquee-track">
-                  {[0, 1].map(copy => <div className="tools-group-copy" key={copy} aria-hidden={copy === 1}>
-                    {toolGroups.map(group => <div className="tool-group" key={group.title}>
-                      <b>{group.title}</b>
-                      <div className="tool-logo-list">{group.tools.map(tool => <ToolLogo key={tool.name} tool={tool}/>)}</div>
-                    </div>)}
-                  </div>)}
-                </div>
-              </div>
+              <span className="capability-index">03 / CONSTRUCTION PROJECTS</span>
+              <h4>Bring structure to project work</h4>
+              <p>Use practical construction and infrastructure project experience to support planning and coordination.</p>
+              <ul className="capability-list"><li>Project scope and delivery planning</li><li>Work breakdown and milestone tracking</li><li>Resource and stakeholder coordination</li><li>Risk and issue monitoring</li><li>Progress reporting and handover support</li></ul>
             </article>
           </div>
+          <div className="capability-tools-panel">
+            <div className="capability-tools-heading">
+              <div><span className="capability-index">THE ERA TOOLKIT</span><h4>Tools chosen for the work.</h4></div>
+              <p>A practical mix for planning, design, collaboration, delivery, analytics and customer engagement.</p>
+            </div>
+            <div className="tool-directory-grid">
+              {toolGroups.map(group => <article className="tool-directory-group" key={group.title}>
+                <h5>{group.title}</h5>
+                <div className="tool-logo-list">{group.tools.map(tool => <ToolLogo key={tool.name} tool={tool}/>)}</div>
+              </article>)}
+            </div>
+          </div>
           <div className="capability-bottom">
-            <p className="capability-statement"><strong>Tools are there to serve the work. The important part is choosing the right method, keeping decisions visible and making the next action clear.</strong></p>
+            <p className="capability-statement"><strong>Tools serve the work. Good judgement, clear decisions and practical follow-through make the difference.</strong></p>
             <a href="/discuss">Talk through what you are working on <ArrowUpRight size={15}/></a>
           </div>
         </section>
