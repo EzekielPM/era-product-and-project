@@ -71,16 +71,16 @@ export const services: Service[] = [
   {
     slug: "construction-project-support", number: "05", title: "Construction Project Support",
     short: "Practical planning, documentation and coordination support for construction work.",
-    intro: "Construction consultancy shaped around the project stage and the information available. Support may include early project briefs, quantity take-offs and BOQ preparation, drawing support and practical HSE guidance.",
+    intro: "Construction project support shaped around the project stage and the information available. The focus is on planning, coordination, progress monitoring, reporting and close-out support.",
     bestFor: ["Property owners preparing for construction or renovation", "Contractors organising project information and quantities", "Teams that need planning or documentation support"],
-    deliverables: ["Construction brief and project scope", "Quantity take-offs and BOQ preparation from supplied information", "Agreed drawing or drafting outputs", "Practical HSE planning guidance and project documentation"],
-    duration: "Typically 1–6 weeks for defined documentation or advisory work; larger scopes are assessed individually.",
+    deliverables: ["Construction project execution plan and work breakdown structure", "Schedule, milestones and resource/responsibility framework", "Risk register, progress reports and coordination records", "Project close-out and handover checklist"],
+    duration: "Typically 3–5 working days for a review, 2–4 weeks for planning, or 4–8 weeks for delivery support; extended support is agreed separately.",
     packages: [
       { name: "Starter", description: "A focused review or consultation.", includes: ["Initial project discussion", "Review of available information", "Written recommendations or brief"] },
       { name: "Standard", description: "A defined documentation package.", includes: ["Agreed BOQ, drawing or planning scope", "Preparation based on supplied documents", "One review and revision cycle"] },
       { name: "Pro", description: "Broader project preparation support.", includes: ["Everything in Standard as applicable", "Additional coordination and review", "Expanded documentation schedule"] }
     ],
-    note: "Final scope depends on drawings and project information supplied. Statutory approvals, engineering certification and sign-off must be completed by appropriately registered professionals."
+    note: "This service does not include architectural or structural design, engineering calculations or certification, quantity surveying or independent cost certification, permits, procurement, full-time site supervision, H&S certification or responsibility for contractor workmanship. Site visits, physical supervision and specialist professional services must be separately scoped."
   }
 ];
 
