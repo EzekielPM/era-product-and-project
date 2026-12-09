@@ -1834,3 +1834,5 @@ html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
 @media(prefers-reduced-motion:reduce){.home-services-marquee{overflow-x:auto;mask-image:none;scroll-snap-type:x mandatory}.home-services-track{animation:none}.home-services-group{scroll-snap-align:start}.home-service-card{scroll-snap-align:start}}
 
 .request-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+
+.service-scope-boundaries{margin-top:20px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--paper2)}.service-scope-boundaries .eyebrow{margin:0 0 8px;color:var(--ui-accent)}.service-scope-boundaries>p:last-child{margin:0;color:var(--ui-card-muted);font-size:12px;line-height:1.7}
