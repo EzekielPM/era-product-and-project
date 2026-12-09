@@ -1597,3 +1597,32 @@ textarea:focus-visible,[tabindex]:focus-visible{
   .deliverable-grid{grid-template-columns:1fr;gap:12px}
   .deliverable-card{min-height:0;padding:20px}
 }
+
+
+/* Final brand contrast correction: keep the hero wordmark readable over its dark image,
+   while the footer brand follows the active light theme. */
+.hero-redesign h1,
+.hero-redesign .hero-redesign-copy h1{
+  color:#fff!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.32);
+}
+.hero-redesign h1 em,
+.hero-redesign .hero-redesign-copy h1 em{
+  color:#f6d98f!important;
+  text-shadow:0 2px 16px rgba(0,0,0,.42);
+}
+:root:not([data-theme="dark"]) .site-footer .brand-symbol,
+:root:not([data-theme="dark"]) .site-footer .brand-caption,
+:root:not([data-theme="dark"]) .site-footer .brand{
+  color:var(--ui-text)!important;
+}
+:root:not([data-theme="dark"]) .site-footer .brand-symbol span,
+:root:not([data-theme="dark"]) .site-footer .brand-emblem{
+  color:var(--ui-accent)!important;
+}
+:root:not([data-theme="dark"]) .site-footer .footer-main>p,
+:root:not([data-theme="dark"]) .site-footer .footer-bottom,
+:root:not([data-theme="dark"]) .site-footer .back-top,
+:root:not([data-theme="dark"]) .site-footer .footer-bottom a{
+  color:var(--ui-text-secondary)!important;
+}
