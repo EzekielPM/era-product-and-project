@@ -17,12 +17,12 @@ const specific={
 const steps=["Project information","Engagement expectations","Contact information","Supporting information","Review and submit"];
 const blank={clientType:"",businessName:"",stage:"",description:"",objective:"",support:"",answers:{},startDate:"",duration:"",engagement:"",arrangement:"",deadline:"",outcome:"",deliverables:"",exclusions:"",name:"",email:"",organisation:"",phone:"",jobTitle:"",contactMethod:"Email",links:"",comments:""};
 export default function RequestPage(){
- const [step,setStep]=useState(0),[serviceSlug,setServiceSlug]=useState(""),[pack,setPack]=useState("custom"),[v,setV]=useState(blank),[files,setFiles]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState(""),[reference,setReference]=useState("");
+ const [step,setStep]=useState<number>(0),[serviceSlug,setServiceSlug]=useState<string>(""),[pack,setPack]=useState<string>("custom"),[v,setV]=useState<typeof blank>(blank),[files,setFiles]=useState<File[]>([]),[busy,setBusy]=useState<boolean>(false),[error,setError]=useState<string>(""),[reference,setReference]=useState<string>("");
  const service=services.find(x=>x.slug===serviceSlug);
  useEffect(()=>{const params=new URLSearchParams(window.location.search);const selectedService=params.get("service");const selectedPackage=params.get("package");if(selectedService&&services.some(x=>x.slug===selectedService))setServiceSlug(selectedService);if(selectedPackage&&["starter","standard","pro","custom"].includes(selectedPackage))setPack(selectedPackage);},[]);
- const set=(key,value)=>setV(old=>({...old,[key]:value}));
- const setAnswer=(key,value)=>setV(old=>({...old,answers:{...old.answers,[key]:value}}));
- const go=(n)=>{setError("");setStep(n);window.scrollTo({top:0,behavior:"smooth"});};
+ const set=<K extends keyof typeof blank>(key:K,value:(typeof blank)[K])=>setV(old=>({...old,[key]:value}));
+ const setAnswer=(key:string,value:string)=>setV(old=>({...old,answers:{...old.answers,[key]:value}}));
+ const go=(n:number)=>{setError("");setStep(n);window.scrollTo({top:0,behavior:"smooth"});};
  function next(){if(step===0&&(!service||!v.description.trim()||!v.objective.trim()))return setError("Choose a service and complete the project description and main objective.");if(step===2&&(!v.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)))return setError("Enter your name and a valid email address.");go(Math.min(4,step+1));}
  async function submit(){
   setBusy(true);setError("");
