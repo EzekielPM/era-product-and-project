@@ -24,7 +24,7 @@ export const services: Service[] = [
       { name: "Standard", description: "A structured product definition engagement.", includes: ["Discovery and requirements workshops", "MVP scope and prioritisation", "Product brief and roadmap"] },
       { name: "Pro", description: "Extended support from definition into delivery.", includes: ["Everything in Standard", "Delivery planning and backlog support", "Regular reviews and decision tracking"] }
     ],
-    note: "The final scope and timeline are agreed after an initial discussion. Research recruitment, specialist design and engineering implementation are scoped separately where needed."
+    note: "Pro delivery is delivery coordination, not full-time product ownership. Engineering implementation is not included. Research recruitment and specialist design or engineering services must be separately scoped."
   },
   {
     slug: "technical-product-delivery", number: "02", title: "Technical Product Delivery",
@@ -38,7 +38,7 @@ export const services: Service[] = [
       { name: "Standard", description: "Prepare a defined body of work for delivery.", includes: ["PRD or FRS", "Prioritised backlog", "Delivery plan and team handover"] },
       { name: "Pro", description: "Ongoing product delivery coordination.", includes: ["Everything in Standard", "Sprint and stakeholder coordination", "Progress, risk and decision reviews"] }
     ],
-    note: "Engineering capacity, software development and formal QA execution are not included unless separately agreed."
+    note: "This service does not include coding, UI/UX design production, manual or automated testing execution, technical architecture sign-off, deployment or infrastructure management unless separately agreed."
   },
   {
     slug: "customer-acquisition-crm-retention", number: "03", title: "Customer Acquisition, CRM & Retention",
@@ -52,7 +52,7 @@ export const services: Service[] = [
       { name: "Standard", description: "Build a structured acquisition or retention plan.", includes: ["Journey and funnel review", "Segment and lifecycle recommendations", "Prioritised improvement plan"] },
       { name: "Pro", description: "Support a wider customer lifecycle improvement.", includes: ["Everything in Standard", "Experiment planning", "Review cadence and optimisation support"] }
     ],
-    note: "Campaign media spend, creative production and third-party CRM platform fees are excluded unless specifically included in an agreed scope."
+    note: "This service does not include paid advertising or media buying, graphic design or creative production, bulk messaging platform fees, CRM subscription costs, full-time sales or customer support, or guaranteed acquisition, revenue or retention results."
   },
   {
     slug: "project-operations-igaming", number: "04", title: "Project, Operations & iGaming Support",
@@ -66,7 +66,7 @@ export const services: Service[] = [
       { name: "Standard", description: "Set up a practical delivery or operations plan.", includes: ["Project or process plan", "Milestones and ownership", "Reporting and review structure"] },
       { name: "Pro", description: "Extended coordination and specialist product support.", includes: ["Everything in Standard", "Ongoing coordination", "iGaming journey and feature support where relevant"] }
     ],
-    note: "Regulatory, legal, compliance and responsible-gambling advice must be provided by appropriately qualified specialists."
+    note: "This service does not include construction execution or site supervision, financial custody or payment processing, sportsbook trading or odds management, gambling operations, regulatory or legal sign-off, responsible-gambling certification, or guaranteed completion or performance."
   },
   {
     slug: "construction-project-support", number: "05", title: "Construction Project Support",
@@ -80,7 +80,7 @@ export const services: Service[] = [
       { name: "Standard", description: "A defined documentation package.", includes: ["Agreed BOQ, drawing or planning scope", "Preparation based on supplied documents", "One review and revision cycle"] },
       { name: "Pro", description: "Broader project preparation support.", includes: ["Everything in Standard as applicable", "Additional coordination and review", "Expanded documentation schedule"] }
     ],
-    note: "This service does not include architectural or structural design, engineering calculations or certification, quantity surveying or independent cost certification, permits, procurement, full-time site supervision, H&S certification or responsibility for contractor workmanship. Site visits, physical supervision and specialist professional services must be separately scoped."
+    note: "This service does not include architectural or structural design, engineering calculations or professional certification, quantity surveying or independent cost certification, approvals or permits, labour or materials procurement, full-time site supervision, health and safety certification, or responsibility for contractor workmanship. Site visits, physical supervision and specialist professional services must be separately scoped."
   }
 ];
 
