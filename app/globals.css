@@ -1927,3 +1927,41 @@ html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
  .tool-directory-group{padding:14px}
  .capability-bottom{align-items:flex-start;flex-direction:column;gap:13px}
 }
+
+
+/* Hero portrait refinement: remove the arch and keep the supplied portrait clean */
+.hero-portrait-wrap{
+  width:100%;
+  max-width:440px;
+  height:470px;
+  padding:10px;
+  margin:0 12px 0 0;
+  border:1px solid rgba(240,209,138,.42);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(240,209,138,.18),transparent 38%),
+    repeating-linear-gradient(135deg,rgba(240,209,138,.08) 0 1px,transparent 1px 18px),
+    #0b2c25;
+  box-shadow:0 28px 70px rgba(0,0,0,.22);
+  overflow:hidden;
+}
+.hero-portrait-wrap:before,
+.hero-portrait-wrap:after{content:none!important;display:none!important}
+.hero-portrait-wrap img{
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  border-radius:11px;
+  object-fit:cover;
+  object-position:center 22%;
+  box-shadow:none;
+}
+.hero-portrait-caption{display:none!important}
+@media(max-width:900px){
+  .hero-portrait-wrap{width:100%;height:390px;margin:0 8px 0 0}
+}
+@media(max-width:640px){
+  .hero-portrait-wrap{width:min(86%,360px);height:390px;margin:10px 0 30px;padding:8px}
+  .hero-portrait-wrap img{object-position:center 18%}
+}
