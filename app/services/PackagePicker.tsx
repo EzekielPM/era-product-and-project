@@ -29,21 +29,61 @@ export default function PackagePicker({service}:{service:Service}){
 }
 function packDescription(slug:string,index:number){
  const d:Record<string,string[]> = {
- "product-management-strategy":["A focused consultation to understand the product challenge, review supplied information and identify practical priorities.","Turn the product opportunity into a clear, documented and prioritised plan for discovery, MVP and roadmap.","Support the team from an agreed product plan into coordinated delivery, with clear decisions and progress visibility."],
- "technical-product-delivery":["Review existing requirements and identify ambiguity, gaps, dependencies and delivery risks.","Translate agreed scope into structured requirements and documentation for design, engineering and QA.","Coordinate requirements clarification and cross-functional delivery against the agreed scope."],
- "customer-acquisition-crm-retention":["Review acquisition, onboarding and customer touchpoints to identify friction and retention gaps.","Develop customer segmentation, lifecycle, CRM and retention strategy with measurable priorities.","Support CRM configuration, lifecycle workflow coordination and ongoing optimisation."],
- "project-operations-igaming":["Review a project or operating process and identify bottlenecks, risks and priorities.","Establish a practical project execution or operations plan, milestones and responsibilities.","Coordinate delivery and operational improvement, including relevant sportsbook or iGaming workflows."],
- "construction-project-support":["Review project information, objectives, timelines and coordination risks.","Prepare a structured project plan, work breakdown, schedule and monitoring framework.","Provide agreed delivery monitoring, coordination, progress reporting and close-out support."]
+ "product-management-strategy":[
+  "A focused consultation to understand the product challenge, review supplied information and identify practical priorities. This is not a full product audit.",
+  "Turn an idea or product challenge into a clear, documented and prioritised plan covering users, goals, MVP scope, requirements, journeys and roadmap.",
+  "Support the team from an agreed product plan into coordinated execution through backlog preparation, sprint planning support, cross-functional coordination and progress reviews. This is delivery coordination, not full-time product ownership."
+ ],
+ "technical-product-delivery":[
+  "Review an existing idea, feature or set of requirements to identify ambiguity, gaps, dependencies and delivery risks.",
+  "Translate agreed scope into structured product and functional requirements, user stories, acceptance criteria, flows and handover documentation.",
+  "Coordinate requirements clarification and delivery across product, design, engineering and QA against the agreed scope. This does not include coding, design production, testing execution or deployment."
+ ],
+ "customer-acquisition-crm-retention":[
+  "Review acquisition, onboarding, engagement and customer touchpoints to identify journey friction and conversion or retention gaps.",
+  "Develop customer segmentation, lifecycle, acquisition, onboarding, CRM and retention strategy with workflows, KPIs and tool recommendations.",
+  "Support CRM configuration, lifecycle workflow setup, campaign coordination and performance optimisation. Media buying, creative production and full-time sales or support are excluded."
+ ],
+ "project-operations-igaming":[
+  "Review a project or operating process, identify bottlenecks, risks and priorities, and assess relevant sportsbook or casino workflows where applicable.",
+  "Establish a practical execution or operations plan with scope, work breakdown, milestones, responsibilities, process documentation and risk tracking.",
+  "Coordinate delivery and operational improvement, including relevant iGaming workflows, payments and player journeys. This does not include trading, gambling operations, financial custody or regulatory sign-off."
+ ],
+ "construction-project-support":[
+  "Review available project documents, objectives, timelines, milestones, risks and coordination gaps.",
+  "Prepare a structured construction project plan, work breakdown, schedule, resource and responsibility framework, risk register and monitoring approach.",
+  "Provide agreed delivery monitoring, contractor and stakeholder coordination, progress reporting, issue escalation and close-out or handover support. Site supervision and specialist professional services are separately scoped."
+ ]
  };
  return d[slug]?.[index]||"A scoped engagement tailored to the work.";
 }
 function packageIncludes(slug:string,index:number){
  const d:Record<string,string[][]> = {
- "product-management-strategy":[["Initial consultation and review of supplied product information","Clarify objectives, challenges and opportunities","Written consultation summary and prioritised next steps"],["Discovery and stakeholder discussions","Target users, problem definition and product goals","MVP scope, feature priorities, user journeys, PRD and roadmap"],["Everything in Define Your Product","Delivery-ready backlog, user stories and acceptance criteria","Sprint planning support, cross-team coordination and progress reviews"]],
- "technical-product-delivery":[["Review existing idea, feature or requirements","Identify gaps, open questions, dependencies and risks","Written review summary and recommended actions"],["Requirements discovery and clarification","PRD/FRS, user stories and acceptance criteria","User flows, business rules, exceptions and handover notes"],["Everything in Requirements & Documentation","Backlog breakdown and sprint coordination","Clarification, QA acceptance notes, risk and status reporting"]],
- "customer-acquisition-crm-retention":[["Review acquisition, onboarding and customer touchpoints","Identify journey friction and conversion/retention gaps","Recommendations and prioritised opportunities"],["Customer segmentation and lifecycle mapping","Acquisition, onboarding, CRM and retention strategy","Workflows, KPIs and CRM tool recommendations"],["Everything in CRM & Customer Growth Strategy","CRM configuration and lifecycle workflow support","Campaign coordination, performance monitoring and optimisation"]],
- "project-operations-igaming":[["Review project objectives, workflows and operational challenges","Identify bottlenecks, gaps, risks and priorities","Review summary and recommended next steps"],["Scope, objectives, work breakdown and milestones","Responsibility, risk and process mapping","Operational documentation and reporting templates"],["Everything in Project & Operations Management","Delivery and stakeholder coordination","Progress, escalation and relevant iGaming workflow reviews"]],
- "construction-project-support":[["Review available project documents and objectives","Assess timelines, milestones and coordination risks","Review summary and recommended next steps"],["Project scope, work breakdown and schedule","Resource and responsibility coordination planning","Risk register, reporting templates and monitoring framework"],["Everything in Construction Project Planning & Management","Agreed progress reviews and stakeholder coordination","Delivery reports, issue tracking and close-out/handover checklist"]]
+ "product-management-strategy":[
+  ["Initial consultation and preparation","Discussion of product idea, objectives and current challenges","Review of supplied product information","Identify key problems and opportunities","Written consultation summary, recommendations and prioritised next steps"],
+  ["Discovery and stakeholder discussions","Target user and problem definition","Product goals and success measures","MVP scope and prioritised features","User journeys, PRD and roadmap or release recommendations"],
+  ["Everything in Define Your Product","Detailed feature breakdown and delivery-ready backlog","User stories and acceptance criteria","Sprint planning support and design/engineering/QA coordination","Stakeholder updates, decision tracking, progress, risk and dependency reviews"]
+ ],
+ "technical-product-delivery":[
+  ["Review existing idea, feature or requirements","Identify ambiguity, gaps and open questions","Review technical dependencies and delivery risks","Requirements review summary and recommended next actions"],
+  ["Requirements discovery and clarification","PRD and/or functional requirements specification","User stories and acceptance criteria","User flows, business rules and exception scenarios","Traceability/coverage checklist and handover notes"],
+  ["Everything in Requirements & Documentation","Backlog and task breakdown; sprint planning and prioritisation support","Cross-functional coordination and implementation clarification","Acceptance criteria and QA test-scenario review","Progress, blocker, dependency and stakeholder reporting"]
+ ],
+ "customer-acquisition-crm-retention":[
+  ["Review acquisition, onboarding and customer touchpoints","Review current CRM practices and communication","Identify journey friction and conversion/retention gaps","Journey review, gap analysis and prioritised recommendations"],
+  ["Everything in Customer Journey Review","Customer segmentation and audience profiling","Lifecycle mapping and acquisition/conversion strategy","Onboarding, CRM communication and retention workflows","KPIs, CRM tool/integration recommendations and re-engagement plan"],
+  ["Everything in CRM & Customer Growth Strategy","CRM platform configuration support","Customer database and segment organisation","Lifecycle workflow and automated communication coordination","Campaign planning, pipeline structure, performance monitoring and optimisation"]
+ ],
+ "project-operations-igaming":[
+  ["Consultation and review of project or operational challenge","Review processes, workflows and responsibilities","Identify bottlenecks, gaps, risks and priorities","For iGaming, initial review of sportsbook/casino and player journey processes","Review summary and recommended next steps"],
+  ["Everything in Project & Operations Review","Scope, objectives, work breakdown and milestones","Resource and responsibility coordination planning","Process maps, operational documentation and reporting templates","Risk, issue and dependency register"],
+  ["Everything in Project & Operations Management","Task, milestone and dependency monitoring","Team and stakeholder coordination, progress reporting and escalation","Process implementation support and performance reviews","Where relevant: sportsbook/casino operations coordination, onboarding/retention, promotions, withdrawals/payments and cross-team issue tracking"]
+ ],
+ "construction-project-support":[
+  ["Consultation and review of available project documents","Clarify project objectives, scope and current stage","Review timelines, milestones and coordination gaps","Identify risks and preliminary resource requirements","Review summary, timeline observations and next steps"],
+  ["Everything in Construction Project Review","Project scope and deliverables definition","Work breakdown structure and schedule/milestones","Resource, activity and contractor coordination planning","Risk register, documentation and monitoring/reporting framework"],
+  ["Everything in Construction Project Planning & Management","Activity and milestone monitoring","Contractor and stakeholder coordination","Progress reporting, schedule risk and issue escalation","Agreed site progress review/coordination and close-out/handover support"]
+ ]
  };
  return d[slug]?.[index]||[];
 }
