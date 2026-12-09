@@ -31,7 +31,8 @@ export default function RequestPage(){
    const data=new FormData();
    data.append("payload",JSON.stringify({serviceSlug,serviceTitle:service.title,packageKey:pack,packageName:names[pack],projectInformation:{clientType:v.clientType,businessName:v.businessName,currentStage:v.stage,description:v.description,mainObjective:v.objective,specificSupport:v.support,serviceAnswers:v.answers},engagementExpectations:{startDate:v.startDate,expectedDuration:v.duration,engagementType:v.engagement,workingArrangement:v.arrangement,deadline:v.deadline,desiredOutcome:v.outcome,expectedDeliverables:v.deliverables,exclusions:v.exclusions},contactInformation:{fullName:v.name,email:v.email,organisation:v.organisation,phone:v.phone,jobTitle:v.jobTitle,contactMethod:v.contactMethod},supportingInformation:{links:v.links,additionalComments:v.comments}}));
    files.forEach(f=>data.append("files",f));
-   const res=await fetch(process.env.NEXT_PUBLIC_SUPABASE_URL+"/functions/v1/submit-service-request",{method:"POST",headers:{apikey:process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY},body:data});
+   const supabaseUrl=process.env.NEXT_PUBLIC_SUPABASE_URL;const publishableKey=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;if(!supabaseUrl||!publishableKey)throw new Error("The request service is not configured yet. Please contact ERA directly.");
+   const res=await fetch(`${supabaseUrl}/functions/v1/submit-service-request`,{method:"POST",headers:{apikey:publishableKey},body:data});
    const result=await res.json();if(!res.ok||!result.ok)throw new Error(result.error||"Submission failed.");setReference(result.requestReference);
   }catch(e){setError(e instanceof Error?e.message:"We could not submit your request. Please try again.");}finally{setBusy(false);}
  }
