@@ -5,10 +5,9 @@ import { useState } from "react";
 import BookingModal from "./components/BookingModal";
 import ThemeToggle from "./components/ThemeToggle";
 import {
-  ArrowDown, ArrowUpRight, Check, Compass, Layers3, Menu,
-  MessageCircle, MoveUpRight, Route, X, Target, ClipboardList, Workflow,
-  FileText, Lightbulb, ChartNoAxesCombined, ShieldCheck, Linkedin, CalendarDays, Mail,
-  HardHat, Ruler, ClipboardCheck
+  ArrowUpRight, Compass, Layers3, Menu, MessageCircle, MoveUpRight, Route, X,
+  Target, ClipboardList, FileText, ChartNoAxesCombined, ShieldCheck, Linkedin, CalendarDays, Mail,
+  HardHat
 } from "lucide-react";
 
 const portfolioUrl = "https://ezekiel-ayodeji-portfolio.vercel.app";
