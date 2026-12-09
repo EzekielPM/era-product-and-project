@@ -17,6 +17,7 @@ const linkedinUrl = "https://www.linkedin.com/in/ayodeji-ezekiel-olusola/";
 const services = [
   {
     number: "01",
+    slug: "product-management-strategy",
     icon: Compass,
     title: "Product Management & Strategy",
     intro: "For teams shaping a new product or deciding what an existing product should do next. The work starts with the customer problem, business context and constraints.",
@@ -25,6 +26,7 @@ const services = [
   },
   {
     number: "02",
+    slug: "technical-product-delivery",
     icon: Layers3,
     title: "Technical Product Delivery",
     intro: "For teams that need decisions translated into requirements, prioritised backlogs and coordinated work across design, development and QA.",
@@ -33,6 +35,7 @@ const services = [
   },
   {
     number: "03",
+    slug: "customer-acquisition-crm-retention",
     icon: Target,
     title: "Customer Acquisition, CRM & Retention",
     intro: "For businesses looking to improve how customers discover, join, use and return to a product. The focus is on the journey, not just the campaign.",
@@ -41,6 +44,7 @@ const services = [
   },
   {
     number: "04",
+    slug: "project-operations-igaming",
     icon: Route,
     title: "Project, Operations & iGaming Support",
     intro: "For teams managing interdependent work, operational processes or sportsbook and iGaming customer experiences.",
@@ -158,7 +162,7 @@ export default function Home() {
   const [contactOpen, setContactOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
-  const nav = [["Services", "#services"], ["Selected work", "#work"], ["Approach", "#approach"], ["Insights", "#product-room"]];
+  const nav = [["Services", "/services"], ["Selected work", "#work"], ["Approach", "#approach"], ["Insights", "#product-room"]];
 
   return (
     <main id="home">
@@ -203,16 +207,17 @@ export default function Home() {
       <section className="section-shell section-pad" id="services">
         <div className="section-heading">
           <div><p className="eyebrow">SERVICES</p><h2>Support for products,<br/><em>customers and delivery.</em></h2></div>
-          <p className="heading-aside">Two connected areas of support: product and business delivery, alongside practical construction consultancy.</p>
+          <p className="heading-aside">Choose the support you need, then explore the scope, typical duration and engagement options. <a className="inline-service-link" href="/services">Browse all services <ArrowUpRight size={14}/></a></p>
         </div>
         <div className="service-grid">
           {services.map((service) => {
             const Icon = service.icon;
-            return <article className="service-card" key={service.number}>
+            return <article className="service-card service-card-selectable" key={service.number}>
               <div className="service-top"><span>{service.number} / SERVICE</span><Icon size={22} strokeWidth={1.5}/></div>
               <h3>{service.title}</h3><p className="service-intro">{service.intro}</p>
               <ul>{service.items.map(item => <li key={item}><span className="list-check"><Check size={12}/></span>{item}</li>)}</ul>
               <div className="service-outcome"><span>WHAT THIS CREATES</span><p>{service.outcome}</p></div>
+              <a className="service-explore-link" href={`/services/${service.slug}`}>Explore this service <ArrowUpRight size={15}/></a>
             </article>;
           })}
         </div>
