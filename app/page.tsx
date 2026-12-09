@@ -218,7 +218,7 @@ export default function Home() {
               <h3>{service.title}</h3><p className="service-intro">{service.intro}</p>
               <ul>{service.items.map(item => <li key={item}><span className="list-check"><Check size={12}/></span>{item}</li>)}</ul>
               <div className="service-outcome"><span>WHAT THIS CREATES</span><p>{service.outcome}</p></div>
-              <a className="service-explore-link" href={`/services/${service.slug}`}>Explore this service <ArrowUpRight size={15}/></a>
+              <Link className="service-explore-link" href={`/services/${service.slug}`}>Explore this service <ArrowUpRight size={15}/></Link>
             </article>;
           })}
         </div>
