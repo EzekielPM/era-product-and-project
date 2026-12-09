@@ -1626,3 +1626,19 @@ textarea:focus-visible,[tabindex]:focus-visible{
 :root:not([data-theme="dark"]) .site-footer .footer-bottom a{
   color:var(--ui-text-secondary)!important;
 }
+
+
+/* Header brand sits on a light navigation surface in Mint, Peach, Sky and Cream.
+   Do not use the white-on-dark hero palette for this separate navigation element. */
+:root:not([data-theme="dark"]) .site-header .brand,
+:root:not([data-theme="dark"]) .site-header .brand-symbol,
+:root:not([data-theme="dark"]) .site-header .brand-caption{
+  color:var(--ui-text)!important;
+}
+:root:not([data-theme="dark"]) .site-header .brand-symbol span,
+:root:not([data-theme="dark"]) .site-header .brand-emblem{
+  color:var(--ui-accent)!important;
+}
+:root:not([data-theme="dark"]) .site-header .brand-emblem{
+  stroke:var(--ui-accent)!important;
+}
