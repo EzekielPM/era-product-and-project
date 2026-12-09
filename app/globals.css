@@ -1511,3 +1511,89 @@ textarea:focus-visible,[tabindex]:focus-visible{
 :root[data-theme="dark"] .theme-menu{background:var(--paper2)!important;color:var(--ui-text)!important;border-color:var(--line)!important}
 :root[data-theme="dark"] .theme-option-copy strong{color:var(--ui-text)!important}
 :root[data-theme="dark"] .theme-option-copy small{color:var(--ui-text-secondary)!important}
+
+
+/* Focused theme QA fixes: brand wordmark, case-study cards, construction offers and outputs */
+.site-header .brand,
+.site-header .brand-symbol,
+.site-header .brand-caption{
+  color:#f7f8f3!important;
+}
+.site-header .brand-symbol span{color:#e8c77b!important}
+.site-header .brand-emblem{color:#e8c77b!important}
+.hero-redesign .hero-redesign-copy,
+.hero-redesign .hero-redesign-copy h1,
+.hero-redesign .hero-redesign-copy>p:not(.hero-kicker),
+.hero-redesign .hero-redesign-note,
+.hero-redesign .hero-redesign-bottom{color:#f7f8f3}
+.hero-redesign .hero-kicker{color:#f0d18a}
+.hero-redesign .hero-redesign h1 em{color:#f0d18a}
+
+/* Keep each case-study card on one coherent surface in dark mode. */
+.work-carousel>.project-card .project-card-body{background:var(--white)}
+.work-carousel>.project-card .project-overview,
+.work-carousel>.project-card .project-details{color:var(--ui-card-text)}
+.work-carousel>.project-card .work-sample-title,
+.work-carousel>.project-card .project-role p{color:var(--ui-card-text)}
+.work-carousel>.project-card .project-description,
+.work-carousel>.project-card .project-work-row p{color:var(--ui-card-muted)}
+.work-carousel>.project-card .project-role{
+  background:var(--paper2);
+  border-left-color:var(--ui-accent);
+}
+.work-carousel>.project-card .project-details{border-color:var(--line)}
+.work-carousel>.project-card .project-work-row{border-color:var(--line)}
+:root[data-theme="dark"] .work-carousel>.project-card .project-card-body{
+  background:var(--white)!important;color:var(--ui-card-text)!important;
+}
+:root[data-theme="dark"] .work-carousel>.project-card .work-sample-title,
+:root[data-theme="dark"] .work-carousel>.project-card .project-role p,
+:root[data-theme="dark"] .work-carousel>.project-card .project-work-row p{
+  color:var(--ui-card-text)!important;
+}
+:root[data-theme="dark"] .work-carousel>.project-card .project-description{
+  color:var(--ui-card-muted)!important;
+}
+:root[data-theme="dark"] .work-carousel>.project-card .project-role{
+  background:#2b3746!important;border-left-color:var(--ui-accent)!important;
+}
+
+/* Construction offers need the same deliberate card treatment as other sections. */
+.construction-offers article{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  min-width:0;
+}
+.construction-offers h4{color:var(--ui-card-text)}
+.construction-offers p{color:var(--ui-card-muted)}
+:root[data-theme="dark"] .construction-offers article{
+  background:var(--white)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .construction-offers h4{color:var(--ui-card-text)!important}
+:root[data-theme="dark"] .construction-offers p{color:var(--ui-card-muted)!important}
+
+/* Practical outputs: restore complete card edges and consistent internal spacing. */
+.deliverable-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.deliverable-card{
+  min-width:0;min-height:250px;height:100%;
+  display:flex;flex-direction:column;
+  padding:23px 22px 20px;
+  border:1px solid var(--line)!important;
+  border-radius:14px;
+  background:var(--white)!important;
+}
+.deliverable-card:last-child{border-bottom:1px solid var(--line)}
+.deliverable-card h3{max-width:280px;color:var(--ui-card-text)}
+.deliverable-card>p:not(.eyebrow){color:var(--ui-card-muted)}
+.deliverable-card .sample-note{margin-top:auto;padding-top:14px}
+:root[data-theme="dark"] .deliverable-card{
+  background:var(--white)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .deliverable-card h3{color:var(--ui-card-text)!important}
+:root[data-theme="dark"] .deliverable-card>p:not(.eyebrow){color:var(--ui-card-muted)!important}
+@media(max-width:640px){
+  .deliverable-grid{grid-template-columns:1fr;gap:12px}
+  .deliverable-card{min-height:0;padding:20px}
+}
