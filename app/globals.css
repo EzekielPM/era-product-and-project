@@ -1965,3 +1965,14 @@ html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
   .hero-portrait-wrap{width:min(86%,360px);height:390px;margin:10px 0 30px;padding:8px}
   .hero-portrait-wrap img{object-position:center 18%}
 }
+
+
+/* Keep the hero portrait area intentionally blank until a replacement is ready. */
+.hero-portrait-wrap{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.hero-portrait-wrap:before,
+.hero-portrait-wrap:after{content:none!important;display:none!important}

@@ -182,7 +182,7 @@ export default function Home() {
             <span className="hero-redesign-note">BUILD SMARTER. DELIVER BETTER.</span>
           </div>
           <div className="hero-portrait-wrap">
-            <img src="/era-portrait.jpg" alt="Portrait of the person behind ERA Product & Project" fetchPriority="high" />
+            
           </div>
           <div className="hero-redesign-stamp"><ChartNoAxesCombined size={24}/><span>Clear thinking.<br/>Practical delivery.</span></div>
         </div>
