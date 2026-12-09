@@ -1658,3 +1658,34 @@ textarea:focus-visible,[tabindex]:focus-visible{
 :root:not([data-theme="dark"]) .capability-bottom a:hover{
   color:var(--ui-text)!important;
 }
+
+
+/* High-specificity contrast override for the toolkit closing copy on all light palettes. */
+html[data-theme="blue"] body .capability-tools .capability-bottom p,
+html[data-theme="mint"] body .capability-tools .capability-bottom p,
+html[data-theme="cream"] body .capability-tools .capability-bottom p,
+html[data-theme="peach"] body .capability-tools .capability-bottom p{
+  color:#263b32!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+html[data-theme="blue"] body .capability-tools .capability-bottom p strong,
+html[data-theme="mint"] body .capability-tools .capability-bottom p strong,
+html[data-theme="cream"] body .capability-tools .capability-bottom p strong,
+html[data-theme="peach"] body .capability-tools .capability-bottom p strong{
+  color:#172c25!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+html[data-theme="blue"] body .capability-tools .capability-bottom a,
+html[data-theme="mint"] body .capability-tools .capability-bottom a,
+html[data-theme="cream"] body .capability-tools .capability-bottom a,
+html[data-theme="peach"] body .capability-tools .capability-bottom a,
+html[data-theme="blue"] body .capability-tools .capability-bottom a:visited,
+html[data-theme="mint"] body .capability-tools .capability-bottom a:visited,
+html[data-theme="cream"] body .capability-tools .capability-bottom a:visited,
+html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
+  color:#245b45!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
