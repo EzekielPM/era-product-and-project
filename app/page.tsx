@@ -112,12 +112,14 @@ const toolGroups = [
     { name: "Cloudflare", slug: "cloudflare", colour: "F38020" }, { name: "Supabase", slug: "supabase", colour: "3ECF8E" },
     { name: "Claude", slug: "claude", colour: "D97757" }
   ]},
-  { title: "Analytics, CRM and integrations", tools: [
+  { title: "Analytics and integrations", tools: [
     { name: "Google Analytics", slug: "googleanalytics", colour: "E37400" }, { name: "Paystack", initials: "P" },
     { name: "Flutterwave", initials: "F" }, { name: "Firebase", slug: "firebase", colour: "FFCA28" },
     { name: "Zapier", slug: "zapier", colour: "FF4A00" }, { name: "Make", slug: "make", colour: "6D00CC" },
     { name: "Microsoft Excel", slug: "microsoftexcel", colour: "217346" }, { name: "Google Docs", slug: "googledocs", colour: "4285F4" },
     { name: "Microsoft Word", slug: "microsoftword", colour: "2B579A" },
+  ]},
+  { title: "CRM and customer engagement", tools: [
     { name: "Customer.io", slug: "customerio", colour: "2C6BED" },
     { name: "Fast Track", slug: "fasttrack", colour: "2D6A4F" },
     { name: "BetConstruct", slug: "betconstruct", colour: "1D3557" },
