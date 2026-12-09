@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, Clock3, Layers3, MessageCircle } from "lucide-react";
 import ThemeToggle from "../../components/ThemeToggle";
+import PackagePicker from "../PackagePicker";
 import { services, serviceBySlug } from "../serviceData";
 
 export function generateStaticParams() {
@@ -25,13 +26,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <p className="eyebrow">{service.number} / ERA SERVICE</p>
         <h1>{service.title.split(" & ").length > 1 ? <>{service.title.split(" & ")[0]} &amp;<br/><em>{service.title.split(" & ").slice(1).join(" & ")}</em></> : <>{service.title}</>}</h1>
         <p>{service.intro}</p>
-        <div className="service-detail-actions"><Link className="button button-dark" href={`/discuss?service=${service.slug}`}>Request this service <ArrowUpRight size={16}/></Link><Link className="button button-outline" href="/discuss"><MessageCircle size={16}/> Discuss the scope</Link></div>
+        <div className="service-detail-actions"><Link className="button button-dark" href={`/request?service=${service.slug}`}>Request this service <ArrowUpRight size={16}/></Link><Link className="button button-outline" href="/discuss"><MessageCircle size={16}/> Discuss the scope</Link></div>
       </div>
       <div className="service-detail-layout">
         <div className="service-detail-main">
           <section className="service-detail-panel"><p className="eyebrow">A GOOD FIT WHEN</p><h2>What this service helps with</h2><ul className="service-detail-list">{service.bestFor.map(item => <li key={item}><Check size={16}/>{item}</li>)}</ul></section>
           <section className="service-detail-panel"><p className="eyebrow">EXPECTED OUTPUTS</p><h2>What you can expect</h2><div className="service-output-grid">{service.deliverables.map((item,index) => <article key={item}><span>0{index+1}</span><p>{item}</p></article>)}</div></section>
-          <section className="service-detail-panel service-template-panel"><p className="eyebrow">ENGAGEMENT TEMPLATES</p><h2>Choose a starting point.</h2><p className="service-template-intro">These are flexible engagement shapes, not fixed-price plans. We will confirm the exact scope, outputs and fee after understanding the work.</p><div className="service-template-grid">{service.packages.map((pack,index) => <article className={index===1 ? "service-template-card featured" : "service-template-card"} key={pack.name}><span className="service-template-label">{index===1 ? "COMMON STARTING POINT" : `OPTION 0${index+1}`}</span><h3>{pack.name}</h3><p>{pack.description}</p><ul>{pack.includes.map(item => <li key={item}><Check size={14}/>{item}</li>)}</ul></article>)}</div></section>
+          <section className="service-detail-panel service-template-panel"><p className="eyebrow">ENGAGEMENT TEMPLATES</p><h2>Choose a starting point.</h2><p className="service-template-intro">These are flexible engagement shapes, not fixed-price plans. We will confirm the exact scope, outputs and fee after understanding the work.</p><PackagePicker service={service}/></section>
         </div>
         <aside className="service-detail-aside">
           <div className="service-duration-card"><span className="service-aside-icon"><Clock3 size={22}/></span><p className="eyebrow">TYPICAL DURATION</p><h2>{service.duration}</h2><small>Indicative only. Confirmed after the initial brief.</small></div>
@@ -39,7 +40,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <div className="service-aside-note"><h3>Not sure where to start?</h3><p>Share a little context and we can identify the most useful first step together.</p><Link href="/discuss">Talk through your project <ArrowUpRight size={15}/></Link></div>
         </aside>
       </div>
-      <div className="service-detail-bottom"><p>Ready to move this work forward?</p><Link className="button button-dark" href={`/discuss?service=${service.slug}`}>Request this service <ArrowUpRight size={16}/></Link></div>
+      <div className="service-detail-bottom"><p>Ready to move this work forward?</p><Link className="button button-dark" href={`/request?service=${service.slug}`}>Request this service <ArrowUpRight size={16}/></Link></div>
     </section>
     <footer className="site-footer"><div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} ERA Product & Project</span><span>PRODUCT MANAGEMENT & PROJECT DELIVERY SERVICES</span><Link href="/services">EXPLORE SERVICES <ArrowUpRight size={12}/></Link></div></footer>
   </main>;
