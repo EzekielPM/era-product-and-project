@@ -1836,3 +1836,17 @@ html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
 .request-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
 
 .service-scope-boundaries{margin-top:20px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--paper2)}.service-scope-boundaries .eyebrow{margin:0 0 8px;color:var(--ui-accent)}.service-scope-boundaries>p:last-child{margin:0;color:var(--ui-card-muted);font-size:12px;line-height:1.7}
+
+
+/* Homepage tools: continuous horizontal marquee matching the services motion */
+.tools-marquee{position:relative;width:100%;overflow:hidden;margin-top:19px;padding:4px 0 12px;mask-image:linear-gradient(to right,transparent,black 3%,black 97%,transparent)}
+.tools-marquee-track{display:flex;width:max-content;animation:era-tools-marquee 54s linear infinite;will-change:transform}
+.tools-marquee:hover .tools-marquee-track,.tools-marquee:focus-within .tools-marquee-track{animation-play-state:paused}
+.tools-group-copy{display:flex;align-items:stretch;gap:14px;padding-right:14px}
+.tools-group-copy>.tool-group{display:flex;flex:0 0 auto;flex-direction:column;justify-content:flex-start;min-width:235px;max-width:320px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.tools-group-copy .tool-group>b{display:block;flex:0 0 auto;margin:0 0 12px;color:var(--ui-text-secondary);font:700 10px/1.4 var(--sans);letter-spacing:.04em}
+.tools-group-copy .tool-logo-list{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+.tools-group-copy .tool-badge{flex:0 0 auto;white-space:nowrap}
+@keyframes era-tools-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:640px){.tools-group-copy>.tool-group{min-width:220px;max-width:260px;padding:12px}.tools-marquee-track{animation-duration:62s}}
+@media(prefers-reduced-motion:reduce){.tools-marquee{overflow-x:auto;mask-image:none;scroll-snap-type:x mandatory}.tools-marquee-track{animation:none}.tools-group-copy>.tool-group{scroll-snap-align:start}}
