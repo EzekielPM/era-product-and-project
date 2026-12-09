@@ -1642,3 +1642,19 @@ textarea:focus-visible,[tabindex]:focus-visible{
 :root:not([data-theme="dark"]) .site-header .brand-emblem{
   stroke:var(--ui-accent)!important;
 }
+
+
+/* Toolkit closing statement and discussion link: explicit contrast in every light theme. */
+:root:not([data-theme="dark"]) .capability-bottom p{
+  color:var(--ui-text-secondary)!important;
+}
+:root:not([data-theme="dark"]) .capability-bottom p strong{
+  color:var(--ui-text)!important;
+}
+:root:not([data-theme="dark"]) .capability-bottom a,
+:root:not([data-theme="dark"]) .capability-bottom a:visited{
+  color:var(--ui-accent)!important;
+}
+:root:not([data-theme="dark"]) .capability-bottom a:hover{
+  color:var(--ui-text)!important;
+}
