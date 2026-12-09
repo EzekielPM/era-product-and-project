@@ -15,44 +15,16 @@ const portfolioUrl = "https://ezekiel-ayodeji-portfolio.vercel.app";
 const whatsappUrl = "https://wa.me/2349015934337";
 const linkedinUrl = "https://www.linkedin.com/in/ayodeji-ezekiel-olusola/";
 
-const services = [
-  {
-    number: "01",
-    slug: "product-management-strategy",
-    icon: Compass,
-    title: "Product Management & Strategy",
-    intro: "For teams shaping a new product or deciding what an existing product should do next. The work starts with the customer problem, business context and constraints.",
-    items: ["Product discovery and problem definition", "Product strategy and opportunity assessment", "MVP scope and feature prioritisation", "Product roadmaps and release planning"],
-    outcome: "A product direction the team can explain, prioritise and act on."
-  },
-  {
-    number: "02",
-    slug: "technical-product-delivery",
-    icon: Layers3,
-    title: "Technical Product Delivery",
-    intro: "For teams that need decisions translated into requirements, prioritised backlogs and coordinated work across design, development and QA.",
-    items: ["Product requirements documents (PRDs)", "User stories and acceptance criteria", "Backlog and sprint organisation", "Developer, designer and QA coordination"],
-    outcome: "Requirements and delivery plans that reduce avoidable confusion."
-  },
-  {
-    number: "03",
-    slug: "customer-acquisition-crm-retention",
-    icon: Target,
-    title: "Customer Acquisition, CRM & Retention",
-    intro: "For businesses looking to improve how customers discover, join, use and return to a product. The focus is on the journey, not just the campaign.",
-    items: ["Customer acquisition journeys and funnel review", "CRM planning and customer segmentation", "Lifecycle communication and campaign journeys", "Engagement, loyalty and retention improvements"],
-    outcome: "A more considered journey from acquisition through engagement and retention."
-  },
-  {
-    number: "04",
-    slug: "project-operations-igaming",
-    icon: Route,
-    title: "Project, Operations & iGaming Support",
-    intro: "For teams managing interdependent work, operational processes or sportsbook and iGaming customer experiences.",
-    items: ["Project plans, schedules and delivery milestones", "Sportsbook product flows and customer journeys", "Promotions, bonus and CRM experience planning", "Workstream coordination, reporting and process improvement"],
-    outcome: "Visible responsibilities, coordinated work and better-managed customer journeys."
-  }
-];
+const serviceIcons: Record<string, typeof Compass> = {
+  "product-management-strategy": Compass,
+  "technical-product-delivery": Layers3,
+  "customer-acquisition-crm-retention": Target,
+  "project-operations-igaming": Route,
+  "construction-project-support": HardHat
+};
+
+import { services as serviceCatalogue } from "./services/serviceData";
+
 
 const deliverables = [
   { icon: FileText, type: "PRODUCT DEFINITION", title: "Product Requirements Document", desc: "The problem, users, goals, scope, requirements and acceptance criteria in one shared reference." },
@@ -210,30 +182,27 @@ export default function Home() {
           <div><p className="eyebrow">SERVICES</p><h2>Support for products,<br/><em>customers and delivery.</em></h2></div>
           <p className="heading-aside">Choose the support you need, then explore the scope, typical duration and engagement options. <Link className="inline-service-link" href="/services">Browse all services <ArrowUpRight size={14}/></Link></p>
         </div>
-        <div className="service-grid">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return <article className="service-card service-card-selectable" key={service.number}>
-              <div className="service-top"><span>{service.number} / SERVICE</span><Icon size={22} strokeWidth={1.5}/></div>
-              <h3>{service.title}</h3><p className="service-intro">{service.intro}</p>
-              <ul>{service.items.map(item => <li key={item}><span className="list-check"><Check size={12}/></span>{item}</li>)}</ul>
-              <div className="service-outcome"><span>WHAT THIS CREATES</span><p>{service.outcome}</p></div>
-              <Link className="service-explore-link" href={`/services/${service.slug}`}>Explore this service <ArrowUpRight size={15}/></Link>
-            </article>;
-          })}
+        <div className="home-services-marquee" aria-label="Explore ERA services">
+          <div className="home-services-track">
+            {[0, 1].map((copy) => <div className="home-services-group" key={copy} aria-hidden={copy === 1}>
+              {serviceCatalogue.map((service) => {
+                const Icon = serviceIcons[service.slug] || Compass;
+                return <Link className="home-service-card" href={`/services/${service.slug}`} key={service.slug} tabIndex={copy === 1 ? -1 : 0}>
+                  <div className="home-service-top"><span>{service.number} / SERVICE</span><Icon size={22} strokeWidth={1.5}/></div>
+                  <h3>{service.title}</h3>
+                  <p>{service.short}</p>
+                  <span className="home-service-footer">Explore this service <ArrowUpRight size={15}/></span>
+                </Link>;
+              })}
+            </div>)}
+          </div>
         </div>
 
 
         <section className="construction-practice" aria-labelledby="construction-heading">
           <div className="construction-practice-heading">
-            <div><p className="eyebrow">CONSTRUCTION & BUILT ENVIRONMENT</p><h3 id="construction-heading">Practical support<br/><em>for construction work.</em></h3></div>
-            <p>Support for individuals, contractors and businesses that need help preparing, planning or understanding construction work. The scope is agreed around the project, available information and required professional approvals.</p>
-          </div>
-          <div className="construction-offers">
-            <article><span className="construction-icon"><HardHat size={20}/></span><div><h4>Construction consultation & briefs</h4><p>Project scoping, construction briefs, early planning input and practical review of the work to be carried out.</p></div></article>
-            <article><span className="construction-icon"><ClipboardCheck size={20}/></span><div><h4>BOQ preparation</h4><p>Bill of Quantities preparation and quantity take-offs based on the drawings, specifications and project information provided.</p></div></article>
-            <article><span className="construction-icon"><Ruler size={20}/></span><div><h4>Drawing preparation</h4><p>Construction drawing and drafting support, with the drawing type and level of detail agreed before work begins.</p></div></article>
-            <article><span className="construction-icon"><ShieldCheck size={20}/></span><div><h4>HSE guidance</h4><p>Practical health, safety and environment guidance to support safer planning and site practices.</p></div></article>
+            <div><p className="eyebrow">CONSTRUCTION & BUILT ENVIRONMENT</p><h3 id="construction-heading">Experience across<br/><em>construction projects.</em></h3></div>
+            <p>Explore selected construction and infrastructure work, alongside dedicated project planning, coordination and delivery support.</p>
           </div>
           <a className="construction-portfolio-card" href="https://ezekiel-ayodeji-construction-portfo.vercel.app/" target="_blank" rel="noreferrer" aria-label="Explore the construction portfolio">
             <div className="construction-portfolio-image">
@@ -246,7 +215,6 @@ export default function Home() {
               <span className="construction-portfolio-link">View construction portfolio <span aria-hidden="true">↗</span></span>
             </div>
           </a>
-          <p className="construction-note">BOQs depend on the accuracy and completeness of the information supplied. Drawings or documents requiring statutory approval or professional certification must be reviewed and signed off by the appropriately registered professional.</p>
         </section>
 
         <section className="capability-section" id="capabilities">
