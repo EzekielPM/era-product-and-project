@@ -15,7 +15,7 @@ const specific:Record<string,[string,string][]>={
 "construction-project-support":[["Construction project type","Residential, commercial, renovation, infrastructure..."],["Project location","City, state and country."],["Construction stage","Concept, design, pre-construction, active, close-out..."],["Available drawings and documents","Architectural, structural, services, BOQ, schedule..."]]
 };
 const steps=["Project information","Engagement expectations","Contact information","Supporting information","Review and submit"];
-const blank={clientType:"",businessName:"",stage:"",description:"",objective:"",support:"",answers:{},startDate:"",duration:"",engagement:"",arrangement:"",deadline:"",outcome:"",deliverables:"",exclusions:"",name:"",email:"",organisation:"",phone:"",jobTitle:"",contactMethod:"Email",links:"",comments:""};
+const blank={clientType:"",businessName:"",stage:"",description:"",objective:"",support:"",answers:{} as Record<string,string>,startDate:"",duration:"",engagement:"",arrangement:"",deadline:"",outcome:"",deliverables:"",exclusions:"",name:"",email:"",organisation:"",phone:"",jobTitle:"",contactMethod:"Email",links:"",comments:""};
 export default function RequestPage(){
  const [step,setStep]=useState<number>(0),[serviceSlug,setServiceSlug]=useState<string>(""),[pack,setPack]=useState<string>("custom"),[v,setV]=useState<typeof blank>(blank),[files,setFiles]=useState<File[]>([]),[busy,setBusy]=useState<boolean>(false),[error,setError]=useState<string>(""),[reference,setReference]=useState<string>("");
  const service=services.find(x=>x.slug===serviceSlug);
