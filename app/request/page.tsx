@@ -25,6 +25,7 @@ export default function RequestPage(){
  const go=(n:number)=>{setError("");setStep(n);window.scrollTo({top:0,behavior:"smooth"});};
  function next(){if(step===0&&(!service||!v.description.trim()||!v.objective.trim()))return setError("Choose a service and complete the project description and main objective.");if(step===2&&(!v.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)))return setError("Enter your name and a valid email address.");go(Math.min(4,step+1));}
  async function submit(){
+  if(!service){setError("Choose a service before submitting.");return;}
   setBusy(true);setError("");
   try{
    const data=new FormData();
