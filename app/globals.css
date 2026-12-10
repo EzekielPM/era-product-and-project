@@ -1851,35 +1851,15 @@ html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
 @media(max-width:640px){.tools-group-copy>.tool-group{min-width:220px;max-width:260px;padding:12px}.tools-marquee-track{animation-duration:62s}}
 @media(prefers-reduced-motion:reduce){.tools-marquee{overflow-x:auto;mask-image:none;scroll-snap-type:x mandatory}.tools-marquee-track{animation:none}.tools-group-copy>.tool-group{scroll-snap-align:start}}
 
-
-/* Founder portrait in the ERA homepage hero */
-.hero-redesign-inner{justify-content:space-between;gap:34px}
-.hero-redesign-copy{position:relative;z-index:2;flex:1 1 54%;max-width:610px}
-.hero-portrait-wrap{position:relative;flex:0 1 390px;width:min(38%,390px);height:430px;align-self:flex-end;margin:0 8px 18px 0;isolation:isolate}
-.hero-portrait-wrap:before{content:"";position:absolute;inset:8% -8% 0 8%;z-index:-1;border:1px solid rgba(240,209,138,.48);border-radius:48% 48% 18px 18px;transform:rotate(4deg)}
-.hero-portrait-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,35,30,.72) 100%);pointer-events:none}
-.hero-portrait-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%;border-radius:48% 48% 14px 14px;box-shadow:0 28px 70px rgba(0,0,0,.28)}
-.hero-portrait-caption{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;display:grid;gap:7px;color:#fff}
-.hero-portrait-caption span{font:9px var(--mono);letter-spacing:1.5px;color:#f0d18a}
-.hero-portrait-caption strong{font:600 17px/1.35 var(--display);letter-spacing:-.3px}
-.hero-redesign-stamp{display:none!important}
-@media(max-width:900px){.hero-redesign-inner{gap:12px}.hero-redesign-copy{flex-basis:58%}.hero-portrait-wrap{flex-basis:35%;width:35%;height:365px;margin-right:0}}
-@media(max-width:640px){.hero-redesign{min-height:unset}.hero-redesign-inner{min-height:unset;align-items:center;flex-direction:column;gap:4px;padding-top:55px}.hero-redesign-copy{width:100%;max-width:none;padding:15px 0 12px}.hero-redesign h1{font-size:clamp(48px,13vw,66px)}.hero-redesign-note{margin-top:28px}.hero-portrait-wrap{width:min(78%,320px);height:340px;flex:0 0 auto;align-self:center;margin:8px 0 26px}.hero-redesign-bottom{position:relative}}
 @media(prefers-reduced-motion:reduce){.hero-portrait-wrap:before{transform:none}}
 
 
 /* 2026-12-09 refinement: hero portrait, complete tool directory and capabilities */
 .hero-redesign{min-height:600px}
-.hero-redesign-inner{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);align-items:center;gap:clamp(28px,5vw,76px);min-height:520px}
-.hero-redesign-copy{width:100%;max-width:660px;min-width:0;padding:66px 0 54px;flex:none}
-.hero-portrait-wrap{width:100%;max-width:440px;height:470px;flex:none;justify-self:end;align-self:center;margin:0 12px 0 0;border-radius:46% 46% 14px 14px;overflow:visible}
-.hero-portrait-wrap:before{inset:14px -14px -12px 14px;border-radius:46% 46% 14px 14px;transform:none}
-.hero-portrait-wrap:after{inset:0;border-radius:46% 46% 14px 14px;background:linear-gradient(180deg,rgba(4,35,29,0) 58%,rgba(4,35,29,.58) 100%)}
-.hero-portrait-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:46% 46% 14px 14px}
+.hero-redesign-inner{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:0;min-height:520px}
 .hero-portrait-caption{left:24px;right:24px;bottom:22px}
 .hero-redesign-stamp{display:none!important}
 @media(max-width:900px){
- .hero-redesign-inner{grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:24px}
  .hero-portrait-wrap{width:100%;height:390px;margin:0 8px 0 0}
  .hero-redesign-copy{padding:56px 0 44px}
 }
@@ -1887,8 +1867,6 @@ html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
  .hero-redesign{min-height:0}
  .hero-redesign-inner{display:flex;min-height:0;align-items:stretch;flex-direction:column;gap:10px;padding-top:42px}
  .hero-redesign-copy{width:100%;max-width:none;padding:14px 0 8px}
- .hero-redesign h1{font-size:clamp(48px,13vw,66px);letter-spacing:-3px}
- .hero-portrait-wrap{width:min(86%,360px);height:390px;max-width:none;align-self:center;margin:10px 0 30px}
  .hero-portrait-wrap img{object-position:center 18%}
  .hero-redesign-bottom{position:relative;flex-wrap:wrap;row-gap:10px}
 }
@@ -1928,51 +1906,3 @@ html[data-theme="peach"] body .capability-tools .capability-bottom a:visited{
  .capability-bottom{align-items:flex-start;flex-direction:column;gap:13px}
 }
 
-
-/* Hero portrait refinement: remove the arch and keep the supplied portrait clean */
-.hero-portrait-wrap{
-  width:100%;
-  max-width:440px;
-  height:470px;
-  padding:10px;
-  margin:0 12px 0 0;
-  border:1px solid rgba(240,209,138,.42);
-  border-radius:18px;
-  background:
-    radial-gradient(ellipse at 88% 12%,rgba(240,209,138,.18),transparent 38%),
-    repeating-linear-gradient(135deg,rgba(240,209,138,.08) 0 1px,transparent 1px 18px),
-    #0b2c25;
-  box-shadow:0 28px 70px rgba(0,0,0,.22);
-  overflow:hidden;
-}
-.hero-portrait-wrap:before,
-.hero-portrait-wrap:after{content:none!important;display:none!important}
-.hero-portrait-wrap img{
-  display:block;
-  width:100%;
-  height:100%;
-  border:0;
-  border-radius:11px;
-  object-fit:cover;
-  object-position:center 22%;
-  box-shadow:none;
-}
-.hero-portrait-caption{display:none!important}
-@media(max-width:900px){
-  .hero-portrait-wrap{width:100%;height:390px;margin:0 8px 0 0}
-}
-@media(max-width:640px){
-  .hero-portrait-wrap{width:min(86%,360px);height:390px;margin:10px 0 30px;padding:8px}
-  .hero-portrait-wrap img{object-position:center 18%}
-}
-
-
-/* Keep the hero portrait area intentionally blank until a replacement is ready. */
-.hero-portrait-wrap{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  padding:0!important;
-}
-.hero-portrait-wrap:before,
-.hero-portrait-wrap:after{content:none!important;display:none!important}
