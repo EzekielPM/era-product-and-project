@@ -28,6 +28,8 @@ export default function DiscussPage() {
   const [workEmail, setWorkEmail] = useState("");
   const [company, setCompany] = useState("");
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitState, setSubmitState] = useState<"idle" | "sent" | "error">("idle");
 
   useEffect(() => {
     const selected = new URLSearchParams(window.location.search).get("service");
@@ -41,13 +43,35 @@ export default function DiscussPage() {
     if (selected && serviceTopics[selected]) setTopic(serviceTopics[selected]);
   }, []);
 
-  function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
+  async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const subject = encodeURIComponent("Project discussion enquiry: ERA Product & Project");
-    const body = encodeURIComponent(
-      `Hello Olusola,\n\nI'd like to discuss: ${topic}\n\nA little about what I have in mind:\n${details}\n\nName: ${name}\nEmail: ${workEmail}\nCompany: ${company || "Not provided"}\n\nSent from the ERA Product & Project website.`
-    );
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    if (sending) return;
+    setSending(true);
+    setSubmitState("idle");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "1bf6e5a3-d33c-4793-b644-f2f74fded580",
+          subject: "Project discussion enquiry: ERA Product & Project",
+          from_name: "ERA Product & Project · Website enquiry",
+          replyto: workEmail,
+          Name: name,
+          Email: workEmail,
+          Company: company || "Not provided",
+          Topic: topic,
+          Details: details,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success !== true) throw new Error("The enquiry could not be sent.");
+      setSubmitState("sent");
+    } catch {
+      setSubmitState("error");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -91,8 +115,10 @@ export default function DiscussPage() {
               <select value={topic} onChange={e => setTopic(e.target.value)}>{topics.map(item => <option key={item}>{item}</option>)}</select>
             </label>
             <label className="discuss-message">A little more detail<textarea required rows={6} maxLength={2000} value={details} onChange={e => setDetails(e.target.value)} placeholder="What are you trying to do? What is getting in the way? What would a useful outcome look like?"/></label>
-            <button className="button button-dark discuss-submit" type="submit">Send enquiry <ArrowUpRight size={17}/></button>
-            <p className="discuss-privacy">This opens your email app with the details you entered, ready for you to review and send. Nothing is submitted or stored by this website.</p>
+            <button className="button button-dark discuss-submit" type="submit" disabled={sending}>{sending ? "Sending enquiry…" : "Send enquiry"} <ArrowUpRight size={17}/></button>
+            {submitState === "sent" && <p className="discuss-privacy" role="status">Thank you. Your enquiry has been sent successfully. I’ll review it and get back to you.</p>}
+            {submitState === "error" && <p className="discuss-privacy" role="alert">Your enquiry could not be sent just now. Please try again or contact me directly by WhatsApp or email.</p>}
+            {submitState === "idle" && <p className="discuss-privacy">Your enquiry will be sent for review. Please avoid including passwords, payment details or other sensitive information.</p>}
           </form>
         </div>
         <Link className="discuss-back" href="/"><ArrowLeft size={15}/> Back to ERA Product & Project</Link>
