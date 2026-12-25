@@ -17,7 +17,7 @@ const specific:Record<string,[string,string][]>={
 const steps=["Project information","Engagement expectations","Contact information","Supporting information","Review and submit"];
 const blank={clientType:"",businessName:"",stage:"",description:"",objective:"",support:"",answers:{} as Record<string,string>,startDate:"",duration:"",engagement:"",arrangement:"",deadline:"",outcome:"",deliverables:"",exclusions:"",name:"",email:"",organisation:"",phone:"",jobTitle:"",contactMethod:"Email",links:"",comments:""};
 export default function RequestPage(){
- const [step,setStep]=useState<number>(0),[serviceSlug,setServiceSlug]=useState<string>(""),[pack,setPack]=useState<string>("custom"),[v,setV]=useState<typeof blank>(blank),[files,setFiles]=useState<File[]>([]),[busy,setBusy]=useState<boolean>(false),[error,setError]=useState<string>(""),[reference,setReference]=useState<string>(""),[honeypot,setHoneypot]=useState<string>(""),[idempotencyKey]=useState<string>(()=>crypto.randomUUID());
+ const [step,setStep]=useState<number>(0),[serviceSlug,setServiceSlug]=useState<string>(""),[pack,setPack]=useState<string>("custom"),[v,setV]=useState<typeof blank>(blank),[files,setFiles]=useState<File[]>([]),[busy,setBusy]=useState<boolean>(false),[error,setError]=useState<string>(""),[reference,setReference]=useState<string>(""),[notificationSent,setNotificationSent]=useState<boolean>(false),[honeypot,setHoneypot]=useState<string>(""),[idempotencyKey]=useState<string>(()=>crypto.randomUUID());
  const service=services.find(x=>x.slug===serviceSlug);
  useEffect(()=>{const params=new URLSearchParams(window.location.search);const selectedService=params.get("service");const selectedPackage=params.get("package");if(selectedService&&services.some(x=>x.slug===selectedService))setServiceSlug(selectedService);if(selectedPackage&&["starter","standard","pro","custom"].includes(selectedPackage))setPack(selectedPackage);},[]);
  const set=<K extends keyof typeof blank>(key:K,value:(typeof blank)[K])=>setV(old=>({...old,[key]:value}));
@@ -33,13 +33,42 @@ export default function RequestPage(){
    files.forEach(f=>data.append("files",f));
    const supabaseUrl=process.env.NEXT_PUBLIC_SUPABASE_URL;const publishableKey=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;if(!supabaseUrl||!publishableKey)throw new Error("The request service is not configured yet. Please contact ERA directly.");
    const res=await fetch(`${supabaseUrl}/functions/v1/submit-service-request`,{method:"POST",headers:{apikey:publishableKey},body:data});
-   const result=await res.json();if(!res.ok||!result.ok)throw new Error(result.error||"Submission failed.");setReference(result.requestReference);
+   const result=await res.json();if(!res.ok||!result.ok)throw new Error(result.error||"Submission failed.");
+   const requestReference=String(result.requestReference||"ERA service request");
+   const notificationBody=[
+    "A new service request has been submitted through the ERA website.",
+    "",
+    "Request reference: "+requestReference,
+    "Service: "+service.title,
+    "Package: "+names[pack],
+    "Name: "+v.name,
+    "Email: "+v.email,
+    "Organisation: "+(v.organisation||"Not provided"),
+    "Phone: "+(v.phone||"Not provided"),
+    "Project: "+v.description,
+    "Main objective: "+v.objective,
+    "Specific support: "+(v.support||"Not provided"),
+    "Preferred start: "+(v.startDate||"Not specified"),
+    "Duration: "+(v.duration||"Not specified"),
+    "Engagement: "+(v.engagement||"Not specified"),
+    "Working arrangement: "+(v.arrangement||"Not specified"),
+    "Links: "+(v.links||"None"),
+    "Attachments: "+(files.map(file=>file.name).join(", ")||"None"),
+    "",
+    "Open the ERA Supabase service_requests record using the request reference to review the complete submitted details and secure attachment paths."
+   ].join("\n");
+   try{
+    const notice=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:"1bf6e5a3-d33c-4793-b644-f2f74fded580",subject:"New ERA service request: "+requestReference,from_name:"ERA Product & Project · Service request",replyto:v.email,Name:v.name,Email:v.email,"Request reference":requestReference,Service:service.title,Package:names[pack],message:notificationBody})});
+    const noticeResult=await notice.json().catch(()=>({}));
+    setNotificationSent(Boolean(notice.ok&&noticeResult.success!==false));
+   }catch{setNotificationSent(false);}
+   setReference(requestReference);
   }catch(e){setError(e instanceof Error?e.message:"We could not submit your request. Please try again.");}finally{setBusy(false);}
  }
  return <main className="request-page">
  <header className="site-header"><div className="nav-wrap"><Link className="brand" href="/"><span className="brand-symbol">ERA<span>.</span></span><span className="brand-caption">PRODUCT & PROJECT</span></Link><nav className="main-nav services-nav"><Link href="/services">All services</Link><Link href="/discuss">Discuss the scope</Link></nav><ThemeToggle/></div></header>
  <section className="section-shell request-shell"><Link className="services-back" href={service?"/services/"+service.slug:"/services"}><ArrowLeft size={15}/> {service?"Back to service":"Browse services"}</Link>
- {reference?<div className="request-success"><span className="request-success-icon"><Check size={28}/></span><p className="eyebrow">REQUEST RECEIVED</p><h1>Your request has been <em>received.</em></h1><p>Thank you. Your request is with ERA for review. If clarification is needed, you will be contacted using the details provided.</p><div className="request-reference"><small>YOUR REQUEST REFERENCE</small><strong>{reference}</strong></div><p className="request-disclaimer">This acknowledges receipt only. It is not a booking confirmation or confirmation of engagement. Scope, availability and fees will be agreed before work begins.</p><Link className="button button-dark" href="/">Return to homepage <ArrowRight size={16}/></Link></div>
+ {reference?<div className="request-success"><span className="request-success-icon"><Check size={28}/></span><p className="eyebrow">REQUEST RECEIVED</p><h1>Your request has been <em>received.</em></h1><p>Thank you. Your request is with ERA for review. If clarification is needed, you will be contacted using the details provided.</p><p className="request-notification-status">{notificationSent?"An email notification has been sent to the ERA team.":"Your request is safely recorded. The email notification could not be sent, so please quote the reference below if you contact ERA directly."}</p><div className="request-reference"><small>YOUR REQUEST REFERENCE</small><strong>{reference}</strong></div><p className="request-disclaimer">This acknowledges receipt only. It is not a booking confirmation or confirmation of engagement. Scope, availability and fees will be agreed before work begins.</p><Link className="button button-dark" href="/">Return to homepage <ArrowRight size={16}/></Link></div>
  :<>
  <div className="request-intro"><p className="eyebrow">WORK WITH ERA / SERVICE REQUEST</p><h1>Tell me about the <em>work.</em></h1><p>Choose a package or request a customised scope. Share the context and what you need in five short steps.</p></div>
  <div className="request-layout"><aside className="request-sidebar"><p className="eyebrow">YOUR REQUEST</p><div className="request-selected-service"><strong>{service?.title||"Choose a service"}</strong><small>{names[pack]}</small></div><ol className="request-steps">{steps.map((x,i)=><li key={x} className={step===i?"active":step>i?"complete":""}><span>{step>i?<Check size={14}/>:i+1}</span>{x}</li>)}</ol><div className="request-privacy"><ShieldCheck size={18}/><p>Your information and attachments are submitted securely and reviewed before any engagement is confirmed.</p></div></aside>
